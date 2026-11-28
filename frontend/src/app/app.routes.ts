@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { adminGuard } from './core/guards/admin.guard';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
+import { redirectMiPerfilGuard } from './core/guards/mi-perfil-redirect.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'publicaciones' },
@@ -38,11 +39,19 @@ export const routes: Routes = [
       ).then((m) => m.PublicacionDetalleComponent),
   },
   {
-    path: 'mi-perfil',
+    path: 'perfil/:id',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/mi-perfil/mi-perfil.component').then(
-        (m) => m.MiPerfilComponent,
+      import('./features/perfil/perfil.component').then(
+        (m) => m.PerfilComponent,
+      ),
+  },
+  {
+    path: 'mi-perfil',
+    canActivate: [authGuard, redirectMiPerfilGuard],
+    loadComponent: () =>
+      import('./features/perfil/perfil.component').then(
+        (m) => m.PerfilComponent,
       ),
   },
   {
@@ -55,7 +64,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard/estadisticas',
-    canActivate: [authGuard, adminGuard],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/dashboard/estadisticas/estadisticas.component').then(
         (m) => m.EstadisticasComponent,

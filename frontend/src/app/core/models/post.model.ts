@@ -30,6 +30,9 @@ export interface PostListResponse {
   total: number;
   offset: number;
   limit: number;
+  page?: number;
+  hasMore: boolean;
+  totalPages: number;
   publicaciones: Post[];
 }
 

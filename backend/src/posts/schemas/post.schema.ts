@@ -48,3 +48,5 @@ export class Post {
 }
 
 export const PostSchema = SchemaFactory.createForClass(Post);
+PostSchema.index({ activo: 1, createdAt: -1 });
+PostSchema.index({ autor: 1, activo: 1, createdAt: -1 });

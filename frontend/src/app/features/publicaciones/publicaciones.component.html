@@ -53,15 +53,16 @@
         />
       }
     </div>
+  }
 
-    <mat-paginator
-      [length]="total()"
-      [pageSize]="pageSize()"
-      [pageIndex]="pageIndex()"
-      [pageSizeOptions]="[5, 10, 20]"
-      [showFirstLastButtons]="true"
-      (page)="alCambiarPagina($event)"
-      aria-label="Paginación de publicaciones"
-    />
+  <div #sentinela class="feed__sentinela" aria-hidden="true"></div>
+
+  @if (cargandoMas()) {
+    <div class="feed__mas" role="status" aria-live="polite">
+      <mat-spinner diameter="32" aria-label="Cargando más publicaciones" />
+      <span>Cargando más publicaciones…</span>
+    </div>
+  } @else if (!cargando() && publicaciones().length > 0 && !hasMore()) {
+    <p class="feed__fin">No hay más publicaciones por cargar.</p>
   }
 </section>

@@ -61,7 +61,11 @@
             @for (comentario of comentarios(); track comentario._id || $index) {
               <li class="comentarios__item">
                 <div class="comentarios__cabecera">
-                  <strong>{{ nombreAutor(comentario) }}</strong>
+                  <a
+                    [routerLink]="['/perfil', idComentarista(comentario)]"
+                    [attr.aria-label]="'Ver perfil de ' + nombreAutor(comentario)"
+                    >{{ nombreAutor(comentario) }}</a
+                  >
                   <span>{{ usuarioAutor(comentario) }}</span>
                   <span class="comentarios__fecha">
                     {{ comentario.fecha | date: 'short' }}

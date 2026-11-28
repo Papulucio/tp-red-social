@@ -9,6 +9,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { forkJoin } from 'rxjs';
+import { AuthService } from '../../../core/services/auth.service';
 import { StatsService } from '../../../core/services/stats.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { extraerMensajeError } from '../../../core/utils/error-message';
@@ -31,27 +32,49 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 export class EstadisticasComponent implements OnInit {
   private readonly statsService = inject(StatsService);
   private readonly notificacion = inject(NotificationService);
+  readonly auth = inject(AuthService);
 
   readonly cargando = signal(true);
   readonly fechaInicio = signal(this.fechaHace(30));
   readonly fechaFin = signal(this.hoy());
 
-  readonly barData = signal<ChartData<'bar'>>({ labels: [], datasets: [] });
-  readonly lineData = signal<ChartData<'line'>>({ labels: [], datasets: [] });
-  readonly doughnutData = signal<ChartData<'doughnut'>>({ labels: [], datasets: [] });
+  readonly ingresosData = signal<ChartData<'bar'>>({ labels: [], datasets: [] });
+  readonly visitasData = signal<ChartData<'line'>>({ labels: [], datasets: [] });
+  readonly likesData = signal<ChartData<'line'>>({ labels: [], datasets: [] });
 
   readonly barOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true,
     maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: 'Cantidad de ingresos por usuario' },
+    },
+    scales: {
+      x: { ticks: { autoSkip: false, maxRotation: 45 } },
+      y: { beginAtZero: true, ticks: { precision: 0 } },
+    },
   };
-  readonly lineOptions: ChartConfiguration<'line'>['options'] = {
+
+  readonly visitasOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true,
     maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: 'Visitas recibidas por día' },
+    },
+    scales: {
+      y: { beginAtZero: true, ticks: { precision: 0 } },
+    },
   };
-  readonly doughnutOptions: ChartConfiguration<'doughnut'>['options'] = {
+
+  readonly likesOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true,
     maintainAspectRatio: false,
+    plugins: {
+      title: { display: true, text: 'Me gusta otorgados por día' },
+    },
+    scales: {
+      y: { beginAtZero: true, ticks: { precision: 0 } },
+    },
   };
 
   ngOnInit(): void {
@@ -63,51 +86,42 @@ export class EstadisticasComponent implements OnInit {
       this.notificacion.error('La fecha desde no puede ser mayor a la fecha hasta');
       return;
     }
+
     this.cargando.set(true);
     const query = { fechaInicio: this.fechaInicio(), fechaFin: this.fechaFin() };
 
+    if (!this.auth.isAdmin()) {
+      this.statsService.visitasMiPerfil(query).subscribe({
+        next: (visitas) => {
+          this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2'));
+          this.cargando.set(false);
+        },
+        error: (error: unknown) => {
+          this.cargando.set(false);
+          this.notificacion.error(extraerMensajeError(error));
+        },
+      });
+      return;
+    }
+
     forkJoin({
-      porUsuario: this.statsService.publicacionesPorUsuario(query),
-      porPeriodo: this.statsService.comentariosPorPeriodo(query),
-      porPublicacion: this.statsService.comentariosPorPublicacion(query),
+      ingresos: this.statsService.ingresosPorUsuario(query),
+      visitas: this.statsService.visitasMiPerfil(query),
+      likes: this.statsService.meGustaPorDia(query),
     }).subscribe({
-      next: ({ porUsuario, porPeriodo, porPublicacion }) => {
-        this.barData.set({
-          labels: porUsuario.map((i) => i.nombreUsuario),
+      next: ({ ingresos, visitas, likes }) => {
+        this.ingresosData.set({
+          labels: ingresos.map((item) => item.nombreUsuario),
           datasets: [
             {
-              label: 'Publicaciones',
-              data: porUsuario.map((i) => i.cantidad),
+              label: 'Ingresos',
+              data: ingresos.map((item) => item.cantidad),
               backgroundColor: '#5c6bc0',
             },
           ],
         });
-        this.lineData.set({
-          labels: porPeriodo.map((i) => i.fecha),
-          datasets: [
-            {
-              label: 'Comentarios',
-              data: porPeriodo.map((i) => i.cantidad),
-              borderColor: '#26a69a',
-              backgroundColor: 'rgba(38,166,154,0.2)',
-              fill: true,
-              tension: 0.3,
-            },
-          ],
-        });
-        this.doughnutData.set({
-          labels: porPublicacion.map((i) => i.titulo),
-          datasets: [
-            {
-              label: 'Comentarios',
-              data: porPublicacion.map((i) => i.cantidad),
-              backgroundColor: [
-                '#42a5f5', '#66bb6a', '#ffa726', '#ab47bc', '#ef5350',
-                '#26c6da', '#8d6e63', '#78909c',
-              ],
-            },
-          ],
-        });
+        this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2'));
+        this.likesData.set(this.datosPorFecha(likes, 'Me gusta', '#26a69a'));
         this.cargando.set(false);
       },
       error: (error: unknown) => {
@@ -115,6 +129,26 @@ export class EstadisticasComponent implements OnInit {
         this.notificacion.error(extraerMensajeError(error));
       },
     });
+  }
+
+  private datosPorFecha(
+    datos: { fecha: string; cantidad: number }[],
+    etiqueta: string,
+    color: string,
+  ): ChartData<'line'> {
+    return {
+      labels: datos.map((item) => item.fecha),
+      datasets: [
+        {
+          label: etiqueta,
+          data: datos.map((item) => item.cantidad),
+          borderColor: color,
+          backgroundColor: `${color}33`,
+          fill: true,
+          tension: 0.3,
+        },
+      ],
+    };
   }
 
   private hoy(): string {

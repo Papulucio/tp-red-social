@@ -51,8 +51,8 @@ export class MiPerfilComponent implements OnInit {
       return;
     }
 
-    this.userService.obtener(usuario._id).subscribe({
-      next: (actualizado) => this.auth.updateCurrentUser(actualizado),
+    this.userService.obtenerPerfil(usuario._id).subscribe({
+      next: (respuesta) => this.auth.updateCurrentUser(respuesta.usuario),
       error: () => undefined,
     });
 

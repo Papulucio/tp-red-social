@@ -60,9 +60,15 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
-.comentarios__cabecera strong {
+.comentarios__cabecera a {
   font-size: 0.9rem;
-  color: var(--mat-sys-on-surface);
+  font-weight: 600;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+}
+
+.comentarios__cabecera a:hover {
+  text-decoration: underline;
 }
 
 .comentarios__fecha {

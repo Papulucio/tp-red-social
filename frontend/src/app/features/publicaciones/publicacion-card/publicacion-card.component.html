@@ -4,17 +4,23 @@
   appearance="outlined"
 >
   <div class="publicacion__cabecera">
-    <div class="publicacion__avatar">
-      @if (imagenAutor(post().autor)) {
-        <img [src]="imagenAutor(post().autor)" [alt]="'Foto de ' + nombreAutor(post().autor)" appImagenFallback />
-      } @else {
-        <span aria-hidden="true">{{ inicialesAutor(post().autor) }}</span>
-      }
-    </div>
-    <div class="publicacion__autor">
-      <strong>{{ nombreAutor(post().autor) }}</strong>
-      <span>{{ usuarioAutor(post().autor) }}</span>
-    </div>
+    <a
+      class="publicacion__autor-enlace"
+      [routerLink]="['/perfil', idAutor(post().autor)]"
+      [attr.aria-label]="'Ver perfil de ' + nombreAutor(post().autor)"
+    >
+      <div class="publicacion__avatar">
+        @if (imagenAutor(post().autor)) {
+          <img [src]="imagenAutor(post().autor)" [alt]="'Foto de ' + nombreAutor(post().autor)" appImagenFallback />
+        } @else {
+          <span aria-hidden="true">{{ inicialesAutor(post().autor) }}</span>
+        }
+      </div>
+      <div class="publicacion__autor">
+        <strong>{{ nombreAutor(post().autor) }}</strong>
+        <span>{{ usuarioAutor(post().autor) }}</span>
+      </div>
+    </a>
     <span class="publicacion__fecha" [matTooltip]="post().createdAt | date: 'short'">{{ post().createdAt | tiempoRelativo }}</span>
 
     @if (puedeEliminar()) {
@@ -85,7 +91,11 @@
           @for (comentario of post().comentarios; track comentario._id) {
             <li class="comentarios__item">
               <div class="comentarios__texto">
-                <strong>{{ nombreComentario(comentario) }}</strong>
+                <a
+                  [routerLink]="['/perfil', idComentarista(comentario)]"
+                  [attr.aria-label]="'Ver perfil de ' + nombreComentario(comentario)"
+                  >{{ nombreComentario(comentario) }}</a
+                >
                 <span>{{ comentario.texto }}</span>
               </div>
               <span class="comentarios__fecha">

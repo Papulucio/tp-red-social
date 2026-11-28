@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   FormBuilder,
   ReactiveFormsModule,
@@ -42,6 +43,7 @@ import { urlImagen } from '../../../core/utils/asset-url';
     MatTableModule,
     MatChipsModule,
     MatTooltipModule,
+    RouterLink,
     EstadoUsuarioPipe,
     ResaltarEstadoDirective,
     ImagenFallbackDirective,

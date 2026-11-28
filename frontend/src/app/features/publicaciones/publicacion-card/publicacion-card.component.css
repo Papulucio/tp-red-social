@@ -28,6 +28,19 @@
   padding: 16px 16px 8px;
 }
 
+.publicacion__autor-enlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 24px;
+}
+
+.publicacion__autor-enlace:hover .publicacion__autor strong {
+  text-decoration: underline;
+}
+
 .publicacion__avatar {
   display: flex;
   align-items: center;
@@ -139,8 +152,15 @@
   gap: 2px;
 }
 
-.comentarios__texto strong {
+.comentarios__texto a {
   font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+}
+
+.comentarios__texto a:hover {
+  text-decoration: underline;
 }
 
 .comentarios__texto span {

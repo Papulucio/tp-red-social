@@ -12,6 +12,7 @@ import { CreatePostDto } from './dto/create-post.dto.js';
 import { QueryCommentsDto } from './dto/query-comments.dto.js';
 import { QueryPostsDto } from './dto/query-posts.dto.js';
 import { UpdateCommentDto } from './dto/update-comment.dto.js';
+import { Like, LikeDocument } from './schemas/like.schema.js';
 import { Comentario, Post, PostDocument } from './schemas/post.schema.js';
 
 const AUTOR_SELECT = 'nombre apellido nombreUsuario imagenPerfil';
@@ -31,6 +32,7 @@ export interface ComentarioResponse {
 export class PostsService {
   constructor(
     @InjectModel(Post.name) private readonly postModel: Model<PostDocument>,
+    @InjectModel(Like.name) private readonly likeModel: Model<LikeDocument>,
   ) {}
 
   async create(
@@ -53,29 +55,53 @@ export class PostsService {
       ? { activo: true, autor: new Types.ObjectId(query.userId) }
       : { activo: true };
 
-    const offset = query.offset ?? 0;
     const limit = query.limit ?? 10;
+    const offset = query.page ? (query.page - 1) * limit : (query.offset ?? 0);
+    const total = await this.postModel.countDocuments(filter).exec();
 
-    const posts = await this.postModel
-      .find(filter)
-      .populate({ path: 'autor', select: AUTOR_SELECT })
-      .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
-      .exec();
+    let publicaciones: PostDocument[];
 
-    const ordenadas =
-      query.sort === 'likes'
-        ? posts.sort(
-            (a, b) =>
-              b.meGusta.length - a.meGusta.length ||
-              Number(b.createdAt) - Number(a.createdAt),
-          )
-        : posts.sort((a, b) => Number(b.createdAt) - Number(a.createdAt));
+    if (query.sort === 'likes') {
+      const ordenados = (await this.postModel.aggregate([
+        { $match: filter },
+        { $addFields: { cantidadLikes: { $size: '$meGusta' } } },
+        { $sort: { cantidadLikes: -1, createdAt: -1 } },
+        { $skip: offset },
+        { $limit: limit },
+        { $project: { _id: 1 } },
+      ])) as { _id: Types.ObjectId }[];
+
+      const ids = ordenados.map((item) => item._id);
+      const encontrados = await this.postModel
+        .find({ _id: { $in: ids } })
+        .populate({ path: 'autor', select: AUTOR_SELECT })
+        .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
+        .exec();
+      const porId = new Map(
+        encontrados.map((post) => [post._id.toString(), post]),
+      );
+      publicaciones = ids
+        .map((id) => porId.get(id.toString()))
+        .filter(Boolean) as PostDocument[];
+    } else {
+      publicaciones = await this.postModel
+        .find(filter)
+        .sort({ createdAt: -1 })
+        .skip(offset)
+        .limit(limit)
+        .populate({ path: 'autor', select: AUTOR_SELECT })
+        .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
+        .exec();
+    }
 
     return {
-      total: ordenadas.length,
+      total,
       offset,
       limit,
-      publicaciones: ordenadas.slice(offset, offset + limit),
+      page: query.page ?? Math.floor(offset / limit) + 1,
+      hasMore: offset + publicaciones.length < total,
+      totalPages: Math.ceil(total / limit),
+      publicaciones,
     };
   }
 
@@ -117,6 +143,12 @@ export class PostsService {
 
     post.meGusta.push(new Types.ObjectId(user.userId));
     await post.save();
+    await this.likeModel.create({
+      usuario: new Types.ObjectId(user.userId),
+      publicacion: post._id,
+      activo: true,
+      createdAt: new Date(),
+    });
 
     return this.populateOne(id);
   }
@@ -133,6 +165,14 @@ export class PostsService {
 
     post.meGusta.splice(indice, 1);
     await post.save();
+    await this.likeModel.updateMany(
+      {
+        usuario: new Types.ObjectId(user.userId),
+        publicacion: post._id,
+        activo: true,
+      },
+      { $set: { activo: false } },
+    );
 
     return this.populateOne(id);
   }

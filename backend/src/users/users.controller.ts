@@ -89,9 +89,11 @@ export class UsersController {
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
-    const user = await this.usersService.findById(id);
-    return user.toJSON();
+  async findOne(
+    @Param('id') id: string,
+    @GetUser() currentUser: AuthUser,
+  ) {
+    return this.usersService.obtenerPerfil(id, currentUser.userId);
   }
 
   @Patch(':id')

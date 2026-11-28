@@ -74,7 +74,23 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
-mat-paginator {
-  border-radius: 14px;
-  background: var(--mat-sys-surface-container);
+.feed__sentinela {
+  height: 1px;
+}
+
+.feed__mas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.feed__fin {
+  margin: 8px 0 0;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--mat-sys-on-surface-variant);
 }

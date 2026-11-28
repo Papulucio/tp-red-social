@@ -31,7 +31,9 @@ describe('PostsService - comentarios', () => {
   let model: {
     findById: ReturnType<typeof vi.fn>;
     findOne: ReturnType<typeof vi.fn>;
+    countDocuments: ReturnType<typeof vi.fn>;
   };
+  let likes: { create: ReturnType<typeof vi.fn>; updateMany: ReturnType<typeof vi.fn> };
   let service: PostsService;
 
   function crearPost(comentarios: ComentarioMock[]) {
@@ -45,6 +47,7 @@ describe('PostsService - comentarios', () => {
     );
 
     const post = {
+      _id: publicacionId,
       activo: true,
       autor: autorId,
       meGusta: [],
@@ -57,8 +60,12 @@ describe('PostsService - comentarios', () => {
   }
 
   beforeEach(() => {
-    model = { findById: vi.fn(), findOne: vi.fn() };
-    service = new PostsService(model as unknown as Model<PostDocument>);
+    model = { findById: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn() };
+    likes = { create: vi.fn(), updateMany: vi.fn() };
+    service = new PostsService(
+      model as unknown as Model<PostDocument>,
+      likes as unknown as Model<never>,
+    );
   });
 
   it('lista los comentarios más recientes primero con metadatos', async () => {
@@ -162,5 +169,42 @@ describe('PostsService - comentarios', () => {
     });
     expect(comentario.texto).toBe('actualizado');
     expect(comentario.modificado).toBe(true);
+  });
+
+  it('registra el like con fecha al dar me gusta', async () => {
+    const { post } = crearPost([]);
+    model.findById.mockReturnValue({
+      populate: vi.fn().mockReturnThis(),
+      exec: vi.fn().mockResolvedValue(post),
+    });
+
+    await service.like(publicacionId.toString(), usuario);
+
+    expect(post.meGusta).toHaveLength(1);
+    expect(likes.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        usuario: expect.anything(),
+        publicacion: publicacionId,
+        activo: true,
+        createdAt: expect.any(Date),
+      }),
+    );
+  });
+
+  it('da de baja el like al quitar me gusta', async () => {
+    const { post } = crearPost([]);
+    post.meGusta.push(autorId);
+    model.findById.mockReturnValue({
+      populate: vi.fn().mockReturnThis(),
+      exec: vi.fn().mockResolvedValue(post),
+    });
+
+    await service.unlike(publicacionId.toString(), usuario);
+
+    expect(post.meGusta).toHaveLength(0);
+    expect(likes.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({ activo: true }),
+      { $set: { activo: false } },
+    );
   });
 });

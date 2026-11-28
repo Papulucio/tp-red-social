@@ -1,7 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model } from 'mongoose';
+import { isValidObjectId, Model, Types } from 'mongoose';
+import { Post, PostDocument } from '../posts/schemas/post.schema.js';
+import { Visita, VisitaDocument } from './schemas/visita.schema.js';
 import { Perfil, User, UserDocument } from './schemas/user.schema.js';
+
+const AUTOR_SELECT = 'nombre apellido nombreUsuario imagenPerfil';
 
 export interface CreateUserData {
   nombre: string;
@@ -28,6 +32,8 @@ export interface UpdateUserData {
 export class UsersService {
   constructor(
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>,
+    @InjectModel(Visita.name) private readonly visitaModel: Model<VisitaDocument>,
   ) {}
 
   async create(data: CreateUserData): Promise<UserDocument> {
@@ -63,6 +69,28 @@ export class UsersService {
       throw new NotFoundException('Usuario no encontrado');
     }
     return user;
+  }
+
+  async obtenerPerfil(id: string, currentUserId: string) {
+    const user = await this.findById(id);
+
+    if (currentUserId !== id) {
+      await this.visitaModel.create({
+        visitorId: new Types.ObjectId(currentUserId),
+        visitedUserId: user._id,
+        timestamp: new Date(),
+      });
+    }
+
+    const publicaciones = await this.postModel
+      .find({ activo: true, autor: user._id })
+      .sort({ createdAt: -1 })
+      .limit(3)
+      .populate({ path: 'autor', select: AUTOR_SELECT })
+      .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
+      .exec();
+
+    return { usuario: user.toJSON(), publicaciones };
   }
 
   async findAll(): Promise<UserDocument[]> {

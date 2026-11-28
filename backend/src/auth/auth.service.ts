@@ -4,11 +4,14 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { InjectModel } from '@nestjs/mongoose';
 import * as bcrypt from 'bcrypt';
+import { Model } from 'mongoose';
 import { UserDocument } from '../users/schemas/user.schema.js';
 import { UsersService } from '../users/users.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegistroDto } from './dto/registro.dto.js';
+import { Ingreso, IngresoDocument } from './schemas/ingreso.schema.js';
 import {
   type JwtPayload,
   type PayloadSinNormalizar,
@@ -20,6 +23,8 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    @InjectModel(Ingreso.name)
+    private readonly ingresoModel: Model<IngresoDocument>,
   ) {}
 
   async registro(dto: RegistroDto, file?: Express.Multer.File) {
@@ -70,6 +75,11 @@ export class AuthService {
     if (!coincide) {
       throw new UnauthorizedException('Credenciales inválidas');
     }
+
+    await this.ingresoModel.create({
+      usuario: user._id,
+      createdAt: new Date(),
+    });
 
     return {
       usuario: user.toJSON(),

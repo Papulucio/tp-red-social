@@ -16,18 +16,18 @@
         <mat-icon aria-hidden="true">dynamic_feed</mat-icon>
         <span class="nav-label">Publicaciones</span>
       </a>
-      <a mat-button routerLink="/mi-perfil" routerLinkActive="activo">
+      <a mat-button [routerLink]="['/perfil', auth.currentUser()!._id]" routerLinkActive="activo">
         <mat-icon aria-hidden="true">person</mat-icon>
         <span class="nav-label">Mi perfil</span>
+      </a>
+      <a mat-button routerLink="/dashboard/estadisticas" routerLinkActive="activo">
+        <mat-icon aria-hidden="true">bar_chart</mat-icon>
+        <span class="nav-label">Estadísticas</span>
       </a>
       <ng-container *appSoloAdmin>
         <a mat-button routerLink="/dashboard/usuarios" routerLinkActive="activo">
           <mat-icon aria-hidden="true">group</mat-icon>
           <span class="nav-label">Usuarios</span>
-        </a>
-        <a mat-button routerLink="/dashboard/estadisticas" routerLinkActive="activo">
-          <mat-icon aria-hidden="true">bar_chart</mat-icon>
-          <span class="nav-label">Estadísticas</span>
         </a>
       </ng-container>
     </nav>
@@ -63,7 +63,7 @@
         }
       </div>
       <mat-divider></mat-divider>
-      <button mat-menu-item routerLink="/mi-perfil">
+      <button mat-menu-item [routerLink]="['/perfil', auth.currentUser()!._id]">
         <mat-icon aria-hidden="true">person</mat-icon>
         <span>Mi perfil</span>
       </button>

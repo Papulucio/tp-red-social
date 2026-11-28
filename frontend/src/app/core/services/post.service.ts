@@ -12,6 +12,7 @@ import {
 export interface PostQuery {
   sort?: 'fecha' | 'likes';
   userId?: string;
+  page?: number;
   offset?: number;
   limit?: number;
 }
@@ -33,6 +34,9 @@ export class PostService {
     }
     if (query.userId) {
       params = params.set('userId', query.userId);
+    }
+    if (query.page !== undefined) {
+      params = params.set('page', query.page);
     }
     if (query.offset !== undefined) {
       params = params.set('offset', query.offset);

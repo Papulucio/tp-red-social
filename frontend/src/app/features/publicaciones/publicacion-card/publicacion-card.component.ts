@@ -115,6 +115,12 @@ export class PublicacionCardComponent {
     return this.nombreAutor(comentario.autor);
   }
 
+  idComentarista(comentario: Comentario): string {
+    return typeof comentario.autor === 'string'
+      ? comentario.autor
+      : comentario.autor._id;
+  }
+
   alternarComentarios(): void {
     this.mostrarComentarios.update((valor) => !valor);
   }

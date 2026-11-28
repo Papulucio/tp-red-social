@@ -10,7 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin, switchMap } from 'rxjs';
 import { Comentario, Post } from '../../../core/models/post.model';
 import { AuthService } from '../../../core/services/auth.service';
@@ -32,6 +32,7 @@ import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.c
     MatIconModule,
     MatInputModule,
     MatProgressSpinnerModule,
+    RouterLink,
     PublicacionCardComponent,
   ],
   templateUrl: './publicacion-detalle.component.html',
@@ -100,6 +101,12 @@ export class PublicacionDetalleComponent {
       `${comentario.autor.nombre} ${comentario.autor.apellido}`.trim() ||
       comentario.autor.nombreUsuario
     );
+  }
+
+  idComentarista(comentario: Comentario): string {
+    return typeof comentario.autor === 'string'
+      ? comentario.autor
+      : comentario.autor._id;
   }
 
   usuarioAutor(comentario: Comentario): string {

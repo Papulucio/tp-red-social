@@ -1,0 +1,108 @@
+<section class="app-container perfil">
+  @if (cargando()) {
+    <div class="perfil__estado">
+      <mat-spinner diameter="44" aria-label="Cargando perfil" />
+    </div>
+  } @else if (perfil(); as datos) {
+    <mat-card class="perfil__card" appearance="outlined">
+      <div class="perfil__portada"></div>
+      <div class="perfil__cuerpo">
+        <div class="perfil__avatar">
+          @if (datos.usuario.imagenPerfil) {
+            <img
+              [src]="urlImagen(datos.usuario.imagenPerfil)"
+              [alt]="'Foto de perfil de ' + datos.usuario.nombreUsuario"
+            />
+          } @else {
+            <span aria-hidden="true"
+              >{{ datos.usuario.nombre.charAt(0) }}{{ datos.usuario.apellido.charAt(0) }}</span
+            >
+          }
+        </div>
+
+        <div class="perfil__identidad">
+          <h1 class="perfil__nombre">
+            {{ datos.usuario.nombre }} {{ datos.usuario.apellido }}
+          </h1>
+          <span class="perfil__usuario">&#64;{{ datos.usuario.nombreUsuario }}</span>
+        </div>
+
+        @if (esPropio()) {
+          <button mat-flat-button color="primary" type="button" (click)="abrirEditar()">
+            <mat-icon aria-hidden="true">edit</mat-icon>
+            Editar perfil
+          </button>
+        }
+      </div>
+
+      <mat-divider />
+
+      <div class="perfil__datos">
+        @if (esPropio()) {
+          <div class="perfil__dato">
+            <mat-icon aria-hidden="true">mail</mat-icon>
+            <div>
+              <span class="perfil__dato-label">Correo</span>
+              <span class="perfil__dato-valor">{{ datos.usuario.correo }}</span>
+            </div>
+          </div>
+        }
+
+        <div class="perfil__dato">
+          <mat-icon aria-hidden="true">cake</mat-icon>
+          <div>
+            <span class="perfil__dato-label">Fecha de nacimiento</span>
+            <span class="perfil__dato-valor">{{ datos.usuario.fechaNacimiento | date: 'longDate' }}</span>
+          </div>
+        </div>
+
+        <div class="perfil__dato">
+          <mat-icon aria-hidden="true">badge</mat-icon>
+          <div>
+            <span class="perfil__dato-label">Rol</span>
+            <mat-chip-set>
+              <mat-chip [highlighted]="datos.usuario.perfil === 'administrador'">
+                {{ datos.usuario.perfil === 'administrador' ? 'Administrador' : 'Usuario' }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+        </div>
+      </div>
+
+      <div class="perfil__descripcion">
+        <span class="perfil__dato-label">Descripción</span>
+        <p>{{ datos.usuario.descripcion || 'Sin descripción todavía.' }}</p>
+      </div>
+    </mat-card>
+
+    <section class="perfil__publicaciones">
+      <header class="perfil__publicaciones-cabecera">
+        <mat-icon aria-hidden="true">collections_bookmark</mat-icon>
+        <h2>{{ esPropio() ? 'Mis últimas publicaciones' : 'Últimas publicaciones' }}</h2>
+      </header>
+
+      @if (datos.publicaciones.length === 0) {
+        <mat-card class="perfil__vacio" appearance="outlined">
+          <mat-icon aria-hidden="true">post_add</mat-icon>
+          <p>{{ esPropio() ? 'Todavía no publicaste nada. ¡Animate a compartir!' : 'Este usuario todavía no publicó nada.' }}</p>
+        </mat-card>
+      } @else {
+        <div class="perfil__lista">
+          @for (publicacion of datos.publicaciones; track publicacion._id) {
+            <app-publicacion-card
+              [post]="publicacion"
+              [currentUser]="authService.currentUser()"
+              (actualizado)="actualizar($event)"
+              (eliminado)="eliminar($event)"
+            />
+          }
+        </div>
+      }
+    </section>
+  } @else {
+    <mat-card class="perfil__vacio" appearance="outlined">
+      <mat-icon aria-hidden="true">person_off</mat-icon>
+      <p>No se pudo cargar el perfil solicitado.</p>
+    </mat-card>
+  }
+</section>

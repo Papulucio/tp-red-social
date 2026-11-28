@@ -2,10 +2,9 @@
   <header class="dashboard__header">
     <div>
       <h1>Estadísticas</h1>
-      <p>Métricas de publicaciones y comentarios por rango de fechas.</p>
+      <p>Ingresos, visitas a tu perfil y me gusta por rango de fechas.</p>
     </div>
   </header>
-
   <mat-card appearance="outlined" class="filtros">
     <mat-card-content class="filtros__content">
       <mat-form-field appearance="outline">
@@ -24,20 +23,24 @@
   </mat-card>
 
   @if (cargando()) {
-    <div class="estado"><mat-spinner diameter="44" /></div>
+    <div class="estado"><mat-spinner diameter="44" aria-label="Cargando estadísticas" /></div>
   } @else {
     <div class="charts-grid">
       <mat-card appearance="outlined" class="chart-card">
         <mat-card-header>
-          <mat-card-title>Publicaciones por usuario</mat-card-title>
-          <mat-card-subtitle>Cantidad de publicaciones en el período</mat-card-subtitle>
+          <mat-card-title>Ingresos por usuario</mat-card-title>
+          <mat-card-subtitle>Cantidad de inicios de sesión en el período</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
           <div class="chart-wrap">
-            @if (barData().labels?.length) {
-              <canvas baseChart [type]="'bar'" [data]="barData()" [options]="barOptions"></canvas>
+            @if (auth.isAdmin()) {
+              @if (ingresosData().labels?.length) {
+                <canvas baseChart [type]="'bar'" [data]="ingresosData()" [options]="barOptions"></canvas>
+              } @else {
+                <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+              }
             } @else {
-              <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+              <p class="sin-datos">Disponible para administradores.</p>
             }
           </div>
         </mat-card-content>
@@ -45,13 +48,13 @@
 
       <mat-card appearance="outlined" class="chart-card">
         <mat-card-header>
-          <mat-card-title>Comentarios en el tiempo</mat-card-title>
-          <mat-card-subtitle>Evolución diaria de comentarios</mat-card-subtitle>
+          <mat-card-title>Visitas a mi perfil</mat-card-title>
+          <mat-card-subtitle>Visitas recibidas de otros usuarios</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
           <div class="chart-wrap">
-            @if (lineData().labels?.length) {
-              <canvas baseChart [type]="'line'" [data]="lineData()" [options]="lineOptions"></canvas>
+            @if (visitasData().labels?.length) {
+              <canvas baseChart [type]="'line'" [data]="visitasData()" [options]="visitasOptions"></canvas>
             } @else {
               <p class="sin-datos">Sin datos en el rango seleccionado.</p>
             }
@@ -61,15 +64,19 @@
 
       <mat-card appearance="outlined" class="chart-card chart-card--wide">
         <mat-card-header>
-          <mat-card-title>Comentarios por publicación</mat-card-title>
-          <mat-card-subtitle>Distribución de comentarios en publicaciones</mat-card-subtitle>
+          <mat-card-title>Me gusta por día</mat-card-title>
+          <mat-card-subtitle>Evolución diaria de me gusta otorgados</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
-          <div class="chart-wrap chart-wrap--doughnut">
-            @if (doughnutData().labels?.length) {
-              <canvas baseChart [type]="'doughnut'" [data]="doughnutData()" [options]="doughnutOptions"></canvas>
+          <div class="chart-wrap">
+            @if (auth.isAdmin()) {
+              @if (likesData().labels?.length) {
+                <canvas baseChart [type]="'line'" [data]="likesData()" [options]="likesOptions"></canvas>
+              } @else {
+                <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+              }
             } @else {
-              <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+              <p class="sin-datos">Disponible para administradores.</p>
             }
           </div>
         </mat-card-content>
