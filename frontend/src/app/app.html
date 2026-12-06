@@ -16,6 +16,14 @@
         <mat-icon aria-hidden="true">dynamic_feed</mat-icon>
         <span class="nav-label">Publicaciones</span>
       </a>
+      <a mat-button routerLink="/guardadas" routerLinkActive="activo">
+        <mat-icon aria-hidden="true">bookmark</mat-icon>
+        <span class="nav-label">Guardados</span>
+      </a>
+      <a mat-button routerLink="/compartidas" routerLinkActive="activo">
+        <mat-icon aria-hidden="true">share</mat-icon>
+        <span class="nav-label">Compartidos</span>
+      </a>
       <a mat-button [routerLink]="['/perfil', auth.currentUser()!._id]" routerLinkActive="activo">
         <mat-icon aria-hidden="true">person</mat-icon>
         <span class="nav-label">Mi perfil</span>

@@ -4,6 +4,7 @@ import { vi } from 'vitest';
 import type { AuthUser } from '../auth/interfaces/auth-user.interface.js';
 import type { PostDocument } from './schemas/post.schema.js';
 import { PostsService } from './posts.service.js';
+import { UsersService } from '../users/users.service.js';
 
 interface ComentarioMock {
   _id: Types.ObjectId;
@@ -34,6 +35,8 @@ describe('PostsService - comentarios', () => {
     countDocuments: ReturnType<typeof vi.fn>;
   };
   let likes: { create: ReturnType<typeof vi.fn>; updateMany: ReturnType<typeof vi.fn> };
+  let compartidos: { create: ReturnType<typeof vi.fn>; findOne: ReturnType<typeof vi.fn>; countDocuments: ReturnType<typeof vi.fn>; find: ReturnType<typeof vi.fn> };
+  let usersService: { findById: ReturnType<typeof vi.fn> };
   let service: PostsService;
 
   function crearPost(comentarios: ComentarioMock[]) {
@@ -62,9 +65,13 @@ describe('PostsService - comentarios', () => {
   beforeEach(() => {
     model = { findById: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn() };
     likes = { create: vi.fn(), updateMany: vi.fn() };
+    compartidos = { create: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn(), find: vi.fn() };
+    usersService = { findById: vi.fn() };
     service = new PostsService(
       model as unknown as Model<PostDocument>,
-      likes as unknown as Model<never>,
+      likes as any,
+      compartidos as any,
+      usersService as unknown as UsersService,
     );
   });
 

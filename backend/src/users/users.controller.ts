@@ -10,6 +10,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -34,6 +35,18 @@ export class UsersController {
   @UseGuards(AdminGuard)
   async findAll() {
     const users = await this.usersService.findAll();
+    return users.map((user) => user.toJSON());
+  }
+
+  @Get('compartir')
+  async listarParaCompartir(
+    @GetUser() currentUser: AuthUser,
+    @Query('buscar') buscar?: string,
+  ) {
+    const users = await this.usersService.listarParaCompartir(
+      currentUser.userId,
+      buscar ?? '',
+    );
     return users.map((user) => user.toJSON());
   }
 

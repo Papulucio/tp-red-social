@@ -31,6 +31,22 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'guardadas',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/publicaciones/guardadas/guardadas.component').then(
+        (m) => m.GuardadasComponent,
+      ),
+  },
+  {
+    path: 'compartidas',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/publicaciones/compartidas/compartidas.component').then(
+        (m) => m.CompartidasComponent,
+      ),
+  },
+  {
     path: 'publicacion/:id',
     canActivate: [authGuard],
     loadComponent: () =>

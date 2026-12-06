@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -27,6 +28,7 @@ import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { ImagenFallbackDirective } from '../../../shared/directives/imagen-fallback.directive';
 import { TiempoRelativoPipe } from '../../../shared/pipes/tiempo-relativo.pipe';
 import { TruncarTextoPipe } from '../../../shared/pipes/truncar-texto.pipe';
+import { CompartirDialogComponent } from '../compartir-dialog/compartir-dialog.component';
 
 @Component({
   selector: 'app-publicacion-card',
@@ -62,10 +64,12 @@ export class PublicacionCardComponent {
   private readonly postService = inject(PostService);
   private readonly confirmService = inject(ConfirmService);
   private readonly notificacion = inject(NotificationService);
+  private readonly dialog = inject(MatDialog);
 
   readonly urlImagen = urlImagen;
 
   readonly procesandoLike = signal(false);
+  readonly procesandoGuardado = signal(false);
   readonly enviandoComentario = signal(false);
   readonly mostrarComentarios = signal(false);
   readonly nuevoComentario = signal('');
@@ -84,6 +88,18 @@ export class PublicacionCardComponent {
     const usuario = this.currentUser();
     return !!usuario && this.post().meGusta.includes(usuario._id);
   });
+
+  readonly estaGuardada = computed(() => {
+    const post = this.post();
+    if (typeof post.guardadoPorUsuarioActual === 'boolean') {
+      return post.guardadoPorUsuarioActual;
+    }
+    const usuario = this.currentUser();
+    return !!usuario && (post.guardados ?? []).includes(usuario._id);
+  });
+
+  readonly cantidadGuardados = computed(() => this.post().cantidadGuardados ?? this.post().guardados?.length ?? 0);
+  readonly cantidadCompartidos = computed(() => this.post().cantidadCompartidos ?? 0);
 
   idAutor(autor: AutorResumen | string): string {
     return typeof autor === 'string' ? autor : autor._id;
@@ -143,6 +159,43 @@ export class PublicacionCardComponent {
         this.procesandoLike.set(false);
         this.notificacion.error(extraerMensajeError(error));
       },
+    });
+  }
+
+  toggleGuardado(): void {
+    if (this.procesandoGuardado()) {
+      return;
+    }
+    this.procesandoGuardado.set(true);
+    const peticion = this.estaGuardada()
+      ? this.postService.quitarGuardado(this.post()._id)
+      : this.postService.guardar(this.post()._id);
+
+    peticion.subscribe({
+      next: (postActualizado) => {
+        this.procesandoGuardado.set(false);
+        this.actualizado.emit(postActualizado);
+      },
+      error: (error: unknown) => {
+        this.procesandoGuardado.set(false);
+        this.notificacion.error(extraerMensajeError(error));
+      },
+    });
+  }
+
+  compartir(): void {
+    this.dialog.open(CompartirDialogComponent, {
+      data: { postId: this.post()._id, titulo: this.post().titulo },
+      width: '560px',
+      maxWidth: '95vw',
+    }).afterClosed().subscribe((compartido?: boolean) => {
+      if (compartido) {
+        const actual = this.post();
+        this.actualizado.emit({
+          ...actual,
+          cantidadCompartidos: (actual.cantidadCompartidos ?? 0) + 1,
+        });
+      }
     });
   }
 

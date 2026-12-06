@@ -1,0 +1,41 @@
+﻿<section class="app-container feed">
+  <header class="feed__cabecera">
+    <div>
+      <h1 class="feed__titulo">Guardados</h1>
+      <p class="feed__subtitulo">Publicaciones que guardaste para ver más tarde</p>
+    </div>
+    <a mat-stroked-button routerLink="/publicaciones">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Volver al feed
+    </a>
+  </header>
+
+  @if (cargando()) {
+    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando guardados" /></div>
+  } @else if (publicaciones().length === 0) {
+    <mat-card class="feed__vacio" appearance="outlined">
+      <mat-icon aria-hidden="true">bookmark_border</mat-icon>
+      <h2>No tenés publicaciones guardadas</h2>
+      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p>
+      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a>
+    </mat-card>
+  } @else {
+    <div class="feed__lista">
+      @for (publicacion of publicaciones(); track publicacion._id) {
+        <app-publicacion-card
+          [post]="publicacion"
+          [currentUser]="auth.currentUser()"
+          (actualizado)="actualizar($event)"
+          (eliminado)="eliminar($event)"
+        />
+      }
+    </div>
+    @if (hasMore()) {
+      <div class="feed__mas">
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()">
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más }
+        </button>
+      </div>
+    }
+  }
+</section>

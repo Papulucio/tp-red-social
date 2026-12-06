@@ -71,6 +71,32 @@
       <span>{{ comentariosCount() ?? post().comentarios.length }}</span>
     </button>
 
+    <button
+      mat-button
+      type="button"
+      class="accion-guardar"
+      [class.activo]="estaGuardada()"
+      [disabled]="procesandoGuardado()"
+      (click)="toggleGuardado()"
+      [attr.aria-pressed]="estaGuardada()"
+      [attr.aria-label]="estaGuardada() ? 'Quitar de guardados' : 'Guardar publicación'"
+      [matTooltip]="estaGuardada() ? 'Quitar de guardados' : 'Guardar'"
+    >
+      <mat-icon aria-hidden="true">{{ estaGuardada() ? 'bookmark' : 'bookmark_border' }}</mat-icon>
+      <span>{{ cantidadGuardados() }}</span>
+    </button>
+
+    <button
+      mat-button
+      type="button"
+      (click)="compartir()"
+      aria-label="Compartir publicación"
+      matTooltip="Compartir"
+    >
+      <mat-icon aria-hidden="true">share</mat-icon>
+      <span>{{ cantidadCompartidos() }}</span>
+    </button>
+
     @if (!modoDetalle()) {
       <a
         mat-button

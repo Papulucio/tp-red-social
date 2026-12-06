@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadRequestException,
   ForbiddenException,
   Injectable,
@@ -7,11 +7,14 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
 import type { AuthUser } from '../auth/interfaces/auth-user.interface.js';
+import { UsersService } from '../users/users.service.js';
 import { CreateCommentDto } from './dto/create-comment.dto.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { QueryCommentsDto } from './dto/query-comments.dto.js';
 import { QueryPostsDto } from './dto/query-posts.dto.js';
+import { SharePostDto } from './dto/share-post.dto.js';
 import { UpdateCommentDto } from './dto/update-comment.dto.js';
+import { Compartido, CompartidoDocument } from './schemas/compartido.schema.js';
 import { Like, LikeDocument } from './schemas/like.schema.js';
 import { Comentario, Post, PostDocument } from './schemas/post.schema.js';
 
@@ -33,13 +36,16 @@ export class PostsService {
   constructor(
     @InjectModel(Post.name) private readonly postModel: Model<PostDocument>,
     @InjectModel(Like.name) private readonly likeModel: Model<LikeDocument>,
+    @InjectModel(Compartido.name)
+    private readonly compartidoModel: Model<CompartidoDocument>,
+    private readonly usersService: UsersService,
   ) {}
 
   async create(
     dto: CreatePostDto,
     userId: string,
     file?: Express.Multer.File,
-  ): Promise<PostDocument | null> {
+  ) {
     const post = new this.postModel({
       titulo: dto.titulo,
       mensaje: dto.mensaje,
@@ -47,10 +53,11 @@ export class PostsService {
       autor: new Types.ObjectId(userId),
     });
     const saved = await post.save();
-    return this.populateOne(saved._id.toString());
+    const poblado = await this.populateOne(saved._id.toString());
+    return this.aPostResponse(poblado, userId);
   }
 
-  async findAll(query: QueryPostsDto) {
+  async findAll(query: QueryPostsDto, currentUserId?: string) {
     const filter = query.userId
       ? { activo: true, autor: new Types.ObjectId(query.userId) }
       : { activo: true };
@@ -62,27 +69,29 @@ export class PostsService {
     let publicaciones: PostDocument[];
 
     if (query.sort === 'likes') {
-      const ordenados = (await this.postModel.aggregate([
-        { $match: filter },
-        { $addFields: { cantidadLikes: { $size: '$meGusta' } } },
-        { $sort: { cantidadLikes: -1, createdAt: -1 } },
-        { $skip: offset },
-        { $limit: limit },
-        { $project: { _id: 1 } },
-      ])) as { _id: Types.ObjectId }[];
-
-      const ids = ordenados.map((item) => item._id);
-      const encontrados = await this.postModel
-        .find({ _id: { $in: ids } })
-        .populate({ path: 'autor', select: AUTOR_SELECT })
-        .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
-        .exec();
-      const porId = new Map(
-        encontrados.map((post) => [post._id.toString(), post]),
+      publicaciones = await this.findOrdenado(
+        filter,
+        { cantidadLikes: -1, createdAt: -1 },
+        { cantidadLikes: { $size: '$meGusta' } },
+        offset,
+        limit,
       );
-      publicaciones = ids
-        .map((id) => porId.get(id.toString()))
-        .filter(Boolean) as PostDocument[];
+    } else if (query.sort === 'guardados') {
+      publicaciones = await this.findOrdenado(
+        filter,
+        { cantidadGuardados: -1, createdAt: -1 },
+        { cantidadGuardados: { $size: '$guardados' } },
+        offset,
+        limit,
+      );
+    } else if (query.sort === 'compartidos') {
+      publicaciones = await this.findOrdenado(
+        filter,
+        { cantidadCompartidos: -1, createdAt: -1 },
+        { cantidadCompartidos: { $ifNull: ['$cantidadCompartidos', 0] } },
+        offset,
+        limit,
+      );
     } else {
       publicaciones = await this.postModel
         .find(filter)
@@ -101,16 +110,21 @@ export class PostsService {
       page: query.page ?? Math.floor(offset / limit) + 1,
       hasMore: offset + publicaciones.length < total,
       totalPages: Math.ceil(total / limit),
-      publicaciones,
+      publicaciones: publicaciones.map((post) =>
+        this.aPostResponse(post, currentUserId),
+      ),
     };
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, currentUserId?: string) {
     const post = await this.populateOne(id);
     if (!post || !post.activo) {
       throw new NotFoundException('Publicación no encontrada');
     }
-    const detalle = post.toJSON() as unknown as Record<string, unknown>;
+    const detalle = this.aPostResponse(post, currentUserId) as Record<
+      string,
+      unknown
+    >;
     detalle.comentarios = [];
     return detalle;
   }
@@ -150,7 +164,7 @@ export class PostsService {
       createdAt: new Date(),
     });
 
-    return this.populateOne(id);
+    return this.obtenerRespuesta(id, user.userId);
   }
 
   async unlike(id: string, user: AuthUser) {
@@ -174,7 +188,143 @@ export class PostsService {
       { $set: { activo: false } },
     );
 
-    return this.populateOne(id);
+    return this.obtenerRespuesta(id, user.userId);
+  }
+
+  async guardar(id: string, user: AuthUser) {
+    const post = await this.getActivePost(id);
+    const yaGuardada = post.guardados.some((u) => u.toString() === user.userId);
+    if (yaGuardada) {
+      throw new BadRequestException('Ya guardaste esta publicación');
+    }
+
+    post.guardados.push(new Types.ObjectId(user.userId));
+    await post.save();
+    return this.obtenerRespuesta(id, user.userId);
+  }
+
+  async quitarGuardado(id: string, user: AuthUser) {
+    const post = await this.getActivePost(id);
+    const indice = post.guardados.findIndex((u) => u.toString() === user.userId);
+    if (indice === -1) {
+      throw new BadRequestException('No tenías guardada esta publicación');
+    }
+
+    post.guardados.splice(indice, 1);
+    await post.save();
+    return this.obtenerRespuesta(id, user.userId);
+  }
+
+  async listarGuardadas(query: QueryPostsDto, user: AuthUser) {
+    const filter = {
+      activo: true,
+      guardados: new Types.ObjectId(user.userId),
+    };
+    const limit = query.limit ?? 10;
+    const offset = query.page ? (query.page - 1) * limit : (query.offset ?? 0);
+    const total = await this.postModel.countDocuments(filter).exec();
+    const publicaciones = await this.postModel
+      .find(filter)
+      .sort({ createdAt: -1 })
+      .skip(offset)
+      .limit(limit)
+      .populate({ path: 'autor', select: AUTOR_SELECT })
+      .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
+      .exec();
+
+    return {
+      total,
+      offset,
+      limit,
+      page: query.page ?? Math.floor(offset / limit) + 1,
+      hasMore: offset + publicaciones.length < total,
+      totalPages: Math.ceil(total / limit),
+      publicaciones: publicaciones.map((post) => this.aPostResponse(post, user.userId)),
+    };
+  }
+
+  async compartir(id: string, user: AuthUser, dto: SharePostDto) {
+    const post = await this.getActivePost(id);
+    if (!isValidObjectId(dto.usuarioDestinoId)) {
+      throw new BadRequestException('El usuario destino no es válido');
+    }
+    if (dto.usuarioDestinoId === user.userId) {
+      throw new BadRequestException('No podés compartir una publicación con vos mismo');
+    }
+
+    const receptor = await this.usersService.findById(dto.usuarioDestinoId);
+    if (!receptor.activo) {
+      throw new BadRequestException('El usuario destino no está disponible');
+    }
+
+    const existente = await this.compartidoModel
+      .findOne({
+        publicacion: post._id,
+        emisor: new Types.ObjectId(user.userId),
+        receptor: receptor._id,
+      })
+      .exec();
+    if (existente) {
+      throw new BadRequestException('Ya compartiste esta publicación con ese usuario');
+    }
+
+    await this.compartidoModel.create({
+      publicacion: post._id,
+      emisor: new Types.ObjectId(user.userId),
+      receptor: receptor._id,
+    });
+    await this.postModel.updateOne(
+      { _id: post._id },
+      { $inc: { cantidadCompartidos: 1 } },
+    );
+
+    return { message: 'Publicación compartida correctamente' };
+  }
+
+  async listarCompartidosConmigo(query: QueryPostsDto, user: AuthUser) {
+    const filter = { receptor: new Types.ObjectId(user.userId) };
+    const limit = query.limit ?? 10;
+    const offset = query.page ? (query.page - 1) * limit : (query.offset ?? 0);
+    const total = await this.compartidoModel.countDocuments(filter).exec();
+    const compartidos = await this.compartidoModel
+      .find(filter)
+      .sort({ createdAt: -1 })
+      .skip(offset)
+      .limit(limit)
+      .populate({ path: 'emisor', select: AUTOR_SELECT })
+      .populate({
+        path: 'publicacion',
+        populate: [
+          { path: 'autor', select: AUTOR_SELECT },
+          { path: 'comentarios.autor', select: AUTOR_SELECT },
+        ],
+      })
+      .exec();
+
+    const items = compartidos
+      .map((item) => {
+        const publicacion = item.publicacion as unknown as PostDocument | null;
+        if (!publicacion || (publicacion as unknown as { activo?: boolean }).activo === false) {
+          return null;
+        }
+        return {
+          _id: item._id.toString(),
+          fecha: item.createdAt?.toISOString() ?? new Date().toISOString(),
+          emisor: item.emisor,
+          publicacion: this.aPostResponse(publicacion, user.userId),
+        };
+      })
+      .filter(Boolean);
+
+    return {
+      total,
+      offset,
+      limit,
+      page: query.page ?? Math.floor(offset / limit) + 1,
+      hasMore: offset + compartidos.length < total,
+      totalPages: Math.ceil(total / limit),
+      compartidos: items,
+    };
   }
 
   async listComments(id: string, query: QueryCommentsDto) {
@@ -255,6 +405,39 @@ export class PostsService {
     return this.aComentarioResponse(actualizado as ComentarioConId);
   }
 
+  private async findOrdenado(
+    filter: Record<string, unknown>,
+    sort: Record<string, 1 | -1>,
+    addFields: Record<string, unknown>,
+    offset: number,
+    limit: number,
+  ): Promise<PostDocument[]> {
+    const ordenados = (await this.postModel.aggregate([
+      { $match: filter },
+      { $addFields: addFields },
+      { $sort: sort },
+      { $skip: offset },
+      { $limit: limit },
+      { $project: { _id: 1 } },
+    ])) as { _id: Types.ObjectId }[];
+
+    const ids = ordenados.map((item) => item._id);
+    if (ids.length === 0) {
+      return [];
+    }
+    const encontrados = await this.postModel
+      .find({ _id: { $in: ids } })
+      .populate({ path: 'autor', select: AUTOR_SELECT })
+      .populate({ path: 'comentarios.autor', select: AUTOR_SELECT })
+      .exec();
+    const porId = new Map(
+      encontrados.map((post) => [post._id.toString(), post]),
+    );
+    return ids
+      .map((id) => porId.get(id.toString()))
+      .filter(Boolean) as PostDocument[];
+  }
+
   private async getActivePost(id: string): Promise<PostDocument> {
     if (!isValidObjectId(id)) {
       throw new NotFoundException('Publicación no encontrada');
@@ -288,6 +471,11 @@ export class PostsService {
     return post;
   }
 
+  private async obtenerRespuesta(id: string, currentUserId?: string) {
+    const post = await this.populateOne(id);
+    return this.aPostResponse(post, currentUserId);
+  }
+
   private aComentarioResponse(
     comentario: ComentarioConId,
   ): ComentarioResponse {
@@ -298,6 +486,23 @@ export class PostsService {
       fecha: new Date(comentario.fecha).toISOString(),
       modificado: Boolean(comentario.modificado),
     };
+  }
+
+  private aPostResponse(post: PostDocument | null, currentUserId?: string) {
+    if (!post) {
+      return null;
+    }
+    const base = typeof (post as unknown as { toJSON?: () => unknown }).toJSON === 'function'
+      ? (post as unknown as { toJSON: () => unknown }).toJSON()
+      : post;
+    const obj = { ...(base as Record<string, unknown>) };
+    const guardados = (post.guardados ?? []) as Types.ObjectId[];
+    obj.cantidadGuardados = guardados.length;
+    obj.cantidadCompartidos = (post as unknown as { cantidadCompartidos?: number }).cantidadCompartidos ?? 0;
+    obj.guardadoPorUsuarioActual = currentUserId
+      ? guardados.some((u) => u.toString() === currentUserId)
+      : false;
+    return obj;
   }
 
   private populateOne(id: string): Promise<PostDocument | null> {

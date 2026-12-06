@@ -5,12 +5,13 @@ import { environment } from '../../../environments/environment';
 import {
   Comentario,
   ComentariosResponse,
+  CompartidosResponse,
   Post,
   PostListResponse,
 } from '../models/post.model';
 
 export interface PostQuery {
-  sort?: 'fecha' | 'likes';
+  sort?: 'fecha' | 'likes' | 'guardados' | 'compartidos';
   userId?: string;
   page?: number;
   offset?: number;
@@ -47,6 +48,22 @@ export class PostService {
     return this.http.get<PostListResponse>(this.apiUrl, { params });
   }
 
+  listarGuardadas(query: PostQuery = {}): Observable<PostListResponse> {
+    let params = new HttpParams();
+    if (query.page !== undefined) params = params.set('page', query.page);
+    if (query.offset !== undefined) params = params.set('offset', query.offset);
+    if (query.limit !== undefined) params = params.set('limit', query.limit);
+    return this.http.get<PostListResponse>(`${this.apiUrl}/guardadas`, { params });
+  }
+
+  listarCompartidasConmigo(query: PostQuery = {}): Observable<CompartidosResponse> {
+    let params = new HttpParams();
+    if (query.page !== undefined) params = params.set('page', query.page);
+    if (query.offset !== undefined) params = params.set('offset', query.offset);
+    if (query.limit !== undefined) params = params.set('limit', query.limit);
+    return this.http.get<CompartidosResponse>(`${this.apiUrl}/compartidas-conmigo`, { params });
+  }
+
   obtener(id: string): Observable<Post> {
     return this.http.get<Post>(`${this.apiUrl}/${id}`).pipe(
       catchError((error: HttpErrorResponse) => {
@@ -80,6 +97,20 @@ export class PostService {
 
   quitarLike(id: string): Observable<Post> {
     return this.http.delete<Post>(`${this.apiUrl}/${id}/like`);
+  }
+
+  guardar(id: string): Observable<Post> {
+    return this.http.post<Post>(`${this.apiUrl}/${id}/guardar`, {});
+  }
+
+  quitarGuardado(id: string): Observable<Post> {
+    return this.http.delete<Post>(`${this.apiUrl}/${id}/guardar`);
+  }
+
+  compartir(id: string, usuarioDestinoId: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/${id}/compartir`, {
+      usuarioDestinoId,
+    });
   }
 
   listarComentarios(

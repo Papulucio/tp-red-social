@@ -1,0 +1,47 @@
+﻿<section class="app-container feed">
+  <header class="feed__cabecera">
+    <div>
+      <h1 class="feed__titulo">Compartidos conmigo</h1>
+      <p class="feed__subtitulo">Publicaciones que otros usuarios te compartieron</p>
+    </div>
+    <a mat-stroked-button routerLink="/publicaciones">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Volver al feed
+    </a>
+  </header>
+
+  @if (cargando()) {
+    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando compartidos" /></div>
+  } @else if (items().length === 0) {
+    <mat-card class="feed__vacio" appearance="outlined">
+      <mat-icon aria-hidden="true">share</mat-icon>
+      <h2>No tenés publicaciones compartidas</h2>
+      <p>Cuando alguien te comparta una publicación, va a aparecer acá.</p>
+    </mat-card>
+  } @else {
+    <div class="feed__lista">
+      @for (item of items(); track item._id) {
+        <div class="compartido">
+          <div class="compartido__meta">
+            <mat-icon aria-hidden="true">share</mat-icon>
+            <span>Compartido por <strong>{{ nombreEmisor(item.emisor) }}</strong> {{ usuarioEmisor(item.emisor) }}</span>
+            <span class="compartido__fecha">{{ item.fecha | date: 'short' }}</span>
+          </div>
+          <app-publicacion-card
+            [post]="item.publicacion"
+            [currentUser]="auth.currentUser()"
+            (actualizado)="actualizar($event)"
+            (eliminado)="eliminar($event)"
+          />
+        </div>
+      }
+    </div>
+    @if (hasMore()) {
+      <div class="feed__mas">
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()">
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más }
+        </button>
+      </div>
+    }
+  }
+</section>

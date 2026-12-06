@@ -123,6 +123,14 @@
   color: #e53935;
 }
 
+.accion-guardar.activo {
+  color: var(--mat-sys-primary);
+}
+
+.accion-guardar.activo mat-icon {
+  color: var(--mat-sys-primary);
+}
+
 .comentarios {
   padding: 12px 16px 16px;
 }

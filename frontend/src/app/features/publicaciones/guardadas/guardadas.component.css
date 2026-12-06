@@ -1,0 +1,7 @@
+﻿.feed__cabecera { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.feed__titulo { margin:0; font-size:1.8rem; }
+.feed__subtitulo { margin:4px 0 0; color: var(--mat-sys-on-surface-variant); }
+.feed__lista { display:flex; flex-direction:column; gap:16px; }
+.feed__estado, .feed__mas { display:flex; justify-content:center; padding:24px; }
+.feed__vacio { padding:32px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.feed__vacio mat-icon { font-size:40px; width:40px; height:40px; color: var(--mat-sys-primary); }

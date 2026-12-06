@@ -2,6 +2,7 @@ import { type Model } from 'mongoose';
 import { vi } from 'vitest';
 import type { PostDocument } from './schemas/post.schema.js';
 import { PostsService } from './posts.service.js';
+import { UsersService } from '../users/users.service.js';
 
 describe('PostsService - paginación', () => {
   let consulta: {
@@ -35,7 +36,9 @@ describe('PostsService - paginación', () => {
     };
     service = new PostsService(
       model as unknown as Model<PostDocument>,
-      {} as unknown as Model<never>,
+      {} as any,
+      {} as any,
+      {} as unknown as UsersService,
     );
   });
 
@@ -68,5 +71,35 @@ describe('PostsService - paginación', () => {
       ]),
     );
     expect(resultado.publicaciones).toHaveLength(1);
+  });
+
+  it('ordena por guardados con una agregación paginada', async () => {
+    model.aggregate.mockResolvedValue([{ _id: 'post-1' }]);
+    consulta.exec.mockResolvedValue([{ _id: { toString: () => 'post-1' }, guardados: [] }]);
+
+    await service.findAll({ sort: 'guardados', page: 1, limit: 5 });
+
+    expect(model.aggregate).toHaveBeenCalledWith(
+      expect.arrayContaining([
+        expect.objectContaining({
+          $addFields: { cantidadGuardados: { $size: '$guardados' } },
+        }),
+      ]),
+    );
+  });
+
+  it('ordena por compartidos con una agregación paginada', async () => {
+    model.aggregate.mockResolvedValue([{ _id: 'post-1' }]);
+    consulta.exec.mockResolvedValue([{ _id: { toString: () => 'post-1' }, guardados: [] }]);
+
+    await service.findAll({ sort: 'compartidos', page: 1, limit: 5 });
+
+    expect(model.aggregate).toHaveBeenCalledWith(
+      expect.arrayContaining([
+        expect.objectContaining({
+          $addFields: { cantidadCompartidos: { $ifNull: ['$cantidadCompartidos', 0] } },
+        }),
+      ]),
+    );
   });
 });

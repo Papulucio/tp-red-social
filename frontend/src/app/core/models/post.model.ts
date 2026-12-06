@@ -20,6 +20,10 @@ export interface Post {
   imagenUrl: string;
   autor: AutorResumen | string;
   meGusta: string[];
+  guardados?: string[];
+  cantidadGuardados?: number;
+  cantidadCompartidos?: number;
+  guardadoPorUsuarioActual?: boolean;
   comentarios: Comentario[];
   activo: boolean;
   createdAt: string;
@@ -42,4 +46,21 @@ export interface ComentariosResponse {
   limit: number;
   hasMore: boolean;
   comentarios: Comentario[];
+}
+
+export interface CompartidoItem {
+  _id: string;
+  fecha: string;
+  emisor: AutorResumen | string;
+  publicacion: Post;
+}
+
+export interface CompartidosResponse {
+  total: number;
+  offset: number;
+  limit: number;
+  page?: number;
+  hasMore: boolean;
+  totalPages: number;
+  compartidos: CompartidoItem[];
 }

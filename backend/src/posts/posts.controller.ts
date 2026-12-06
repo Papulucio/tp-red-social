@@ -1,4 +1,4 @@
-import {
+﻿import {
   Body,
   Controller,
   Delete,
@@ -22,6 +22,7 @@ import { CreateCommentDto } from './dto/create-comment.dto.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { QueryCommentsDto } from './dto/query-comments.dto.js';
 import { QueryPostsDto } from './dto/query-posts.dto.js';
+import { SharePostDto } from './dto/share-post.dto.js';
 import { UpdateCommentDto } from './dto/update-comment.dto.js';
 import { PostsService } from './posts.service.js';
 
@@ -42,8 +43,21 @@ export class PostsController {
   }
 
   @Get()
-  findAll(@Query() query: QueryPostsDto) {
-    return this.postsService.findAll(query);
+  findAll(@Query() query: QueryPostsDto, @GetUser() user: AuthUser) {
+    return this.postsService.findAll(query, user.userId);
+  }
+
+  @Get('guardadas')
+  listarGuardadas(@Query() query: QueryPostsDto, @GetUser() user: AuthUser) {
+    return this.postsService.listarGuardadas(query, user);
+  }
+
+  @Get('compartidas-conmigo')
+  listarCompartidasConmigo(
+    @Query() query: QueryPostsDto,
+    @GetUser() user: AuthUser,
+  ) {
+    return this.postsService.listarCompartidosConmigo(query, user);
   }
 
   @Get(':id/comentarios')
@@ -55,8 +69,8 @@ export class PostsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.postsService.findOne(id);
+  findOne(@Param('id') id: string, @GetUser() user: AuthUser) {
+    return this.postsService.findOne(id, user.userId);
   }
 
   @Put(':pubId/comentarios/:commentId')
@@ -85,6 +99,34 @@ export class PostsController {
   @HttpCode(HttpStatus.OK)
   unlike(@Param('id') id: string, @GetUser() user: AuthUser) {
     return this.postsService.unlike(id, user);
+  }
+
+  @Post(':id/guardar')
+  @HttpCode(HttpStatus.CREATED)
+  guardar(@Param('id') id: string, @GetUser() user: AuthUser) {
+    return this.postsService.guardar(id, user);
+  }
+
+  @Delete(':id/guardar')
+  @HttpCode(HttpStatus.OK)
+  quitarGuardado(@Param('id') id: string, @GetUser() user: AuthUser) {
+    return this.postsService.quitarGuardado(id, user);
+  }
+
+  @Post(':id/quitar-guardado')
+  @HttpCode(HttpStatus.OK)
+  quitarGuardadoPost(@Param('id') id: string, @GetUser() user: AuthUser) {
+    return this.postsService.quitarGuardado(id, user);
+  }
+
+  @Post(':id/compartir')
+  @HttpCode(HttpStatus.CREATED)
+  compartir(
+    @Param('id') id: string,
+    @GetUser() user: AuthUser,
+    @Body() dto: SharePostDto,
+  ) {
+    return this.postsService.compartir(id, user, dto);
   }
 
   @Post(':id/comentarios')

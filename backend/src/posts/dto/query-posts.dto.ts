@@ -10,8 +10,10 @@ import {
 
 export class QueryPostsDto {
   @IsOptional()
-  @IsIn(['fecha', 'likes'], { message: "El orden debe ser 'fecha' o 'likes'" })
-  sort?: 'fecha' | 'likes';
+  @IsIn(['fecha', 'likes', 'guardados', 'compartidos'], {
+    message: "El orden debe ser 'fecha', 'likes', 'guardados' o 'compartidos'",
+  })
+  sort?: 'fecha' | 'likes' | 'guardados' | 'compartidos';
 
   @IsOptional()
   @IsMongoId({ message: 'El userId no es válido' })

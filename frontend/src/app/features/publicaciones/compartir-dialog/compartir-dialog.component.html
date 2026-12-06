@@ -1,0 +1,54 @@
+﻿<h2 mat-dialog-title>Compartir publicación</h2>
+<mat-dialog-content class="compartir">
+  <p class="compartir__sub">Elegí un usuario para compartir <strong>{{ data.titulo }}</strong>.</p>
+
+  <div class="compartir__busqueda">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compartir__campo">
+      <mat-label>Buscar usuario</mat-label>
+      <input
+        matInput
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+        (keyup.enter)="buscar()"
+        placeholder="Nombre o usuario"
+      />
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+    </mat-form-field>
+    <button mat-stroked-button type="button" (click)="buscar()" [disabled]="cargando()">Buscar</button>
+  </div>
+
+  @if (cargando()) {
+    <div class="compartir__estado"><mat-spinner diameter="32" /></div>
+  } @else if (usuarios().length === 0) {
+    <p class="compartir__vacio">No se encontraron usuarios disponibles.</p>
+  } @else {
+    <mat-selection-list [multiple]="false" aria-label="Usuarios disponibles">
+      @for (usuario of usuarios(); track usuario._id) {
+        <mat-list-option
+          [selected]="seleccionadoId() === usuario._id"
+          (click)="seleccionar(usuario._id)"
+        >
+          <div class="compartir__usuario">
+            @if (usuario.imagenPerfil) {
+              <img class="compartir__avatar" [src]="urlImagen(usuario.imagenPerfil)" [alt]="'Foto de ' + usuario.nombreUsuario" />
+            } @else {
+              <div class="compartir__avatar compartir__avatar--placeholder" aria-hidden="true">
+                {{ usuario.nombre.charAt(0) }}{{ usuario.apellido.charAt(0) }}
+              </div>
+            }
+            <div class="compartir__datos">
+              <span class="compartir__nombre">{{ nombre(usuario) }}</span>
+              <span class="compartir__alias">@{{ usuario.nombreUsuario }}</span>
+            </div>
+          </div>
+        </mat-list-option>
+      }
+    </mat-selection-list>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cerrar()" [disabled]="!!enviandoId()">Cancelar</button>
+  <button mat-flat-button color="primary" type="button" (click)="compartir()" [disabled]="!seleccionadoId() || !!enviandoId()">
+    @if (enviandoId()) { <mat-spinner diameter="18" /> } @else { Compartir }
+  </button>
+</mat-dialog-actions>

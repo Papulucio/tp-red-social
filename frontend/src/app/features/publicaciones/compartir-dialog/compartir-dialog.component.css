@@ -1,0 +1,12 @@
+﻿.compartir { display:flex; flex-direction:column; gap:12px; min-width:min(480px, 80vw); }
+.compartir__sub { margin:0; color: var(--mat-sys-on-surface-variant); }
+.compartir__busqueda { display:flex; gap:8px; align-items:flex-start; }
+.compartir__campo { flex:1; }
+.compartir__estado, .compartir__vacio { padding:16px; text-align:center; color: var(--mat-sys-on-surface-variant); }
+.compartir__usuario { display:flex; align-items:center; gap:10px; padding:4px 0; }
+.compartir__avatar { width:36px; height:36px; border-radius:50%; object-fit:cover; background: var(--mat-sys-surface-container-high); }
+.compartir__avatar--placeholder { display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color: var(--mat-sys-primary); }
+.compartir__datos { display:flex; flex-direction:column; line-height:1.2; }
+.compartir__nombre { font-weight:500; }
+.compartir__alias { font-size:.82rem; color: var(--mat-sys-on-surface-variant); }
+@media (max-width: 640px) { .compartir { min-width: 0; } .compartir__busqueda { flex-direction:column; align-items:stretch; } }

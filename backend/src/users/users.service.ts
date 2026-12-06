@@ -97,6 +97,30 @@ export class UsersService {
     return this.userModel.find().sort({ createdAt: -1 }).exec();
   }
 
+  async listarParaCompartir(currentUserId: string, texto = ''): Promise<UserDocument[]> {
+    const filtro: Record<string, unknown> = {
+      activo: true,
+      _id: { $ne: new Types.ObjectId(currentUserId) },
+    };
+
+    const termino = texto.trim();
+    if (termino) {
+      const regex = new RegExp(termino.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      filtro.$or = [
+        { nombre: regex },
+        { apellido: regex },
+        { nombreUsuario: regex },
+      ];
+    }
+
+    return this.userModel
+      .find(filtro)
+      .select('nombre apellido nombreUsuario imagenPerfil')
+      .sort({ nombreUsuario: 1 })
+      .limit(30)
+      .exec();
+  }
+
   async setActivo(id: string, activo: boolean): Promise<UserDocument> {
     const user = await this.findById(id);
     user.activo = activo;

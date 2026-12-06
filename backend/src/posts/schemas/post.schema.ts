@@ -37,6 +37,12 @@ export class Post {
   @Prop({ type: [Types.ObjectId], ref: 'User', default: [] })
   meGusta: Types.ObjectId[];
 
+  @Prop({ type: [Types.ObjectId], ref: 'User', default: [] })
+  guardados: Types.ObjectId[];
+
+  @Prop({ default: 0 })
+  cantidadCompartidos: number;
+
   @Prop({ type: [ComentarioSchema], default: [] })
   comentarios: Comentario[];
 
@@ -50,3 +56,4 @@ export class Post {
 export const PostSchema = SchemaFactory.createForClass(Post);
 PostSchema.index({ activo: 1, createdAt: -1 });
 PostSchema.index({ autor: 1, activo: 1, createdAt: -1 });
+PostSchema.index({ guardados: 1, activo: 1 });

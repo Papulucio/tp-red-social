@@ -51,7 +51,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit {
   readonly cargando = signal(false);
   readonly cargandoMas = signal(false);
   readonly hasMore = signal(false);
-  readonly orden = signal<'fecha' | 'likes'>('fecha');
+  readonly orden = signal<'fecha' | 'likes' | 'guardados' | 'compartidos'>('fecha');
   readonly offset = signal(0);
   readonly limite = signal(10);
 
@@ -139,7 +139,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit {
     }
   }
 
-  cambiarOrden(orden: 'fecha' | 'likes'): void {
+  cambiarOrden(orden: 'fecha' | 'likes' | 'guardados' | 'compartidos'): void {
     if (this.orden() === orden) {
       return;
     }
