@@ -1,3 +1,20 @@
+/**
+ * Archivo: features/auth/registro/registro.component.ts
+ * Propósito: pantalla de registro con formulario, validaciones y carga opcional de foto de perfil.
+ * Miembros y comunicación:
+ *  - nombre
+ *  - apellido
+ *  - correo
+ *  - nombreUsuario
+ *  - password
+ *  - repetirPassword
+ *  - fechaNacimiento
+ *  - descripcion
+ *  - seleccionarArchivo
+ *  - quitarImagen
+ *  - enviar
+ * Se comunica con: registro.component.html:2 (plantilla), AuthService.registro, NotificationService, validadores y extraerMensajeError.
+ */
 import { Component, inject, signal } from '@angular/core';
 import {
   FormBuilder,
@@ -20,142 +37,157 @@ import {
   passwordsCoinciden,
 } from '../../../core/validators/password.validator';
 
-@Component({
-  selector: 'app-registro',
-  imports: [
-    ReactiveFormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-    MatTooltipModule,
-    RouterLink,
-  ],
-  templateUrl: './registro.component.html',
-  styleUrl: './registro.component.css',
-})
-export class RegistroComponent {
-  private readonly fb = inject(FormBuilder);
-  private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
-  private readonly notificacion = inject(NotificationService);
+@Component({ // decorador de componente
+  selector: 'app-registro', // selector app-registro
+  imports: [ // imports
+    ReactiveFormsModule, // formularios reactivos
+    MatCardModule, // módulo de tarjeta
+    MatFormFieldModule, // módulo de campo de formulario
+    MatInputModule, // módulo de input
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatProgressSpinnerModule, // módulo de spinner
+    MatTooltipModule, // módulo de tooltip
+    RouterLink, // enlace de router
+  ], // cierra los imports
+  templateUrl: './registro.component.html', // plantilla externa
+  styleUrl: './registro.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del componente de registro; cargado por la ruta /registro (app.routes.ts:25).
+export class RegistroComponent { // clase del componente
+  // FormBuilder inyectado.
+  private readonly fb = inject(FormBuilder); // FormBuilder inyectado
+  // Servicio de autenticación inyectado.
+  private readonly auth = inject(AuthService); // AuthService inyectado
+  // Router inyectado.
+  private readonly router = inject(Router); // Router inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
-  readonly cargando = signal(false);
-  readonly ocultarPassword = signal(true);
-  readonly ocultarRepetir = signal(true);
-  readonly previsualizacion = signal<string | null>(null);
+  // Se?al de carga; usada en registro.component.html:227,229,230.
+  readonly cargando = signal(false); // señal de carga
+  // Oculta la contrase?a; usada en registro.component.html:130,142,146.
+  readonly ocultarPassword = signal(true); // oculta la contraseña
+  // Oculta la repetici?n; usada en registro.component.html:166,178,182.
+  readonly ocultarRepetir = signal(true); // oculta la repetición
+  // Vista previa de la imagen; usada en registro.component.html:32,34,57.
+  readonly previsualizacion = signal<string | null>(null); // vista previa de la imagen
 
-  private archivo: File | null = null;
+  // Archivo de imagen seleccionado.
+  private archivo: File | null = null; // archivo seleccionado
 
-  readonly form = this.fb.nonNullable.group(
-    {
-      nombre: ['', [Validators.required, Validators.maxLength(60)]],
-      apellido: ['', [Validators.required, Validators.maxLength(60)]],
-      correo: ['', [Validators.required, Validators.email]],
-      nombreUsuario: [
-        '',
-        [
-          Validators.required,
-          Validators.pattern(/^[a-zA-Z0-9_.]{3,20}$/),
-        ],
-      ],
-      password: ['', [Validators.required, passwordValidator]],
-      repetirPassword: ['', [Validators.required]],
-      fechaNacimiento: ['', [Validators.required]],
-      descripcion: ['', [Validators.maxLength(200)]],
-    },
-    { validators: passwordsCoinciden },
-  );
+  // Formulario reactivo de registro.
+  readonly form = this.fb.nonNullable.group( // define el formulario
+    { // abre el grupo
+      nombre: ['', [Validators.required, Validators.maxLength(60)]], // nombre requerido con máximo
+      apellido: ['', [Validators.required, Validators.maxLength(60)]], // apellido requerido con máximo
+      correo: ['', [Validators.required, Validators.email]], // correo requerido y válido
+      nombreUsuario: [ // nombre de usuario
+        '', // valor inicial
+        [ // valida formato
+          Validators.required, // requerido
+          Validators.pattern(/^[a-zA-Z0-9_.]{3,20}$/), // patrón permitido
+        ], // cierra la lista de validadores
+      ], // cierra el campo
+      password: ['', [Validators.required, passwordValidator]], // password requerido y validado
+      repetirPassword: ['', [Validators.required]], // repetición requerida
+      fechaNacimiento: ['', [Validators.required]], // fecha de nacimiento requerida
+      descripcion: ['', [Validators.maxLength(200)]], // descripción con máximo
+    }, // cierra el grupo
+    { validators: passwordsCoinciden }, // validador de coincidencia
+  ); // cierra el formulario
 
-  get nombre() {
-    return this.form.controls.nombre;
-  }
-  get apellido() {
-    return this.form.controls.apellido;
-  }
-  get correo() {
-    return this.form.controls.correo;
-  }
-  get nombreUsuario() {
-    return this.form.controls.nombreUsuario;
-  }
-  get password() {
-    return this.form.controls.password;
-  }
-  get repetirPassword() {
-    return this.form.controls.repetirPassword;
-  }
-  get fechaNacimiento() {
-    return this.form.controls.fechaNacimiento;
-  }
-  get descripcion() {
-    return this.form.controls.descripcion;
-  }
+  // Getters de los controles; usados en registro.component.html:74-204 (campos del formulario).
+  get nombre() { // getter nombre
+    return this.form.controls.nombre; // devuelve el control
+  } // cierra el getter
+  get apellido() { // getter apellido
+    return this.form.controls.apellido; // devuelve el control
+  } // cierra el getter
+  get correo() { // getter correo
+    return this.form.controls.correo; // devuelve el control
+  } // cierra el getter
+  get nombreUsuario() { // getter nombreUsuario
+    return this.form.controls.nombreUsuario; // devuelve el control
+  } // cierra el getter
+  get password() { // getter password
+    return this.form.controls.password; // devuelve el control
+  } // cierra el getter
+  get repetirPassword() { // getter repetirPassword
+    return this.form.controls.repetirPassword; // devuelve el control
+  } // cierra el getter
+  get fechaNacimiento() { // getter fechaNacimiento
+    return this.form.controls.fechaNacimiento; // devuelve el control
+  } // cierra el getter
+  get descripcion() { // getter descripcion
+    return this.form.controls.descripcion; // devuelve el control
+  } // cierra el getter
 
-  seleccionarArchivo(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0] ?? null;
+  // Procesa el archivo de imagen; se invoca desde el input file de registro.component.html:54.
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+    const input = event.target as HTMLInputElement; // lee el input del evento
+    const file = input.files?.[0] ?? null; // toma el primer archivo
 
-    if (file && !file.type.startsWith('image/')) {
-      this.notificacion.error('El archivo debe ser una imagen');
-      input.value = '';
-      return;
-    }
-    if (file && file.size > 5 * 1024 * 1024) {
-      this.notificacion.error('La imagen no puede superar los 5 MB');
-      input.value = '';
-      return;
-    }
+    if (file && !file.type.startsWith('image/')) { // si no es una imagen
+      this.notificacion.error('El archivo debe ser una imagen'); // muestra error
+      input.value = ''; // limpia el input
+      return; // sale del método
+    } // cierra el if
+    if (file && file.size > 5 * 1024 * 1024) { // si supera 5 MB
+      this.notificacion.error('La imagen no puede superar los 5 MB'); // muestra error de tamaño
+      input.value = ''; // limpia el input
+      return; // sale del método
+    } // cierra el if
 
-    this.archivo = file;
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => this.previsualizacion.set(reader.result as string);
-      reader.readAsDataURL(file);
-    } else {
-      this.previsualizacion.set(null);
-    }
-  }
+    this.archivo = file; // guarda el archivo
+    if (file) { // si hay archivo
+      const reader = new FileReader(); // crea un lector de archivos
+      reader.onload = () => this.previsualizacion.set(reader.result as string); // al cargar, setea la vista previa
+      reader.readAsDataURL(file); // lee el archivo como data URL
+    } else { // si no hay archivo
+      this.previsualizacion.set(null); // limpia la vista previa
+    } // cierra el if
+  } // cierra el método
 
-  quitarImagen(input: HTMLInputElement): void {
-    this.archivo = null;
-    this.previsualizacion.set(null);
-    input.value = '';
-  }
+  // Quita la imagen seleccionada; se invoca desde registro.component.html:59.
+  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen
+    this.archivo = null; // limpia el archivo
+    this.previsualizacion.set(null); // limpia la vista previa
+    input.value = ''; // limpia el input
+  } // cierra el método
 
-  enviar(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.notificacion.error('Revisá los datos del formulario');
-      return;
-    }
+  // Envía el formulario; se invoca desde el submit de registro.component.html:26.
+  enviar(): void { // método para enviar el registro
+    if (this.form.invalid) { // si el formulario es inválido
+      this.form.markAllAsTouched(); // marca los campos como tocados
+      this.notificacion.error('Revisá los datos del formulario'); // muestra error de formulario
+      return; // sale del método
+    } // cierra el if
 
-    this.cargando.set(true);
-    const valores = this.form.getRawValue();
+    this.cargando.set(true); // activa el estado de carga
+    const valores = this.form.getRawValue(); // lee los valores
 
-    const formData = new FormData();
-    formData.append('nombre', valores.nombre);
-    formData.append('apellido', valores.apellido);
-    formData.append('correo', valores.correo);
-    formData.append('nombreUsuario', valores.nombreUsuario);
-    formData.append('password', valores.password);
-    formData.append('fechaNacimiento', valores.fechaNacimiento);
-    formData.append('descripcion', valores.descripcion ?? '');
-    if (this.archivo) {
-      formData.append('imagenPerfil', this.archivo);
-    }
+    const formData = new FormData(); // crea el FormData
+    formData.append('nombre', valores.nombre); // agrega nombre
+    formData.append('apellido', valores.apellido); // agrega apellido
+    formData.append('correo', valores.correo); // agrega correo
+    formData.append('nombreUsuario', valores.nombreUsuario); // agrega nombre de usuario
+    formData.append('password', valores.password); // agrega password
+    formData.append('fechaNacimiento', valores.fechaNacimiento); // agrega fecha de nacimiento
+    formData.append('descripcion', valores.descripcion ?? ''); // agrega descripción
+    if (this.archivo) { // si hay imagen
+      formData.append('imagenPerfil', this.archivo); // agrega la imagen
+    } // cierra el if
 
-    this.auth.registro(formData).subscribe({
-      next: () => {
-        this.notificacion.success('¡Cuenta creada con éxito!');
-        void this.router.navigate(['/publicaciones']);
-      },
-      error: (error: unknown) => {
-        this.cargando.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
-}
+    this.auth.registro(formData).subscribe({ // llama al registro y se suscribe
+      next: () => { // si responde bien
+        this.notificacion.success('¡Cuenta creada con éxito!'); // muestra notificación de éxito
+        void this.router.navigate(['/publicaciones']); // navega a publicaciones
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.cargando.set(false); // quita el estado de carga
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
+} // cierra la clase

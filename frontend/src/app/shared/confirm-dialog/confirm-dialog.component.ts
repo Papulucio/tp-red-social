@@ -1,3 +1,12 @@
+/**
+ * Archivo: shared/confirm-dialog/confirm-dialog.component.ts
+ * Propósito: diálogo genérico de confirmación con botones de aceptar y cancelar.
+ * Miembros y comunicación:
+ *  - ConfirmDialogData
+ *  - confirmar
+ *  - cancelar
+ * Se comunica con: confirm-dialog.component.html:2 (plantilla) y ConfirmService, que lo abre.
+ */
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
@@ -7,29 +16,33 @@ import {
 } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 
-export interface ConfirmDialogData {
-  titulo: string;
-  mensaje: string;
-  textoConfirmar?: string;
-  textoCancelar?: string;
-  peligro?: boolean;
-}
+// Datos de configuración del diálogo; usados por ConfirmService.abrir.
+export interface ConfirmDialogData { // datos del diálogo
+  titulo: string; // título
+  mensaje: string; // mensaje
+  textoConfirmar?: string; // texto del botón confirmar
+  textoCancelar?: string; // texto del botón cancelar
+  peligro?: boolean; // si es una acción peligrosa
+} // cierra la interfaz
 
-@Component({
-  selector: 'app-confirm-dialog',
-  imports: [MatDialogModule, MatButtonModule, MatIconModule],
-  templateUrl: './confirm-dialog.component.html',
-  styleUrl: './confirm-dialog.component.css',
-})
-export class ConfirmDialogComponent {
-  readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);
-  private readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>);
+@Component({ // decorador de componente
+  selector: 'app-confirm-dialog', // selector app-confirm-dialog
+  imports: [MatDialogModule, MatButtonModule, MatIconModule], // imports de la plantilla
+  templateUrl: './confirm-dialog.component.html', // plantilla externa
+  styleUrl: './confirm-dialog.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del diálogo de confirmación; abierto desde ConfirmService.abrir.
+export class ConfirmDialogComponent { // clase del diálogo
+  readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA); // datos inyectados
+  private readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>); // referencia del diálogo inyectada
 
-  confirmar(): void {
-    this.dialogRef.close(true);
-  }
+  // Confirma el diálogo; se invoca desde la plantilla.
+  confirmar(): void { // confirma
+    this.dialogRef.close(true); // cierra con true
+  } // cierra el método
 
-  cancelar(): void {
-    this.dialogRef.close(false);
-  }
-}
+  // Cancela el diálogo; se invoca desde la plantilla.
+  cancelar(): void { // cancela
+    this.dialogRef.close(false); // cierra con false
+  } // cierra el método
+} // cierra la clase

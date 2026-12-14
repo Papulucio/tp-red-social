@@ -1,3 +1,14 @@
+/**
+ * Archivo: features/mi-perfil/mi-perfil.component.ts
+ * Propósito: muestra el perfil del usuario autenticado con sus últimas publicaciones y edición.
+ * Miembros y comunicación:
+ *  - ngOnInit
+ *  - cargarPublicaciones
+ *  - abrirEditar
+ *  - actualizar
+ *  - eliminar
+ * Se comunica con: mi-perfil.component.html:2 (plantilla), AuthService, UserService, PostService, PublicacionCardComponent y PerfilFormDialogComponent.
+ */
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,95 +29,110 @@ import { extraerMensajeError } from '../../core/utils/error-message';
 import { PublicacionCardComponent } from '../publicaciones/publicacion-card/publicacion-card.component';
 import { PerfilFormDialogComponent } from './perfil-form-dialog/perfil-form-dialog.component';
 
-@Component({
-  selector: 'app-mi-perfil',
-  imports: [
-    DatePipe,
-    PublicacionCardComponent,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatChipsModule,
-    MatDividerModule,
-    MatProgressSpinnerModule,
-  ],
-  templateUrl: './mi-perfil.component.html',
-  styleUrl: './mi-perfil.component.css',
-})
-export class MiPerfilComponent implements OnInit {
-  private readonly auth = inject(AuthService);
-  private readonly userService = inject(UserService);
-  private readonly postService = inject(PostService);
-  private readonly dialog = inject(MatDialog);
-  private readonly notificacion = inject(NotificationService);
+@Component({ // decorador de componente
+  selector: 'app-mi-perfil', // selector app-mi-perfil
+  imports: [ // imports
+    DatePipe, // pipe de fecha
+    PublicacionCardComponent, // tarjeta de publicación
+    MatCardModule, // módulo de tarjeta
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatChipsModule, // módulo de chips
+    MatDividerModule, // módulo de separador
+    MatProgressSpinnerModule, // módulo de spinner
+  ], // cierra los imports
+  templateUrl: './mi-perfil.component.html', // plantilla externa
+  styleUrl: './mi-perfil.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del componente de mi perfil.
+export class MiPerfilComponent implements OnInit { // clase del componente
+  // Servicio de autenticación inyectado.
+  private readonly auth = inject(AuthService); // AuthService inyectado
+  // Servicio de usuarios inyectado.
+  private readonly userService = inject(UserService); // UserService inyectado
+  // Servicio de publicaciones inyectado.
+  private readonly postService = inject(PostService); // PostService inyectado
+  // Servicio de diálogos inyectado.
+  private readonly dialog = inject(MatDialog); // MatDialog inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
-  readonly usuario = this.auth.currentUser;
-  readonly urlImagen = urlImagen;
-  readonly publicaciones = signal<Post[]>([]);
-  readonly cargando = signal(true);
+  // Usuario actual; usado en la plantilla.
+  readonly usuario = this.auth.currentUser; // expone el usuario actual
+  // Utilidad de URLs de imagen; usada en la plantilla.
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  // Publicaciones del usuario; usadas en la plantilla.
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones
+  // Señal de carga; usada en la plantilla.
+  readonly cargando = signal(true); // señal de carga
 
-  ngOnInit(): void {
-    const usuario = this.usuario();
-    if (!usuario) {
-      return;
-    }
+  // Inicializa perfil y publicaciones al entrar.
+  ngOnInit(): void { // hook de inicialización
+    const usuario = this.usuario(); // lee el usuario actual
+    if (!usuario) { // si no hay usuario
+      return; // sale del método
+    } // cierra el if
 
-    this.userService.obtenerPerfil(usuario._id).subscribe({
-      next: (respuesta) => this.auth.updateCurrentUser(respuesta.usuario),
-      error: () => undefined,
-    });
+    this.userService.obtenerPerfil(usuario._id).subscribe({ // trae el perfil y se suscribe
+      next: (respuesta) => this.auth.updateCurrentUser(respuesta.usuario), // actualiza el usuario con los datos frescos
+      error: () => undefined, // ignora errores
+    }); // cierra la suscripción
 
-    this.cargarPublicaciones();
-  }
+    this.cargarPublicaciones(); // carga las publicaciones
+  } // cierra el hook
 
-  cargarPublicaciones(): void {
-    const usuario = this.usuario();
-    if (!usuario) {
-      return;
-    }
-    this.cargando.set(true);
-    this.postService
-      .listar({ userId: usuario._id, sort: 'fecha', limit: 3, offset: 0 })
-      .subscribe({
-        next: (respuesta) => {
-          this.publicaciones.set(respuesta.publicaciones);
-          this.cargando.set(false);
-        },
-        error: (error: unknown) => {
-          this.cargando.set(false);
-          this.notificacion.error(extraerMensajeError(error));
-        },
-      });
-  }
+  // Carga las últimas publicaciones del usuario.
+  cargarPublicaciones(): void { // método que carga publicaciones
+    const usuario = this.usuario(); // lee el usuario actual
+    if (!usuario) { // si no hay usuario
+      return; // sale del método
+    } // cierra el if
+    this.cargando.set(true); // activa el estado de carga
+    this.postService // lista publicaciones del usuario
+      .listar({ userId: usuario._id, sort: 'fecha', limit: 3, offset: 0 }) // con orden por fecha y límite 3
+      .subscribe({ // se suscribe
+        next: (respuesta) => { // al responder
+          this.publicaciones.set(respuesta.publicaciones); // setea las publicaciones
+          this.cargando.set(false); // quita el estado de carga
+        }, // cierra el next
+        error: (error: unknown) => { // si hay error
+          this.cargando.set(false); // quita el estado de carga
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        }, // cierra el error
+      }); // cierra la suscripción
+  } // cierra el método
 
-  abrirEditar(): void {
-    const usuario = this.usuario();
-    if (!usuario) {
-      return;
-    }
-    this.dialog
-      .open(PerfilFormDialogComponent, {
-        data: usuario,
-        width: '560px',
-        maxWidth: '95vw',
-        autoFocus: false,
-      })
-      .afterClosed()
-      .subscribe((actualizado?: User) => {
-        if (actualizado) {
-          this.auth.updateCurrentUser(actualizado);
-          this.notificacion.success('Perfil actualizado');
-        }
-      });
-  }
+  // Abre el diálogo de edición de perfil; se invoca desde la plantilla.
+  abrirEditar(): void { // método para editar el perfil
+    const usuario = this.usuario(); // lee el usuario actual
+    if (!usuario) { // si no hay usuario
+      return; // sale del método
+    } // cierra el if
+    this.dialog // abre el diálogo
+      .open(PerfilFormDialogComponent, { // usa el diálogo de edición de perfil
+        data: usuario, // pasa el usuario como dato
+        width: '560px', // ancho del diálogo
+        maxWidth: '95vw', // ancho máximo
+        autoFocus: false, // sin autofocus
+      }) // cierra la configuración
+      .afterClosed() // espera el cierre
+      .subscribe((actualizado?: User) => { // se suscribe al resultado
+        if (actualizado) { // si hubo cambios
+          this.auth.updateCurrentUser(actualizado); // actualiza el usuario actual
+          this.notificacion.success('Perfil actualizado'); // notifica éxito
+        } // cierra el if
+      }); // cierra la suscripción
+  } // cierra el método
 
-  actualizar(publicacion: Post): void {
-    this.publicaciones.update((lista) =>
-      lista.map((p) => (p._id === publicacion._id ? publicacion : p)),
-    );
-  }
+  // Actualiza una publicación de la lista; usado por los eventos de PublicacionCardComponent.
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada
+    this.publicaciones.update((lista) => // actualiza la lista
+      lista.map((p) => (p._id === publicacion._id ? publicacion : p)), // reemplaza el elemento por id
+    ); // cierra el update
+  } // cierra el método
 
-  eliminar(id: string): void {
-    this.publicaciones.update((lista) => lista.filter((p) => p._id !== id));
-  }
-}
+  // Elimina una publicación de la lista; usado por los eventos de PublicacionCardComponent.
+  eliminar(id: string): void { // quita una publicación eliminada
+    this.publicaciones.update((lista) => lista.filter((p) => p._id !== id)); // filtra por id
+  } // cierra el método
+} // cierra la clase

@@ -1,3 +1,16 @@
+/**
+ * Archivo: features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts
+ * Propósito: diálogo para editar los datos del perfil y la imagen del usuario.
+ * Miembros y comunicación:
+ *  - nombre
+ *  - apellido
+ *  - descripcion
+ *  - fechaNacimiento
+ *  - seleccionarArchivo
+ *  - cerrar
+ *  - enviar
+ * Se comunica con: perfil-form-dialog.component.html:2 (plantilla), UserService.actualizar, NotificationService; lo abren perfil.component.ts y mi-perfil.component.ts.
+ */
 import { Component, inject, signal } from '@angular/core';
 import {
   FormBuilder,
@@ -20,111 +33,125 @@ import { UserService } from '../../../core/services/user.service';
 import { urlImagen } from '../../../core/utils/asset-url';
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
-@Component({
-  selector: 'app-perfil-form-dialog',
-  imports: [
-    ReactiveFormsModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-  ],
-  templateUrl: './perfil-form-dialog.component.html',
-  styleUrl: './perfil-form-dialog.component.css',
-})
-export class PerfilFormDialogComponent {
-  readonly data = inject<User>(MAT_DIALOG_DATA);
-  private readonly fb = inject(FormBuilder);
-  private readonly dialogRef = inject(MatDialogRef<PerfilFormDialogComponent>);
-  private readonly userService = inject(UserService);
-  private readonly notificacion = inject(NotificationService);
+@Component({ // decorador de componente
+  selector: 'app-perfil-form-dialog', // selector app-perfil-form-dialog
+  imports: [ // imports
+    ReactiveFormsModule, // formularios reactivos
+    MatDialogModule, // módulo de diálogo
+    MatFormFieldModule, // módulo de campo de formulario
+    MatInputModule, // módulo de input
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatProgressSpinnerModule, // módulo de spinner
+  ], // cierra los imports
+  templateUrl: './perfil-form-dialog.component.html', // plantilla externa
+  styleUrl: './perfil-form-dialog.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del diálogo de edición de perfil; abierto desde perfil.component.ts:110 y mi-perfil.component.ts:111.
+export class PerfilFormDialogComponent { // clase del diálogo
+  // Datos del usuario recibidos por el diálogo.
+  readonly data = inject<User>(MAT_DIALOG_DATA); // datos inyectados del diálogo
+  // FormBuilder inyectado.
+  private readonly fb = inject(FormBuilder); // FormBuilder inyectado
+  // Referencia al diálogo inyectada.
+  private readonly dialogRef = inject(MatDialogRef<PerfilFormDialogComponent>); // referencia del diálogo inyectada
+  // Servicio de usuarios inyectado.
+  private readonly userService = inject(UserService); // UserService inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
-  readonly cargando = signal(false);
-  readonly previsualizacion = signal<string | null>(
-    urlImagen(this.data.imagenPerfil) || null,
-  );
+  // Señal de carga; usada en la plantilla.
+  readonly cargando = signal(false); // señal de carga
+  // Vista previa de la imagen; usada en la plantilla.
+  readonly previsualizacion = signal<string | null>( // señal de vista previa
+    urlImagen(this.data.imagenPerfil) || null, // inicializa con la imagen actual
+  ); // cierra la señal
 
-  private archivo: File | null = null;
+  // Archivo de imagen seleccionado.
+  private archivo: File | null = null; // archivo seleccionado
 
-  readonly form = this.fb.nonNullable.group({
-    nombre: [this.data.nombre, [Validators.required, Validators.maxLength(60)]],
-    apellido: [
-      this.data.apellido,
-      [Validators.required, Validators.maxLength(60)],
-    ],
-    descripcion: [this.data.descripcion ?? '', [Validators.maxLength(200)]],
-    fechaNacimiento: [
-      this.data.fechaNacimiento ? this.data.fechaNacimiento.slice(0, 10) : '',
-      [Validators.required],
-    ],
-  });
+  // Formulario de edición de perfil.
+  readonly form = this.fb.nonNullable.group({ // define el formulario
+    nombre: [this.data.nombre, [Validators.required, Validators.maxLength(60)]], // nombre con valor actual
+    apellido: [ // apellido
+      this.data.apellido, // valor actual del apellido
+      [Validators.required, Validators.maxLength(60)], // validadores del apellido
+    ], // cierra el campo
+    descripcion: [this.data.descripcion ?? '', [Validators.maxLength(200)]], // descripción con máximo
+    fechaNacimiento: [ // fecha de nacimiento
+      this.data.fechaNacimiento ? this.data.fechaNacimiento.slice(0, 10) : '', // valor actual recortado
+      [Validators.required], // validadores de la fecha
+    ], // cierra el campo
+  }); // cierra el formulario
 
-  get nombre() {
-    return this.form.controls.nombre;
-  }
-  get apellido() {
-    return this.form.controls.apellido;
-  }
-  get descripcion() {
-    return this.form.controls.descripcion;
-  }
-  get fechaNacimiento() {
-    return this.form.controls.fechaNacimiento;
-  }
+  // Getters de los controles; usados en la plantilla.
+  get nombre() { // getter nombre
+    return this.form.controls.nombre; // devuelve el control
+  } // cierra el getter
+  get apellido() { // getter apellido
+    return this.form.controls.apellido; // devuelve el control
+  } // cierra el getter
+  get descripcion() { // getter descripcion
+    return this.form.controls.descripcion; // devuelve el control
+  } // cierra el getter
+  get fechaNacimiento() { // getter fechaNacimiento
+    return this.form.controls.fechaNacimiento; // devuelve el control
+  } // cierra el getter
 
-  seleccionarArchivo(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0] ?? null;
+  // Procesa el archivo de imagen; se invoca desde la plantilla.
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+    const input = event.target as HTMLInputElement; // lee el input del evento
+    const file = input.files?.[0] ?? null; // toma el primer archivo
 
-    if (file && !file.type.startsWith('image/')) {
-      this.notificacion.error('El archivo debe ser una imagen');
-      input.value = '';
-      return;
-    }
-    if (file && file.size > 5 * 1024 * 1024) {
-      this.notificacion.error('La imagen no puede superar los 5 MB');
-      input.value = '';
-      return;
-    }
+    if (file && !file.type.startsWith('image/')) { // si no es una imagen
+      this.notificacion.error('El archivo debe ser una imagen'); // muestra error
+      input.value = ''; // limpia el input
+      return; // sale del método
+    } // cierra el if
+    if (file && file.size > 5 * 1024 * 1024) { // si supera 5 MB
+      this.notificacion.error('La imagen no puede superar los 5 MB'); // muestra error de tamaño
+      input.value = ''; // limpia el input
+      return; // sale del método
+    } // cierra el if
 
-    this.archivo = file;
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => this.previsualizacion.set(reader.result as string);
-      reader.readAsDataURL(file);
-    }
-  }
+    this.archivo = file; // guarda el archivo
+    if (file) { // si hay archivo
+      const reader = new FileReader(); // crea un lector
+      reader.onload = () => this.previsualizacion.set(reader.result as string); // al cargar, setea la vista previa
+      reader.readAsDataURL(file); // lee el archivo
+    } // cierra el if
+  } // cierra el método
 
-  cerrar(): void {
-    this.dialogRef.close();
-  }
+  // Cierra el diálogo; se invoca desde la plantilla.
+  cerrar(): void { // método para cerrar el diálogo
+    this.dialogRef.close(); // cierra sin resultado
+  } // cierra el método
 
-  enviar(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+  // Guarda los cambios; se invoca desde el submit de la plantilla.
+  enviar(): void { // método para guardar cambios
+    if (this.form.invalid) { // si el formulario es inválido
+      this.form.markAllAsTouched(); // marca los campos como tocados
+      return; // sale del método
+    } // cierra el if
 
-    this.cargando.set(true);
-    const valores = this.form.getRawValue();
+    this.cargando.set(true); // activa el estado de carga
+    const valores = this.form.getRawValue(); // lee los valores
 
-    const formData = new FormData();
-    formData.append('nombre', valores.nombre);
-    formData.append('apellido', valores.apellido);
-    formData.append('descripcion', valores.descripcion ?? '');
-    formData.append('fechaNacimiento', valores.fechaNacimiento);
-    if (this.archivo) {
-      formData.append('imagenPerfil', this.archivo);
-    }
+    const formData = new FormData(); // crea el FormData
+    formData.append('nombre', valores.nombre); // agrega nombre
+    formData.append('apellido', valores.apellido); // agrega apellido
+    formData.append('descripcion', valores.descripcion ?? ''); // agrega descripción
+    formData.append('fechaNacimiento', valores.fechaNacimiento); // agrega fecha de nacimiento
+    if (this.archivo) { // si hay imagen
+      formData.append('imagenPerfil', this.archivo); // agrega la imagen
+    } // cierra el if
 
-    this.userService.actualizar(this.data._id, formData).subscribe({
-      next: (usuario) => this.dialogRef.close(usuario),
-      error: (error: unknown) => {
-        this.cargando.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
-}
+    this.userService.actualizar(this.data._id, formData).subscribe({ // actualiza el usuario y se suscribe
+      next: (usuario) => this.dialogRef.close(usuario), // cierra el diálogo con el usuario actualizado
+      error: (error: unknown) => { // si hay error
+        this.cargando.set(false); // quita el estado de carga
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
+} // cierra la clase

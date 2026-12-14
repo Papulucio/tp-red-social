@@ -1,6 +1,14 @@
-export interface AuthUser {
-  userId: string;
-  nombreUsuario: string;
-  correo: string;
-  perfil: string;
-}
+/**
+ * Archivo: auth/interfaces/auth-user.interface.ts
+ * Propósito: define la forma del usuario autenticado que viaja en el request.
+ * Miembros y comunicación:
+ *  - AuthUser
+ * Se comunica con: get-user.decorator.ts, jwt-auth.guard.ts, admin.guard.ts, users.controller.ts y posts.controller.ts, que tipan el usuario con AuthUser.
+ */
+// Interfaz del usuario autenticado; usada en get-user.decorator.ts, jwt-auth.guard.ts, admin.guard.ts, users.controller.ts y posts.controller.ts.
+export interface AuthUser { // declara la interfaz AuthUser
+  userId: string; // id del usuario
+  nombreUsuario: string; // nombre de usuario
+  correo: string; // correo electrónico
+  perfil: string; // perfil o rol del usuario
+} // cierra la interfaz

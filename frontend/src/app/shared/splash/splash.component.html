@@ -1,4 +1,13 @@
-<div class="splash" role="status" aria-live="polite">
-  <mat-spinner diameter="48" aria-label="Verificando sesión" />
-  <p class="splash__texto">Verificando tu sesión...</p>
-</div>
+<!--
+Archivo: shared/splash/splash.component.html
+Propósito: pantalla de carga que se muestra mientras se verifica la sesión.
+Vinculación TS: no enlaza miembros; la renderiza SplashComponent.
+Se comunica con: splash.component.ts (SplashComponent) y app.html:116,119 (se incluye en el @else de sesionLista()).
+-->
+<!-- Contenedor de la pantalla de carga. -->
+<div class="splash" role="status" aria-live="polite"> <!-- contenedor splash -->
+  <!-- Spinner animado con etiqueta accesible. -->
+  <mat-spinner diameter="48" aria-label="Verificando sesión" /> <!-- spinner de carga -->
+  <!-- Mensaje de verificación de sesión. -->
+  <p class="splash__texto">Verificando tu sesión...</p> <!-- texto de estado -->
+</div> <!-- cierra el contenedor -->

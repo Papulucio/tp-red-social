@@ -1,3 +1,14 @@
+/**
+ * Archivo: features/perfil/perfil.component.ts
+ * Propósito: muestra el perfil público de un usuario con sus publicaciones y permite editarlo si es propio.
+ * Miembros y comunicación:
+ *  - ngOnInit
+ *  - esPropio
+ *  - abrirEditar
+ *  - actualizar
+ *  - eliminar
+ * Se comunica con: perfil.component.html:2 (plantilla), UserService, AuthService, ActivatedRoute, PublicacionCardComponent y PerfilFormDialogComponent.
+ */
 import { DatePipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -21,108 +32,124 @@ import { extraerMensajeError } from '../../core/utils/error-message';
 import { PublicacionCardComponent } from '../publicaciones/publicacion-card/publicacion-card.component';
 import { PerfilFormDialogComponent } from '../mi-perfil/perfil-form-dialog/perfil-form-dialog.component';
 
-@Component({
-  selector: 'app-perfil',
-  imports: [
-    DatePipe,
-    PublicacionCardComponent,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatChipsModule,
-    MatDividerModule,
-    MatProgressSpinnerModule,
-  ],
-  templateUrl: './perfil.component.html',
-  styleUrl: './perfil.component.css',
-})
-export class PerfilComponent implements OnInit {
-  private readonly route = inject(ActivatedRoute);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly auth = inject(AuthService);
-  private readonly userService = inject(UserService);
-  private readonly dialog = inject(MatDialog);
-  private readonly notificacion = inject(NotificationService);
+@Component({ // decorador de componente
+  selector: 'app-perfil', // selector app-perfil
+  imports: [ // imports
+    DatePipe, // pipe de fecha
+    PublicacionCardComponent, // tarjeta de publicación
+    MatCardModule, // módulo de tarjeta
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatChipsModule, // módulo de chips
+    MatDividerModule, // módulo de separador
+    MatProgressSpinnerModule, // módulo de spinner
+  ], // cierra los imports
+  templateUrl: './perfil.component.html', // plantilla externa
+  styleUrl: './perfil.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del componente de perfil; cargado por las rutas /perfil/:id y /mi-perfil.
+export class PerfilComponent implements OnInit { // clase del componente
+  // Ruta activa inyectada.
+  private readonly route = inject(ActivatedRoute); // ActivatedRoute inyectado
+  // DestroyRef para cancelar suscripciones.
+  private readonly destroyRef = inject(DestroyRef); // DestroyRef inyectado
+  // Servicio de autenticación inyectado.
+  private readonly auth = inject(AuthService); // AuthService inyectado
+  // Servicio de usuarios inyectado.
+  private readonly userService = inject(UserService); // UserService inyectado
+  // Servicio de diálogos inyectado.
+  private readonly dialog = inject(MatDialog); // MatDialog inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
-  readonly authService = this.auth;
-  readonly urlImagen = urlImagen;
-  readonly perfil = signal<PerfilPublicoResponse | null>(null);
-  readonly cargando = signal(true);
+  // Servicio de autenticación expuesto a la plantilla.
+  readonly authService = this.auth; // expone AuthService a la plantilla
+  // Utilidad de URLs de imagen; usada en la plantilla.
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  // Perfil cargado; usado en la plantilla.
+  readonly perfil = signal<PerfilPublicoResponse | null>(null); // señal con el perfil
+  // Señal de carga; usada en la plantilla.
+  readonly cargando = signal(true); // señal de carga
 
-  readonly esPropio = computed(() => {
-    const actual = this.perfil();
-    return !!actual && actual.usuario._id === this.auth.currentUser()?._id;
-  });
+  // Indica si el perfil es del usuario actual; usado en la plantilla.
+  readonly esPropio = computed(() => { // indica si el perfil es propio
+    const actual = this.perfil(); // lee el perfil cargado
+    return !!actual && actual.usuario._id === this.auth.currentUser()?._id; // compara el id con el del usuario actual
+  }); // cierra el computed
 
-  ngOnInit(): void {
-    this.route.paramMap
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        switchMap((params) => {
-          const id = params.get('id') ?? this.auth.currentUser()?._id ?? '';
-          this.cargando.set(true);
-          return this.userService.obtenerPerfil(id);
-        }),
-      )
-      .subscribe({
-        next: (perfil) => {
-          this.perfil.set(perfil);
-          this.cargando.set(false);
-        },
-        error: (error: unknown) => {
-          this.perfil.set(null);
-          this.cargando.set(false);
-          this.notificacion.error(extraerMensajeError(error));
-        },
-      });
-  }
+  // Carga el perfil según el id de la ruta.
+  ngOnInit(): void { // hook de inicialización
+    this.route.paramMap // escucha los parámetros de la ruta
+      .pipe( // encadena operadores
+        takeUntilDestroyed(this.destroyRef), // cancela al destruir el componente
+        switchMap((params) => { // cambia a la petición del perfil
+          const id = params.get('id') ?? this.auth.currentUser()?._id ?? ''; // toma el id de la ruta o del usuario
+          this.cargando.set(true); // activa el estado de carga
+          return this.userService.obtenerPerfil(id); // pide el perfil público
+        }), // cierra el switchMap
+      ) // cierra el pipe
+      .subscribe({ // se suscribe
+        next: (perfil) => { // al responder
+          this.perfil.set(perfil); // setea el perfil
+          this.cargando.set(false); // quita el estado de carga
+        }, // cierra el next
+        error: (error: unknown) => { // si hay error
+          this.perfil.set(null); // limpia el perfil
+          this.cargando.set(false); // quita el estado de carga
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        }, // cierra el error
+      }); // cierra la suscripción
+  } // cierra el método
 
-  abrirEditar(): void {
-    const actual = this.perfil();
-    if (!actual) {
-      return;
-    }
-    this.dialog
-      .open(PerfilFormDialogComponent, {
-        data: actual.usuario,
-        width: '560px',
-        maxWidth: '95vw',
-        autoFocus: false,
-      })
-      .afterClosed()
-      .subscribe((actualizado?: User) => {
-        if (!actualizado) {
-          return;
-        }
-        this.auth.updateCurrentUser(actualizado);
-        this.perfil.update((valor) =>
-          valor ? { ...valor, usuario: actualizado } : valor,
-        );
-        this.notificacion.success('Perfil actualizado');
-      });
-  }
+  // Abre el diálogo de edición si es el perfil propio.
+  abrirEditar(): void { // método para editar el perfil
+    const actual = this.perfil(); // lee el perfil actual
+    if (!actual) { // si no hay perfil
+      return; // sale del método
+    } // cierra el if
+    this.dialog // abre el diálogo
+      .open(PerfilFormDialogComponent, { // usa el diálogo de edición
+        data: actual.usuario, // pasa el usuario como dato
+        width: '560px', // ancho del diálogo
+        maxWidth: '95vw', // ancho máximo
+        autoFocus: false, // sin autofocus
+      }) // cierra la configuración
+      .afterClosed() // espera el cierre
+      .subscribe((actualizado?: User) => { // se suscribe al resultado
+        if (!actualizado) { // si no hubo cambios
+          return; // sale del método
+        } // cierra el if
+        this.auth.updateCurrentUser(actualizado); // actualiza el usuario actual
+        this.perfil.update((valor) => // actualiza el perfil
+          valor ? { ...valor, usuario: actualizado } : valor, // reemplaza el usuario
+        ); // cierra el update
+        this.notificacion.success('Perfil actualizado'); // notifica éxito
+      }); // cierra la suscripción
+  } // cierra el método
 
-  actualizar(publicacion: Post): void {
-    this.perfil.update((valor) =>
-      valor
-        ? {
-            ...valor,
-            publicaciones: valor.publicaciones.map((p) =>
-              p._id === publicacion._id ? publicacion : p,
-            ),
-          }
-        : valor,
-    );
-  }
+  // Actualiza una publicación de la lista.
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada
+    this.perfil.update((valor) => // actualiza el perfil
+      valor // si hay perfil
+        ? { // abre el objeto
+            ...valor, // conserva el perfil
+            publicaciones: valor.publicaciones.map((p) => // mapea las publicaciones
+              p._id === publicacion._id ? publicacion : p, // reemplaza la que coincide
+            ), // cierra el map
+          } // cierra el objeto
+        : valor, // si no hay perfil lo deja igual
+    ); // cierra el update
+  } // cierra el método
 
-  eliminar(id: string): void {
-    this.perfil.update((valor) =>
-      valor
-        ? {
-            ...valor,
-            publicaciones: valor.publicaciones.filter((p) => p._id !== id),
-          }
-        : valor,
-    );
-  }
-}
+  // Elimina una publicación de la lista.
+  eliminar(id: string): void { // quita una publicación eliminada
+    this.perfil.update((valor) => // actualiza el perfil
+      valor // si hay perfil
+        ? { // abre el objeto
+            ...valor, // conserva el perfil
+            publicaciones: valor.publicaciones.filter((p) => p._id !== id), // filtra las publicaciones
+          } // cierra el objeto
+        : valor, // si no hay perfil lo deja igual
+    ); // cierra el update
+  } // cierra el método
+} // cierra la clase

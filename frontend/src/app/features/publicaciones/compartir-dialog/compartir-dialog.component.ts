@@ -1,4 +1,16 @@
-﻿import { Component, inject, signal } from '@angular/core';
+/**
+ * Archivo: features/publicaciones/compartir-dialog/compartir-dialog.component.ts
+ * Propósito: diálogo para buscar un usuario y compartirle una publicación.
+ * Miembros y comunicación:
+ *  - CompartirDialogData
+ *  - buscar
+ *  - nombre
+ *  - seleccionar
+ *  - compartir
+ *  - cerrar
+ * Se comunica con: compartir-dialog.component.html:2 (plantilla), UserService.listarParaCompartir, PostService.compartir; lo abre PublicacionCardComponent.
+ */
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,83 +26,102 @@ import { UserService } from '../../../core/services/user.service';
 import { urlImagen } from '../../../core/utils/asset-url';
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
-export interface CompartirDialogData {
-  postId: string;
-  titulo: string;
-}
+// Datos que recibe el diálogo.
+export interface CompartirDialogData { // datos del diálogo de compartir
+  postId: string; // id de la publicación
+  titulo: string; // título de la publicación
+} // cierra la interfaz
 
-@Component({
-  selector: 'app-compartir-dialog',
-  imports: [
-    FormsModule,
-    MatDialogModule,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatListModule,
-    MatProgressSpinnerModule,
-  ],
-  templateUrl: './compartir-dialog.component.html',
-  styleUrl: './compartir-dialog.component.css',
-})
-export class CompartirDialogComponent {
-  readonly data = inject<CompartirDialogData>(MAT_DIALOG_DATA);
-  private readonly dialogRef = inject(MatDialogRef<CompartirDialogComponent>);
-  private readonly userService = inject(UserService);
-  private readonly postService = inject(PostService);
-  private readonly notificacion = inject(NotificationService);
+@Component({ // decorador de componente
+  selector: 'app-compartir-dialog', // selector app-compartir-dialog
+  imports: [ // imports
+    FormsModule, // módulo de formularios
+    MatDialogModule, // módulo de diálogo
+    MatButtonModule, // módulo de botón
+    MatFormFieldModule, // módulo de campo de formulario
+    MatIconModule, // módulo de ícono
+    MatInputModule, // módulo de input
+    MatListModule, // módulo de lista
+    MatProgressSpinnerModule, // módulo de spinner
+  ], // cierra los imports
+  templateUrl: './compartir-dialog.component.html', // plantilla externa
+  styleUrl: './compartir-dialog.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del diálogo de compartir; abierto desde publicacion-card.component.ts:236.
+export class CompartirDialogComponent { // clase del diálogo
+  // Datos recibidos por el diálogo.
+  readonly data = inject<CompartirDialogData>(MAT_DIALOG_DATA); // datos inyectados
+  // Referencia al diálogo inyectada.
+  private readonly dialogRef = inject(MatDialogRef<CompartirDialogComponent>); // referencia del diálogo inyectada
+  // Servicio de usuarios inyectado.
+  private readonly userService = inject(UserService); // UserService inyectado
+  // Servicio de publicaciones inyectado.
+  private readonly postService = inject(PostService); // PostService inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
-  readonly urlImagen = urlImagen;
-  readonly busqueda = signal('');
-  readonly usuarios = signal<AutorResumen[]>([]);
-  readonly cargando = signal(true);
-  readonly enviandoId = signal<string | null>(null);
-  readonly seleccionadoId = signal<string | null>(null);
+  // Utilidad de URLs de imagen; usada en la plantilla.
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  // Texto de búsqueda; usado en la plantilla.
+  readonly busqueda = signal(''); // señal de búsqueda
+  // Usuarios candidatos; usados en la plantilla.
+  readonly usuarios = signal<AutorResumen[]>([]); // señal de usuarios
+  // Señal de carga; usada en la plantilla.
+  readonly cargando = signal(true); // señal de carga
+  // Id del usuario al que se envía; usado en la plantilla.
+  readonly enviandoId = signal<string | null>(null); // señal de envío en curso
+  // Id del usuario seleccionado; usado en la plantilla.
+  readonly seleccionadoId = signal<string | null>(null); // señal de usuario seleccionado
 
-  constructor() {
-    this.buscar();
-  }
+  // Constructor que dispara la primera búsqueda.
+  constructor() { // constructor
+    this.buscar(); // busca usuarios al abrir
+  } // cierra el constructor
 
-  buscar(): void {
-    this.cargando.set(true);
-    this.userService.listarParaCompartir(this.busqueda()).subscribe({
-      next: (usuarios) => {
-        this.usuarios.set(usuarios);
-        this.cargando.set(false);
-      },
-      error: (error: unknown) => {
-        this.cargando.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
+  // Busca usuarios para compartir; se invoca desde el constructor y la plantilla.
+  buscar(): void { // busca usuarios para compartir
+    this.cargando.set(true); // activa el estado de carga
+    this.userService.listarParaCompartir(this.busqueda()).subscribe({ // pide usuarios y se suscribe
+      next: (usuarios) => { // al responder
+        this.usuarios.set(usuarios); // setea los usuarios
+        this.cargando.set(false); // quita el estado de carga
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.cargando.set(false); // quita el estado de carga
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
 
-  nombre(usuario: AutorResumen): string {
-    return `${usuario.nombre} ${usuario.apellido}`.trim() || usuario.nombreUsuario;
-  }
+  // Devuelve el nombre del usuario; usado en la plantilla.
+  nombre(usuario: AutorResumen): string { // devuelve el nombre del usuario
+    return `${usuario.nombre} ${usuario.apellido}`.trim() || usuario.nombreUsuario; // arma nombre y apellido
+  } // cierra el método
 
-  seleccionar(id: string): void {
-    this.seleccionadoId.set(id);
-  }
+  // Selecciona un usuario; se invoca desde la plantilla.
+  seleccionar(id: string): void { // selecciona un usuario
+    this.seleccionadoId.set(id); // guarda el id seleccionado
+  } // cierra el método
 
-  compartir(): void {
-    const usuarioDestinoId = this.seleccionadoId();
-    if (!usuarioDestinoId || this.enviandoId()) return;
-    this.enviandoId.set(usuarioDestinoId);
-    this.postService.compartir(this.data.postId, usuarioDestinoId).subscribe({
-      next: (res) => {
-        this.notificacion.success(res.message || 'Publicación compartida');
-        this.dialogRef.close(true);
-      },
-      error: (error: unknown) => {
-        this.enviandoId.set(null);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
+  // Comparte la publicación; se invoca desde la plantilla.
+  compartir(): void { // comparte la publicación
+    const usuarioDestinoId = this.seleccionadoId(); // lee el usuario seleccionado
+    if (!usuarioDestinoId || this.enviandoId()) return; // si no hay seleccionado o ya envía, sale
+    this.enviandoId.set(usuarioDestinoId); // marca el envío en curso
+    this.postService.compartir(this.data.postId, usuarioDestinoId).subscribe({ // comparte y se suscribe
+      next: (res) => { // al responder
+        this.notificacion.success(res.message || 'Publicación compartida'); // notifica el resultado
+        this.dialogRef.close(true); // cierra el diálogo como compartido
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.enviandoId.set(null); // limpia el envío en curso
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
 
-  cerrar(): void {
-    this.dialogRef.close(false);
-  }
-}
+  // Cierra el diálogo sin compartir; se invoca desde la plantilla.
+  cerrar(): void { // cierra el diálogo sin compartir
+    this.dialogRef.close(false); // cierra con false
+  } // cierra el método
+} // cierra la clase

@@ -1,28 +1,50 @@
-<div class="auth-page">
-  <mat-card class="auth-card" appearance="outlined">
-    <mat-card-header class="auth-card__header">
-      <div class="auth-card__logo" aria-hidden="true">
-        <mat-icon>person_add</mat-icon>
-      </div>
-      <mat-card-title>Crear cuenta</mat-card-title>
-      <mat-card-subtitle>Sumate a Red Social</mat-card-subtitle>
-    </mat-card-header>
+<!--
+Archivo: features/auth/registro/registro.component.html
+Propósito: formulario de registro con foto, datos personales, credenciales y validaciones.
+Vinculación TS: usa form, previsualizacion(), nombre, apellido, correo, nombreUsuario, password, repetirPassword, fechaNacimiento, descripcion, ocultarPassword(), ocultarRepetir(), cargando(); llama enviar(), seleccionarArchivo(), quitarImagen().
+Se comunica con: registro.component.ts y AuthService.registro.
+-->
+<!-- Contenedor de la página de registro. -->
+<div class="auth-page"> <!-- página de registro -->
+  <!-- Tarjeta del formulario. -->
+  <mat-card class="auth-card" appearance="outlined"> <!-- tarjeta del formulario -->
+    <!-- Cabecera de la tarjeta. -->
+    <mat-card-header class="auth-card__header"> <!-- cabecera -->
+      <!-- Logo de la app. -->
+      <div class="auth-card__logo" aria-hidden="true"> <!-- logo -->
+        <mat-icon>person_add</mat-icon> <!-- ícono de la app -->
+      </div> <!-- cierra logo -->
+      <!-- Título de la tarjeta. -->
+      <mat-card-title>Crear cuenta</mat-card-title> <!-- título -->
+      <!-- Subtítulo descriptivo. -->
+      <mat-card-subtitle>Sumate a Red Social</mat-card-subtitle> <!-- subtítulo -->
+    </mat-card-header> <!-- cierra cabecera -->
 
-    <mat-card-content>
-      <form [formGroup]="form" (ngSubmit)="enviar()" class="auth-form" novalidate>
-        <div class="foto-perfil">
-          <div class="foto-perfil__preview">
+    <!-- Contenido del formulario. -->
+    <mat-card-content> <!-- abre contenido -->
+      <!-- Formulario reactivo; envía con enviar(). -->
+      <form [formGroup]="form" (ngSubmit)="enviar()" class="auth-form" novalidate> <!-- formulario -->
+        <!-- Zona de foto de perfil. -->
+        <div class="foto-perfil"> <!-- abre zona foto -->
+          <!-- Previsualización de la foto. -->
+          <div class="foto-perfil__preview"> <!-- abre preview -->
+            <!-- Si hay previsualización, la muestra. -->
             @if (previsualizacion()) {
-              <img [src]="previsualizacion()!" alt="Previsualización de la foto de perfil" />
+              <!-- Imagen de previsualización. -->
+              <img [src]="previsualizacion()!" alt="Previsualización de la foto de perfil" /> <!-- imagen preview -->
             } @else {
-              <mat-icon aria-hidden="true">account_circle</mat-icon>
+              <!-- Si no hay previsualización, muestra ícono. -->
+              <mat-icon aria-hidden="true">account_circle</mat-icon> <!-- ícono por defecto -->
             }
-          </div>
-          <div class="foto-perfil__acciones">
-            <label class="foto-perfil__boton" for="imagenPerfil">
-              <mat-icon aria-hidden="true">upload</mat-icon>
-              Elegir imagen
-            </label>
+          </div> <!-- cierra preview -->
+          <!-- Acciones de la foto. -->
+          <div class="foto-perfil__acciones"> <!-- acciones foto -->
+            <!-- Etiqueta que abre el selector de archivo. -->
+            <label class="foto-perfil__boton" for="imagenPerfil"> <!-- etiqueta elegir imagen -->
+              <mat-icon aria-hidden="true">upload</mat-icon> <!-- ícono subir -->
+              Elegir imagen <!-- texto elegir imagen -->
+            </label> <!-- cierra etiqueta -->
+            <!-- Input de archivo que llama seleccionarArchivo(). -->
             <input
               #imagenInput
               id="imagenPerfil"
@@ -30,156 +52,195 @@
               accept="image/*"
               class="foto-perfil__input"
               (change)="seleccionarArchivo($event)"
-            />
+            /> <!-- cierra input archivo -->
+            <!-- Si hay previsualización, ofrece quitarla. -->
             @if (previsualizacion()) {
-              <button mat-button type="button" (click)="quitarImagen(imagenInput)">
-                Quitar
-              </button>
+              <!-- Botón que llama quitarImagen(). -->
+              <button mat-button type="button" (click)="quitarImagen(imagenInput)"> <!-- botón quitar -->
+                Quitar <!-- texto quitar -->
+              </button> <!-- cierra botón quitar -->
             }
-          </div>
-          <p class="foto-perfil__ayuda">Opcional · JPG, PNG o WEBP · máx. 5 MB</p>
-        </div>
+          </div> <!-- cierra acciones foto -->
+          <!-- Texto de ayuda sobre la imagen. -->
+          <p class="foto-perfil__ayuda">Opcional · JPG, PNG o WEBP · máx. 5 MB</p> <!-- texto de ayuda -->
+        </div> <!-- cierra zona foto -->
 
-        <div class="auth-form__grid">
-          <mat-form-field appearance="outline">
-            <mat-label>Nombre</mat-label>
-            <input matInput formControlName="nombre" autocomplete="given-name" />
+        <!-- Cuadrícula de nombre y apellido. -->
+        <div class="auth-form__grid"> <!-- abre cuadrícula -->
+          <!-- Campo nombre. -->
+          <mat-form-field appearance="outline"> <!-- campo nombre -->
+            <mat-label>Nombre</mat-label> <!-- etiqueta -->
+            <!-- Entrada enlazada a nombre. -->
+            <input matInput formControlName="nombre" autocomplete="given-name" /> <!-- input nombre -->
+            <!-- Error si el nombre es obligatorio. -->
             @if (nombre.touched && nombre.hasError('required')) {
-              <mat-error>El nombre es obligatorio</mat-error>
+              <mat-error>El nombre es obligatorio</mat-error> <!-- error obligatorio -->
             }
-          </mat-form-field>
+          </mat-form-field> <!-- cierra campo nombre -->
 
-          <mat-form-field appearance="outline">
-            <mat-label>Apellido</mat-label>
-            <input matInput formControlName="apellido" autocomplete="family-name" />
+          <!-- Campo apellido. -->
+          <mat-form-field appearance="outline"> <!-- campo apellido -->
+            <mat-label>Apellido</mat-label> <!-- etiqueta -->
+            <!-- Entrada enlazada a apellido. -->
+            <input matInput formControlName="apellido" autocomplete="family-name" /> <!-- input apellido -->
+            <!-- Error si el apellido es obligatorio. -->
             @if (apellido.touched && apellido.hasError('required')) {
-              <mat-error>El apellido es obligatorio</mat-error>
+              <mat-error>El apellido es obligatorio</mat-error> <!-- error obligatorio -->
             }
-          </mat-form-field>
-        </div>
+          </mat-form-field> <!-- cierra campo apellido -->
+        </div> <!-- cierra cuadrícula -->
 
-        <mat-form-field appearance="outline">
-          <mat-label>Correo electrónico</mat-label>
-          <mat-icon matPrefix aria-hidden="true">mail</mat-icon>
-          <input matInput type="email" formControlName="correo" autocomplete="email" />
+        <!-- Campo correo. -->
+        <mat-form-field appearance="outline"> <!-- campo correo -->
+          <mat-label>Correo electrónico</mat-label> <!-- etiqueta -->
+          <mat-icon matPrefix aria-hidden="true">mail</mat-icon> <!-- ícono correo -->
+          <!-- Entrada enlazada a correo. -->
+          <input matInput type="email" formControlName="correo" autocomplete="email" /> <!-- input correo -->
+          <!-- Error si el correo es obligatorio. -->
           @if (correo.touched && correo.hasError('required')) {
-            <mat-error>El correo es obligatorio</mat-error>
+            <mat-error>El correo es obligatorio</mat-error> <!-- error obligatorio -->
           }
+          <!-- Error si el correo no es válido. -->
           @if (correo.touched && correo.hasError('email')) {
-            <mat-error>Ingresá un correo válido</mat-error>
+            <mat-error>Ingresá un correo válido</mat-error> <!-- error formato -->
           }
-        </mat-form-field>
+        </mat-form-field> <!-- cierra campo correo -->
 
-        <mat-form-field appearance="outline">
-          <mat-label>Nombre de usuario</mat-label>
-          <mat-icon matPrefix aria-hidden="true">alternate_email</mat-icon>
-          <input matInput formControlName="nombreUsuario" autocomplete="username" />
+        <!-- Campo nombre de usuario. -->
+        <mat-form-field appearance="outline"> <!-- campo usuario -->
+          <mat-label>Nombre de usuario</mat-label> <!-- etiqueta -->
+          <mat-icon matPrefix aria-hidden="true">alternate_email</mat-icon> <!-- ícono usuario -->
+          <!-- Entrada enlazada a nombreUsuario. -->
+          <input matInput formControlName="nombreUsuario" autocomplete="username" /> <!-- input usuario -->
+          <!-- Error si el nombre de usuario es obligatorio. -->
           @if (nombreUsuario.touched && nombreUsuario.hasError('required')) {
-            <mat-error>El nombre de usuario es obligatorio</mat-error>
+            <mat-error>El nombre de usuario es obligatorio</mat-error> <!-- error obligatorio -->
           }
+          <!-- Error si no cumple el patrón. -->
           @if (nombreUsuario.touched && nombreUsuario.hasError('pattern')) {
-            <mat-error>3 a 20 caracteres (letras, números, punto o guion bajo)</mat-error>
+            <mat-error>3 a 20 caracteres (letras, números, punto o guion bajo)</mat-error> <!-- error patrón -->
           }
-        </mat-form-field>
+        </mat-form-field> <!-- cierra campo usuario -->
 
-        <div class="auth-form__grid">
-          <mat-form-field appearance="outline">
-            <mat-label>Contraseña</mat-label>
+        <!-- Cuadrícula de contraseñas. -->
+        <div class="auth-form__grid"> <!-- abre cuadrícula -->
+          <!-- Campo contraseña. -->
+          <mat-form-field appearance="outline"> <!-- campo contraseña -->
+            <mat-label>Contraseña</mat-label> <!-- etiqueta -->
+            <!-- Entrada enlazada a password; alterna el tipo según ocultarPassword(). -->
             <input
               matInput
               formControlName="password"
               [type]="ocultarPassword() ? 'password' : 'text'"
               autocomplete="new-password"
-            />
+            /> <!-- cierra input contraseña -->
+            <!-- Botón para mostrar u ocultar la contraseña. -->
             <button
               mat-icon-button
               matSuffix
               type="button"
               (click)="ocultarPassword.set(!ocultarPassword())"
               [attr.aria-label]="ocultarPassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
-            >
-              <mat-icon aria-hidden="true">{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
+            > <!-- cierra botón visibilidad -->
+              <!-- Ícono de visibilidad. -->
+              <mat-icon aria-hidden="true">{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad -->
+            </button> <!-- cierra botón -->
+            <!-- Errores de validación de la contraseña. -->
             @if (password.touched && password.hasError('required')) {
               <mat-error>La contraseña es obligatoria</mat-error>
-            }
+            } <!-- error obligatorio -->
             @if (password.touched && password.hasError('largo')) {
-              <mat-error>Mínimo 8 caracteres</mat-error>
+              <mat-error>Mínimo 8 caracteres</mat-error> <!-- error largo -->
             }
             @if (password.touched && password.hasError('mayuscula')) {
-              <mat-error>Debe incluir 1 mayúscula</mat-error>
+              <mat-error>Debe incluir 1 mayúscula</mat-error> <!-- error mayúscula -->
             }
             @if (password.touched && password.hasError('numero')) {
-              <mat-error>Debe incluir 1 número</mat-error>
+              <mat-error>Debe incluir 1 número</mat-error> <!-- error número -->
             }
-          </mat-form-field>
+          </mat-form-field> <!-- cierra campo contraseña -->
 
-          <mat-form-field appearance="outline">
-            <mat-label>Repetir contraseña</mat-label>
+          <!-- Campo repetir contraseña. -->
+          <mat-form-field appearance="outline"> <!-- campo repetir -->
+            <mat-label>Repetir contraseña</mat-label> <!-- etiqueta -->
+            <!-- Entrada enlazada a repetirPassword; alterna el tipo según ocultarRepetir(). -->
             <input
               matInput
               formControlName="repetirPassword"
               [type]="ocultarRepetir() ? 'password' : 'text'"
               autocomplete="new-password"
-            />
+            /> <!-- cierra input repetir -->
+            <!-- Botón para mostrar u ocultar la repetición. -->
             <button
               mat-icon-button
               matSuffix
               type="button"
               (click)="ocultarRepetir.set(!ocultarRepetir())"
               [attr.aria-label]="ocultarRepetir() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
-            >
-              <mat-icon aria-hidden="true">{{ ocultarRepetir() ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
+            > <!-- cierra botón visibilidad -->
+              <!-- Ícono de visibilidad. -->
+              <mat-icon aria-hidden="true">{{ ocultarRepetir() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad -->
+            </button> <!-- cierra botón -->
+            <!-- Errores de la repetición de contraseña. -->
             @if (repetirPassword.touched && repetirPassword.hasError('required')) {
-              <mat-error>Repetí la contraseña</mat-error>
+              <mat-error>Repetí la contraseña</mat-error> <!-- error obligatorio -->
             }
             @if (repetirPassword.touched && repetirPassword.hasError('noCoinciden')) {
-              <mat-error>Las contraseñas no coinciden</mat-error>
+              <mat-error>Las contraseñas no coinciden</mat-error> <!-- error no coinciden -->
             }
-          </mat-form-field>
-        </div>
+          </mat-form-field> <!-- cierra campo repetir -->
+        </div> <!-- cierra cuadrícula -->
 
-        <mat-form-field appearance="outline">
-          <mat-label>Fecha de nacimiento</mat-label>
-          <mat-icon matPrefix aria-hidden="true">cake</mat-icon>
-          <input matInput type="date" formControlName="fechaNacimiento" />
+        <!-- Campo fecha de nacimiento. -->
+        <mat-form-field appearance="outline"> <!-- campo fecha -->
+          <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta -->
+          <mat-icon matPrefix aria-hidden="true">cake</mat-icon> <!-- ícono fecha -->
+          <!-- Entrada enlazada a fechaNacimiento. -->
+          <input matInput type="date" formControlName="fechaNacimiento" /> <!-- input fecha -->
+          <!-- Error si la fecha es obligatoria. -->
           @if (fechaNacimiento.touched && fechaNacimiento.hasError('required')) {
-            <mat-error>La fecha de nacimiento es obligatoria</mat-error>
+            <mat-error>La fecha de nacimiento es obligatoria</mat-error> <!-- error obligatorio -->
           }
-        </mat-form-field>
+        </mat-form-field> <!-- cierra campo fecha -->
 
-        <mat-form-field appearance="outline">
-          <mat-label>Descripción breve</mat-label>
+        <!-- Campo descripción. -->
+        <mat-form-field appearance="outline"> <!-- campo descripción -->
+          <mat-label>Descripción breve</mat-label> <!-- etiqueta -->
+          <!-- Área de texto enlazada a descripcion. -->
           <textarea
             matInput
             formControlName="descripcion"
             rows="3"
             maxlength="200"
             placeholder="Contá algo sobre vos..."
-          ></textarea>
-          <mat-hint align="end">{{ descripcion.value?.length || 0 }}/200</mat-hint>
-        </mat-form-field>
+          ></textarea> <!-- cierra textarea -->
+          <!-- Contador de caracteres. -->
+          <mat-hint align="end">{{ descripcion.value?.length || 0 }}/200</mat-hint> <!-- contador -->
+        </mat-form-field> <!-- cierra campo descripción -->
 
+        <!-- Botón de envío. -->
         <button
           mat-flat-button
           color="primary"
           type="submit"
           class="auth-form__submit"
           [disabled]="cargando()"
-        >
+        > <!-- cierra botón crear -->
+          <!-- Spinner o texto según cargando(). -->
           @if (cargando()) {
-            <mat-spinner diameter="20" aria-label="Creando cuenta" />
+            <mat-spinner diameter="20" aria-label="Creando cuenta" /> <!-- spinner -->
           } @else {
-            Crear cuenta
+            Crear cuenta <!-- texto crear cuenta -->
           }
-        </button>
-      </form>
-    </mat-card-content>
+        </button> <!-- cierra botón -->
+      </form> <!-- cierra formulario -->
+    </mat-card-content> <!-- cierra contenido -->
 
-    <mat-card-footer class="auth-card__footer">
-      <span>¿Ya tenés cuenta?</span>
-      <a mat-button color="primary" routerLink="/login">Iniciá sesión</a>
-    </mat-card-footer>
-  </mat-card>
-</div>
+    <!-- Pie de la tarjeta con enlace a login. -->
+    <mat-card-footer class="auth-card__footer"> <!-- pie de tarjeta -->
+      <span>¿Ya tenés cuenta?</span> <!-- texto ya tenés cuenta -->
+      <!-- Enlace a iniciar sesión. -->
+      <a mat-button color="primary" routerLink="/login">Iniciá sesión</a> <!-- enlace login -->
+    </mat-card-footer> <!-- cierra pie -->
+  </mat-card> <!-- cierra tarjeta -->
+</div> <!-- cierra página -->

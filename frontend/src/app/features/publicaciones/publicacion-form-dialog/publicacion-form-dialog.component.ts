@@ -1,3 +1,14 @@
+/**
+ * Archivo: features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts
+ * Propósito: diálogo para crear una publicación con título, mensaje e imagen opcional.
+ * Miembros y comunicación:
+ *  - titulo
+ *  - seleccionarArchivo
+ *  - quitarImagen
+ *  - cerrar
+ *  - enviar
+ * Se comunica con: publicacion-form-dialog.component.html:2 (plantilla), PostService.crear y NotificationService; lo abre PublicacionesComponent.
+ */
 import { Component, inject, signal } from '@angular/core';
 import {
   FormBuilder,
@@ -18,102 +29,116 @@ import { NotificationService } from '../../../core/services/notification.service
 import { PostService } from '../../../core/services/post.service';
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
-@Component({
-  selector: 'app-publicacion-form-dialog',
-  imports: [
-    ReactiveFormsModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-  ],
-  templateUrl: './publicacion-form-dialog.component.html',
-  styleUrl: './publicacion-form-dialog.component.css',
-})
-export class PublicacionFormDialogComponent {
-  private readonly fb = inject(FormBuilder);
-  private readonly dialogRef = inject(
-    MatDialogRef<PublicacionFormDialogComponent>,
-  );
-  private readonly postService = inject(PostService);
-  private readonly notificacion = inject(NotificationService);
+@Component({ // decorador de componente
+  selector: 'app-publicacion-form-dialog', // selector app-publicacion-form-dialog
+  imports: [ // imports
+    ReactiveFormsModule, // formularios reactivos
+    MatDialogModule, // módulo de diálogo
+    MatFormFieldModule, // módulo de campo de formulario
+    MatInputModule, // módulo de input
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatProgressSpinnerModule, // módulo de spinner
+  ], // cierra los imports
+  templateUrl: './publicacion-form-dialog.component.html', // plantilla externa
+  styleUrl: './publicacion-form-dialog.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del diálogo de creación; abierto desde publicaciones.component.ts:188.
+export class PublicacionFormDialogComponent { // clase del diálogo
+  // FormBuilder inyectado.
+  private readonly fb = inject(FormBuilder); // FormBuilder inyectado
+  // Referencia al diálogo inyectada.
+  private readonly dialogRef = inject( // referencia del diálogo inyectada
+    MatDialogRef<PublicacionFormDialogComponent>, // tipo de la referencia
+  ); // cierra la inyección
+  // Servicio de publicaciones inyectado.
+  private readonly postService = inject(PostService); // PostService inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
-  readonly cargando = signal(false);
-  readonly previsualizacion = signal<string | null>(null);
+  // Señal de carga; usada en la plantilla.
+  readonly cargando = signal(false); // señal de carga
+  // Vista previa de la imagen; usada en la plantilla.
+  readonly previsualizacion = signal<string | null>(null); // señal de vista previa
 
-  private archivo: File | null = null;
+  // Archivo de imagen seleccionado.
+  private archivo: File | null = null; // archivo seleccionado
 
-  readonly form = this.fb.nonNullable.group({
-    titulo: ['', [Validators.required, Validators.maxLength(120)]],
-    mensaje: ['', [Validators.required, Validators.maxLength(2000)]],
-  });
+  // Formulario de la publicación.
+  readonly form = this.fb.nonNullable.group({ // define el formulario
+    titulo: ['', [Validators.required, Validators.maxLength(120)]], // título requerido con máximo
+    mensaje: ['', [Validators.required, Validators.maxLength(2000)]], // mensaje requerido con máximo
+  }); // cierra el formulario
 
-  get titulo() {
-    return this.form.controls.titulo;
-  }
-  get mensaje() {
-    return this.form.controls.mensaje;
-  }
+  // Getters de los controles; usados en la plantilla.
+  get titulo() { // getter titulo
+    return this.form.controls.titulo; // devuelve el control
+  } // cierra el getter
+  get mensaje() { // getter mensaje
+    return this.form.controls.mensaje; // devuelve el control
+  } // cierra el getter
 
-  seleccionarArchivo(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0] ?? null;
+  // Procesa el archivo de imagen; se invoca desde la plantilla.
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+    const input = event.target as HTMLInputElement; // lee el input del evento
+    const file = input.files?.[0] ?? null; // toma el primer archivo
 
-    if (file && !file.type.startsWith('image/')) {
-      this.notificacion.error('El archivo debe ser una imagen');
-      input.value = '';
-      return;
-    }
-    if (file && file.size > 5 * 1024 * 1024) {
-      this.notificacion.error('La imagen no puede superar los 5 MB');
-      input.value = '';
-      return;
-    }
+    if (file && !file.type.startsWith('image/')) { // si no es una imagen
+      this.notificacion.error('El archivo debe ser una imagen'); // muestra error
+      input.value = ''; // limpia el input
+      return; // sale del método
+    } // cierra el if
+    if (file && file.size > 5 * 1024 * 1024) { // si supera 5 MB
+      this.notificacion.error('La imagen no puede superar los 5 MB'); // muestra error de tamaño
+      input.value = ''; // limpia el input
+      return; // sale del método
+    } // cierra el if
 
-    this.archivo = file;
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => this.previsualizacion.set(reader.result as string);
-      reader.readAsDataURL(file);
-    } else {
-      this.previsualizacion.set(null);
-    }
-  }
+    this.archivo = file; // guarda el archivo
+    if (file) { // si hay archivo
+      const reader = new FileReader(); // crea un lector
+      reader.onload = () => this.previsualizacion.set(reader.result as string); // al cargar, setea la vista previa
+      reader.readAsDataURL(file); // lee el archivo
+    } else { // si no hay archivo
+      this.previsualizacion.set(null); // limpia la vista previa
+    } // cierra el if
+  } // cierra el método
 
-  quitarImagen(input: HTMLInputElement): void {
-    this.archivo = null;
-    this.previsualizacion.set(null);
-    input.value = '';
-  }
+  // Quita la imagen; se invoca desde la plantilla.
+  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen
+    this.archivo = null; // limpia el archivo
+    this.previsualizacion.set(null); // limpia la vista previa
+    input.value = ''; // limpia el input
+  } // cierra el método
 
-  cerrar(): void {
-    this.dialogRef.close();
-  }
+  // Cierra el diálogo; se invoca desde la plantilla.
+  cerrar(): void { // método para cerrar el diálogo
+    this.dialogRef.close(); // cierra sin resultado
+  } // cierra el método
 
-  enviar(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+  // Crea la publicación; se invoca desde el submit de la plantilla.
+  enviar(): void { // método para crear la publicación
+    if (this.form.invalid) { // si el formulario es inválido
+      this.form.markAllAsTouched(); // marca los campos como tocados
+      return; // sale del método
+    } // cierra el if
 
-    this.cargando.set(true);
-    const { titulo, mensaje } = this.form.getRawValue();
+    this.cargando.set(true); // activa el estado de carga
+    const { titulo, mensaje } = this.form.getRawValue(); // lee los valores
 
-    const formData = new FormData();
-    formData.append('titulo', titulo);
-    formData.append('mensaje', mensaje);
-    if (this.archivo) {
-      formData.append('imagen', this.archivo);
-    }
+    const formData = new FormData(); // crea el FormData
+    formData.append('titulo', titulo); // agrega título
+    formData.append('mensaje', mensaje); // agrega mensaje
+    if (this.archivo) { // si hay imagen
+      formData.append('imagen', this.archivo); // agrega la imagen
+    } // cierra el if
 
-    this.postService.crear(formData).subscribe({
-      next: (post: Post) => this.dialogRef.close(post),
-      error: (error: unknown) => {
-        this.cargando.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
-}
+    this.postService.crear(formData).subscribe({ // crea la publicación y se suscribe
+      next: (post: Post) => this.dialogRef.close(post), // cierra el diálogo con la publicación
+      error: (error: unknown) => { // si hay error
+        this.cargando.set(false); // quita el estado de carga
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
+} // cierra la clase

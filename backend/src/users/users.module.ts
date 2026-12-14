@@ -1,3 +1,10 @@
+/**
+ * Archivo: users/users.module.ts
+ * Propósito: módulo Nest que agrupa el controller y service de usuarios y registra los modelos User, Post y Visita.
+ * Miembros y comunicación:
+ *  - UsersModule
+ * Se comunica con: users.controller.ts y users.service.ts, que declara; los schemas user.schema.ts, post.schema.ts y visita.schema.ts, que registra; y exports para que auth.module.ts use UsersService.
+ */
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Post, PostSchema } from '../posts/schemas/post.schema.js';
@@ -6,16 +13,17 @@ import { User, UserSchema } from './schemas/user.schema.js';
 import { UsersController } from './users.controller.js';
 import { UsersService } from './users.service.js';
 
-@Module({
-  imports: [
-    MongooseModule.forFeature([
-      { name: User.name, schema: UserSchema },
-      { name: Post.name, schema: PostSchema },
-      { name: Visita.name, schema: VisitaSchema },
-    ]),
-  ],
-  controllers: [UsersController],
-  providers: [UsersService],
-  exports: [UsersService, MongooseModule],
-})
-export class UsersModule {}
+// Módulo de usuarios; registrado en app.module.ts.
+@Module({ // @Module define el módulo Nest
+  imports: [ // declara los imports
+    MongooseModule.forFeature([ // registra varios modelos en Mongoose
+      { name: User.name, schema: UserSchema }, // modelo User
+      { name: Post.name, schema: PostSchema }, // modelo Post para traer publicaciones del perfil
+      { name: Visita.name, schema: VisitaSchema }, // modelo Visita
+    ]), // cierra el forFeature
+  ], // cierra el array de imports
+  controllers: [UsersController], // declara UsersController
+  providers: [UsersService], // declara UsersService
+  exports: [UsersService, MongooseModule], // exporta el service y Mongoose para otros módulos
+}) // cierra el decorador Module
+export class UsersModule {} // exporta la clase UsersModule

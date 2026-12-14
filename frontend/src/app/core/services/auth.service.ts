@@ -1,3 +1,21 @@
+/**
+ * Archivo: core/services/auth.service.ts
+ * Propósito: gestiona login, registro, autorización, refresco de token y el estado global de la sesión.
+ * Miembros y comunicación:
+ *  - login
+ *  - registro
+ *  - inicializar
+ *  - autorizar
+ *  - refrescar
+ *  - logout
+ *  - getToken
+ *  - updateCurrentUser
+ *  - marcarInicializado
+ *  - guardarToken
+ *  - setSession
+ *  - loadUser
+ * Se comunica con: backend /auth (login, registro, autorizar, refrescar), SessionService, Router, los guards y los componentes de auth y perfil.
+ */
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -20,152 +38,179 @@ import {
 import { User } from '../models/user.model';
 import { SessionService } from './session.service';
 
-const TOKEN_KEY = 'rs_token';
-const USER_KEY = 'rs_usuario';
+const TOKEN_KEY = 'rs_token'; // clave del token en localStorage
+const USER_KEY = 'rs_usuario'; // clave del usuario en localStorage
 
-@Injectable({ providedIn: 'root' })
-export class AuthService {
-  private readonly http = inject(HttpClient);
-  private readonly router = inject(Router);
-  private readonly session = inject(SessionService);
-  private readonly apiUrl = `${environment.apiUrl}/auth`;
+@Injectable({ providedIn: 'root' }) // @Injectable del servicio como singleton
+// Clase del servicio de autenticación; inyectado en app.ts, en los guards, en el interceptor y en los componentes.
+export class AuthService { // clase del servicio de autenticación
+  // Cliente HTTP.
+  private readonly http = inject(HttpClient); // cliente HTTP inyectado
+  // Router para redirecciones.
+  private readonly router = inject(Router); // router inyectado
+  // Servicio de temporizadores de sesión.
+  private readonly session = inject(SessionService); // servicio de sesión inyectado
+  // URL base del recurso /auth.
+  private readonly apiUrl = `${environment.apiUrl}/auth`; // url base /auth
 
-  private readonly _currentUser = signal<User | null>(this.loadUser());
-  private readonly _inicializado = signal(false);
-  private readonly inicializadoSubject = new BehaviorSubject<boolean>(false);
+  // Señal con el usuario actual, cargada desde localStorage.
+  private readonly _currentUser = signal<User | null>(this.loadUser()); // señal del usuario actual
+  // Señal que indica si la sesión ya se inicializó.
+  private readonly _inicializado = signal(false); // señal de inicialización completada
+  // Subject que avisa cuando termina la inicialización.
+  private readonly inicializadoSubject = new BehaviorSubject<boolean>(false); // subject de inicialización
 
-  readonly currentUser = this._currentUser.asReadonly();
-  readonly isLoggedIn = computed(() => this._currentUser() !== null);
-  readonly isAdmin = computed(
-    () => this._currentUser()?.perfil === 'administrador',
-  );
-  readonly inicializado = this._inicializado.asReadonly();
-  readonly inicializando = signal(false);
-  readonly cuandoInicializado$ = this.inicializadoSubject.pipe(
-    filter(Boolean),
-    take(1),
-  );
+  // Usuario actual expuesto al resto de la app.
+  readonly currentUser = this._currentUser.asReadonly(); // expone el usuario actual como solo lectura
+  // Indica si hay sesión iniciada.
+  readonly isLoggedIn = computed(() => this._currentUser() !== null); // estado de sesión derivado
+  // Indica si el usuario es administrador.
+  readonly isAdmin = computed( // estado de administrador derivado
+    () => this._currentUser()?.perfil === 'administrador', // compara el perfil
+  ); // cierra el computed
+  // Indica si ya se inicializó.
+  readonly inicializado = this._inicializado.asReadonly(); // expone la señal de inicializado
+  // Indica si la inicialización está en curso.
+  readonly inicializando = signal(false); // señal de inicialización en curso
+  // Observable que emite una vez inicializada la sesión.
+  readonly cuandoInicializado$ = this.inicializadoSubject.pipe( // observable de inicialización
+    filter(Boolean), // emite solo valores verdaderos
+    take(1), // toma solo la primera emisión
+  ); // cierra el pipe
 
-  constructor() {
-    this.session.expirado$.subscribe(() => {
-      this.logout();
-      void this.router.navigate(['/login']);
-    });
-  }
+  // Constructor que reacciona a la expiración de la sesión.
+  constructor() { // constructor
+    this.session.expirado$.subscribe(() => { // escucha la expiración de la sesión
+      this.logout(); // cierra la sesión
+      void this.router.navigate(['/login']); // navega al login
+    }); // cierra la suscripción
+  } // cierra el constructor
 
-  login(identificador: string, password: string): Observable<AuthResponse> {
-    return this.http
-      .post<AuthResponse>(`${this.apiUrl}/login`, { identificador, password })
-      .pipe(tap((res) => this.setSession(res)));
-  }
+  // Inicia sesión; llamado desde login.component.ts:86.
+  login(identificador: string, password: string): Observable<AuthResponse> { // método de login
+    return this.http // realiza la petición HTTP
+      .post<AuthResponse>(`${this.apiUrl}/login`, { identificador, password }) // POST a /auth/login con credenciales
+      .pipe(tap((res) => this.setSession(res))); // guarda la sesión al recibir la respuesta
+  } // cierra el método
 
-  registro(formData: FormData): Observable<AuthResponse> {
-    return this.http
-      .post<AuthResponse>(`${this.apiUrl}/registro`, formData)
-      .pipe(tap((res) => this.setSession(res)));
-  }
+  // Registra un usuario; llamado desde registro.component.ts:175.
+  registro(formData: FormData): Observable<AuthResponse> { // método de registro
+    return this.http // realiza la petición HTTP
+      .post<AuthResponse>(`${this.apiUrl}/registro`, formData) // POST a /auth/registro con FormData
+      .pipe(tap((res) => this.setSession(res))); // guarda la sesión al recibir la respuesta
+  } // cierra el método
 
-  inicializar(): void {
-    if (this._inicializado()) {
-      return;
-    }
+  // Inicializa la sesión al arrancar; llamado desde app.ts:59.
+  inicializar(): void { // inicializa la sesión existente
+    if (this._inicializado()) { // si ya se inicializó
+      return; // no hace nada
+    } // cierra el if
 
-    this.inicializando.set(true);
-    this.autorizar()
-      .pipe(
-        finalize(() => {
-          this.inicializando.set(false);
-          this.marcarInicializado();
-        }),
-      )
-      .subscribe({
-        next: (res) =>
-          this.setSession({ token: this.getToken() ?? '', usuario: res.usuario }),
-        error: () => this.logout(),
-      });
-  }
+    this.inicializando.set(true); // marca inicialización en curso
+    this.autorizar() // llama a autorizar
+      .pipe( // encadena operadores
+        finalize(() => { // al finalizar
+          this.inicializando.set(false); // quita el estado de inicializando
+          this.marcarInicializado(); // marca como inicializado
+        }), // cierra el finalize
+      ) // cierra el pipe
+      .subscribe({ // se suscribe
+        next: (res) => // si autoriza
+          this.setSession({ token: this.getToken() ?? '', usuario: res.usuario }), // guarda la sesión con el usuario recibido
+        error: () => this.logout(), // si falla cierra la sesión
+      }); // cierra la suscripción
+  } // cierra el método
 
-  autorizar(): Observable<AutorizarResponse> {
-    return this.http
-      .post<AutorizarResponse>(`${this.apiUrl}/autorizar`, {})
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          const usuario = this.loadUser();
-          if (error.status === 404 && usuario) {
-            return of({
-              uuid: usuario._id,
-              correo: usuario.correo,
-              nombreUsuario: usuario.nombreUsuario,
-              rol: usuario.perfil,
-              usuario,
-            });
-          }
-          return throwError(() => error);
-        }),
-      );
-  }
+  // Autoriza al usuario contra el backend; llamado en auth.service.ts:110.
+  autorizar(): Observable<AutorizarResponse> { // método de autorización
+    return this.http // realiza la petición HTTP
+      .post<AutorizarResponse>(`${this.apiUrl}/autorizar`, {}) // POST a /auth/autorizar
+      .pipe( // encadena operadores
+        catchError((error: HttpErrorResponse) => { // captura errores HTTP
+          const usuario = this.loadUser(); // carga el usuario guardado
+          if (error.status === 404 && usuario) { // si el endpoint no existe y hay usuario
+            return of({ // devuelve un objeto simulado
+              uuid: usuario._id, // id del usuario
+              correo: usuario.correo, // correo
+              nombreUsuario: usuario.nombreUsuario, // nombre de usuario
+              rol: usuario.perfil, // rol
+              usuario, // usuario
+            }); // cierra el objeto
+          } // cierra el if
+          return throwError(() => error); // repropaga otros errores
+        }), // cierra el catchError
+      ); // cierra el pipe
+  } // cierra el método
 
-  refrescar(): Observable<{ token: string }> {
-    return this.http
-      .post<{ token: string }>(`${this.apiUrl}/refrescar`, {})
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          const token = this.getToken();
-          if (error.status === 404 && token) {
-            return of({ token });
-          }
-          return throwError(() => error);
-        }),
-        tap((res) => {
-          this.guardarToken(res.token);
-          this.session.start();
-        }),
-      );
-  }
+  // Refresca el token; llamado desde session-expiry.service.ts:43.
+  refrescar(): Observable<{ token: string }> { // método para refrescar el token
+    return this.http // realiza la petición HTTP
+      .post<{ token: string }>(`${this.apiUrl}/refrescar`, {}) // POST a /auth/refrescar
+      .pipe( // encadena operadores
+        catchError((error: HttpErrorResponse) => { // captura errores HTTP
+          const token = this.getToken(); // obtiene el token actual
+          if (error.status === 404 && token) { // si el endpoint no existe y hay token
+            return of({ token }); // devuelve el mismo token
+          } // cierra el if
+          return throwError(() => error); // repropaga otros errores
+        }), // cierra el catchError
+        tap((res) => { // al recibir el token
+          this.guardarToken(res.token); // guarda el nuevo token
+          this.session.start(); // reinicia el temporizador de sesión
+        }), // cierra el tap
+      ); // cierra el pipe
+  } // cierra el método
 
-  logout(): void {
-    this.session.clear();
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-    this._currentUser.set(null);
-  }
+  // Cierra la sesión; llamado desde app.ts:64 y auth.interceptor.ts:33.
+  logout(): void { // cierra la sesión
+    this.session.clear(); // detiene los temporizadores
+    localStorage.removeItem(TOKEN_KEY); // borra el token
+    localStorage.removeItem(USER_KEY); // borra el usuario
+    this._currentUser.set(null); // limpia el usuario actual
+  } // cierra el método
 
-  getToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY);
-  }
+  // Devuelve el token guardado; llamado desde auth.interceptor.ts:22.
+  getToken(): string | null { // devuelve el token
+    return localStorage.getItem(TOKEN_KEY); // lee el token de localStorage
+  } // cierra el método
 
-  updateCurrentUser(user: User): void {
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    this._currentUser.set(user);
-  }
+  // Actualiza el usuario actual; llamado desde perfil.component.ts:121 y mi-perfil.component.ts:76 y :97.
+  updateCurrentUser(user: User): void { // actualiza el usuario actual
+    localStorage.setItem(USER_KEY, JSON.stringify(user)); // guarda el usuario en localStorage
+    this._currentUser.set(user); // actualiza la señal
+  } // cierra el método
 
-  private marcarInicializado(): void {
-    if (!this._inicializado()) {
-      this._inicializado.set(true);
-      this.inicializadoSubject.next(true);
-    }
-  }
+  // Marca la sesión como inicializada; llamado en auth.service.ts:114.
+  private marcarInicializado(): void { // marca la sesión como inicializada
+    if (!this._inicializado()) { // si aún no lo estaba
+      this._inicializado.set(true); // setea la señal
+      this.inicializadoSubject.next(true); // emite en el subject
+    } // cierra el if
+  } // cierra el método
 
-  private guardarToken(token: string): void {
-    localStorage.setItem(TOKEN_KEY, token);
-  }
+  // Guarda el token; llamado en auth.service.ts:158 y :154.
+  private guardarToken(token: string): void { // guarda el token
+    localStorage.setItem(TOKEN_KEY, token); // escribe en localStorage
+  } // cierra el método
 
-  private setSession(res: AuthResponse): void {
-    this.guardarToken(res.token);
-    localStorage.setItem(USER_KEY, JSON.stringify(res.usuario));
-    this._currentUser.set(res.usuario);
-    this.session.start();
-  }
+  // Guarda la sesión completa; llamado en auth.service.ts:93, :65 y :83.
+  private setSession(res: AuthResponse): void { // guarda la sesión completa
+    this.guardarToken(res.token); // guarda el token
+    localStorage.setItem(USER_KEY, JSON.stringify(res.usuario)); // guarda el usuario en localStorage
+    this._currentUser.set(res.usuario); // actualiza la señal del usuario
+    this.session.start(); // inicia el temporizador de sesión
+  } // cierra el método
 
-  private loadUser(): User | null {
-    const raw = localStorage.getItem(USER_KEY);
-    if (!raw) {
-      return null;
-    }
-    try {
-      return JSON.parse(raw) as User;
-    } catch {
-      return null;
-    }
-  }
-}
+  // Carga el usuario desde localStorage; llamado en auth.service.ts:57 y :93.
+  private loadUser(): User | null { // carga el usuario desde localStorage
+    const raw = localStorage.getItem(USER_KEY); // lee el valor crudo
+    if (!raw) { // si no hay valor
+      return null; // devuelve null
+    } // cierra el if
+    try { // intenta parsear
+      return JSON.parse(raw) as User; // devuelve el usuario parseado
+    } catch { // si falla el parseo
+      return null; // devuelve null
+    } // cierra el try
+  } // cierra el método
+} // cierra la clase

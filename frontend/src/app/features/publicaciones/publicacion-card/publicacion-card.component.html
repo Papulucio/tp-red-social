@@ -1,29 +1,49 @@
+<!--
+Archivo: features/publicaciones/publicacion-card/publicacion-card.component.html
+Propósito: tarjeta reutilizable que muestra una publicación con autor, acciones y comentarios inline.
+Vinculación TS: usa modoDetalle(), post(), idAutor(), nombreAutor(), usuarioAutor(), imagenAutor(), inicialesAutor(), puedeEliminar(), dioLike(), procesandoLike(), comentariosCount(), estaGuardada(), procesandoGuardado(), cantidadGuardados(), cantidadCompartidos(), mostrarComentarios(), mostrarComentariosInline(), nuevoComentario(), enviandoComentario(); llama eliminar(), toggleLike(), alternarComentarios(), toggleGuardado(), compartir(), enviarComentario(); pipes tiempoRelativo y truncarTexto, directiva appImagenFallback.
+Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/currentUser.
+-->
+<!-- Tarjeta de la publicación. -->
 <mat-card
   class="publicacion"
   [class.publicacion--detalle]="modoDetalle()"
   appearance="outlined"
 >
-  <div class="publicacion__cabecera">
+  <!-- Cabecera con autor y fecha. -->
+  <div class="publicacion__cabecera"> <!-- cabecera -->
+    <!-- Enlace al perfil del autor. -->
     <a
       class="publicacion__autor-enlace"
       [routerLink]="['/perfil', idAutor(post().autor)]"
       [attr.aria-label]="'Ver perfil de ' + nombreAutor(post().autor)"
     >
-      <div class="publicacion__avatar">
+      <!-- Avatar del autor. -->
+      <div class="publicacion__avatar"> <!-- avatar -->
+        <!-- Si el autor tiene imagen, la muestra. -->
         @if (imagenAutor(post().autor)) {
-          <img [src]="imagenAutor(post().autor)" [alt]="'Foto de ' + nombreAutor(post().autor)" appImagenFallback />
+          <!-- Imagen de avatar con fallback. -->
+          <img [src]="imagenAutor(post().autor)" [alt]="'Foto de ' + nombreAutor(post().autor)" appImagenFallback /> <!-- imagen avatar -->
+        <!-- Si no tiene imagen, usa iniciales. -->
         } @else {
-          <span aria-hidden="true">{{ inicialesAutor(post().autor) }}</span>
+          <!-- Iniciales del autor. -->
+          <span aria-hidden="true">{{ inicialesAutor(post().autor) }}</span> <!-- iniciales -->
         }
       </div>
-      <div class="publicacion__autor">
-        <strong>{{ nombreAutor(post().autor) }}</strong>
-        <span>{{ usuarioAutor(post().autor) }}</span>
+      <!-- Bloque con nombre y usuario. -->
+      <div class="publicacion__autor"> <!-- bloque autor -->
+        <!-- Nombre del autor. -->
+        <strong>{{ nombreAutor(post().autor) }}</strong> <!-- nombre autor -->
+        <!-- Nombre de usuario del autor. -->
+        <span>{{ usuarioAutor(post().autor) }}</span> <!-- usuario autor -->
       </div>
-    </a>
-    <span class="publicacion__fecha" [matTooltip]="post().createdAt | date: 'short'">{{ post().createdAt | tiempoRelativo }}</span>
+    </a> <!-- cierra enlace autor -->
+    <!-- Fecha de creación relativa. -->
+    <span class="publicacion__fecha" [matTooltip]="post().createdAt | date: 'short'">{{ post().createdAt | tiempoRelativo }}</span> <!-- fecha -->
 
+    <!-- Si puede eliminar, muestra el botón. -->
     @if (puedeEliminar()) {
+      <!-- Botón que llama eliminar(). -->
       <button
         mat-icon-button
         type="button"
@@ -32,15 +52,21 @@
         aria-label="Eliminar publicación"
         (click)="eliminar()"
       >
-        <mat-icon aria-hidden="true">delete_outline</mat-icon>
-      </button>
+        <!-- Ícono de eliminar. -->
+        <mat-icon aria-hidden="true">delete_outline</mat-icon> <!-- ícono eliminar -->
+      </button> <!-- cierra botón eliminar -->
     }
-  </div>
+  </div> <!-- cierra cabecera -->
 
-  <mat-card-content class="publicacion__contenido">
-    <h3 class="publicacion__titulo">{{ post().titulo }}</h3>
-    <p class="publicacion__mensaje">{{ modoDetalle() ? post().mensaje : (post().mensaje | truncarTexto:220) }}</p>
+  <!-- Contenido de la publicación. -->
+  <mat-card-content class="publicacion__contenido"> <!-- contenido -->
+    <!-- Título de la publicación. -->
+    <h3 class="publicacion__titulo">{{ post().titulo }}</h3> <!-- título -->
+    <!-- Mensaje, truncado salvo en modo detalle. -->
+    <p class="publicacion__mensaje">{{ modoDetalle() ? post().mensaje : (post().mensaje | truncarTexto:220) }}</p> <!-- mensaje -->
+    <!-- Si hay imagen, la muestra. -->
     @if (post().imagenUrl) {
+      <!-- Imagen de la publicación. -->
       <img
         class="publicacion__imagen"
         [src]="urlImagen(post().imagenUrl)"
@@ -49,9 +75,11 @@
         appImagenFallback
       />
     }
-  </mat-card-content>
+  </mat-card-content> <!-- cierra contenido -->
 
-  <mat-card-actions class="publicacion__acciones">
+  <!-- Acciones de la publicación. -->
+  <mat-card-actions class="publicacion__acciones"> <!-- acciones -->
+    <!-- Botón de me gusta. -->
     <button
       mat-button
       type="button"
@@ -62,15 +90,21 @@
       [attr.aria-pressed]="dioLike()"
       [attr.aria-label]="dioLike() ? 'Quitar me gusta' : 'Dar me gusta'"
     >
-      <mat-icon aria-hidden="true">{{ dioLike() ? 'favorite' : 'favorite_border' }}</mat-icon>
-      <span>{{ post().meGusta.length }}</span>
-    </button>
+      <!-- Ícono según dioLike(). -->
+      <mat-icon aria-hidden="true">{{ dioLike() ? 'favorite' : 'favorite_border' }}</mat-icon> <!-- ícono like -->
+      <!-- Contador de me gusta. -->
+      <span>{{ post().meGusta.length }}</span> <!-- contador likes -->
+    </button> <!-- cierra botón like -->
 
-    <button mat-button type="button" (click)="alternarComentarios()" aria-label="Ver comentarios">
-      <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
-      <span>{{ comentariosCount() ?? post().comentarios.length }}</span>
-    </button>
+    <!-- Botón que alterna los comentarios. -->
+    <button mat-button type="button" (click)="alternarComentarios()" aria-label="Ver comentarios"> <!-- botón comentarios -->
+      <!-- Ícono de comentarios. -->
+      <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon> <!-- ícono comentarios -->
+      <!-- Contador de comentarios. -->
+      <span>{{ comentariosCount() ?? post().comentarios.length }}</span> <!-- contador comentarios -->
+    </button> <!-- cierra botón comentarios -->
 
+    <!-- Botón de guardado. -->
     <button
       mat-button
       type="button"
@@ -82,10 +116,13 @@
       [attr.aria-label]="estaGuardada() ? 'Quitar de guardados' : 'Guardar publicación'"
       [matTooltip]="estaGuardada() ? 'Quitar de guardados' : 'Guardar'"
     >
-      <mat-icon aria-hidden="true">{{ estaGuardada() ? 'bookmark' : 'bookmark_border' }}</mat-icon>
-      <span>{{ cantidadGuardados() }}</span>
-    </button>
+      <!-- Ícono según estaGuardada(). -->
+      <mat-icon aria-hidden="true">{{ estaGuardada() ? 'bookmark' : 'bookmark_border' }}</mat-icon> <!-- ícono guardar -->
+      <!-- Contador de guardados. -->
+      <span>{{ cantidadGuardados() }}</span> <!-- contador guardados -->
+    </button> <!-- cierra botón guardar -->
 
+    <!-- Botón de compartir. -->
     <button
       mat-button
       type="button"
@@ -93,53 +130,78 @@
       aria-label="Compartir publicación"
       matTooltip="Compartir"
     >
-      <mat-icon aria-hidden="true">share</mat-icon>
-      <span>{{ cantidadCompartidos() }}</span>
-    </button>
+      <!-- Ícono de compartir. -->
+      <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartir -->
+      <!-- Contador de compartidos. -->
+      <span>{{ cantidadCompartidos() }}</span> <!-- contador compartidos -->
+    </button> <!-- cierra botón compartir -->
 
+    <!-- Si no es modo detalle, muestra el enlace. -->
     @if (!modoDetalle()) {
+      <!-- Enlace a la publicación completa. -->
       <a
         mat-button
         [routerLink]="['/publicacion', post()._id]"
         aria-label="Ver publicación completa"
       >
-        <mat-icon aria-hidden="true">open_in_full</mat-icon>
-        <span>Ver detalle</span>
-      </a>
+        <!-- Ícono de detalle. -->
+        <mat-icon aria-hidden="true">open_in_full</mat-icon> <!-- ícono detalle -->
+        <!-- Texto ver detalle. -->
+        <span>Ver detalle</span> <!-- texto detalle -->
+      </a> <!-- cierra enlace detalle -->
     }
-  </mat-card-actions>
+  </mat-card-actions> <!-- cierra acciones -->
 
+  <!-- Si los comentarios inline están visibles, los muestra. -->
   @if (mostrarComentariosInline() && mostrarComentarios()) {
-    <mat-divider />
-    <div class="comentarios">
+    <!-- Separador. -->
+    <mat-divider /> <!-- separador -->
+    <!-- Contenedor de comentarios. -->
+    <div class="comentarios"> <!-- contenedor comentarios -->
+      <!-- Si hay comentarios, muestra la lista. -->
       @if (post().comentarios.length > 0) {
-        <ul class="comentarios__lista">
-          @for (comentario of post().comentarios; track comentario._id) {
-            <li class="comentarios__item">
-              <div class="comentarios__texto">
+        <!-- Lista de comentarios. -->
+        <ul class="comentarios__lista"> <!-- lista comentarios -->
+          <!-- Itera los comentarios. -->
+          @for (comentario of post().comentarios; track comentario._id) { <!-- itera comentarios -->
+            <!-- Comentario individual. -->
+            <li class="comentarios__item"> <!-- item comentario -->
+              <!-- Texto y autor del comentario. -->
+              <div class="comentarios__texto"> <!-- texto comentario -->
+                <!-- Enlace al perfil del comentarista. -->
                 <a
                   [routerLink]="['/perfil', idComentarista(comentario)]"
                   [attr.aria-label]="'Ver perfil de ' + nombreComentario(comentario)"
                   >{{ nombreComentario(comentario) }}</a
                 >
-                <span>{{ comentario.texto }}</span>
+                <!-- Texto del comentario. -->
+                <span>{{ comentario.texto }}</span> <!-- texto comentario -->
               </div>
-              <span class="comentarios__fecha">
-                {{ comentario.fecha | date: 'short' }}
+              <!-- Fecha del comentario. -->
+              <span class="comentarios__fecha"> <!-- fecha comentario -->
+                {{ comentario.fecha | date: 'short' }} <!-- valor fecha -->
+                <!-- Si fue modificado, lo indica. -->
                 @if (comentario.modificado) {
-                  <span class="comentarios__editado">Editado</span>
+                  <!-- Etiqueta editado. -->
+                  <span class="comentarios__editado">Editado</span> <!-- etiqueta editado -->
                 }
-              </span>
-            </li>
+              </span> <!-- cierra fecha -->
+            </li> <!-- cierra item -->
           }
-        </ul>
+        </ul> <!-- cierra lista -->
+      <!-- Si no hay comentarios, muestra el estado vacío. -->
       } @else {
-        <p class="comentarios__vacio">Todavía no hay comentarios. ¡Sé el primero!</p>
+        <!-- Mensaje sin comentarios. -->
+        <p class="comentarios__vacio">Todavía no hay comentarios. ¡Sé el primero!</p> <!-- mensaje vacío -->
       }
 
-      <div class="comentarios__form">
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Escribí un comentario</mat-label>
+      <!-- Formulario para comentar. -->
+      <div class="comentarios__form"> <!-- formulario comentario -->
+        <!-- Campo de texto del comentario. -->
+        <mat-form-field appearance="outline" subscriptSizing="dynamic"> <!-- campo comentario -->
+          <!-- Etiqueta del campo. -->
+          <mat-label>Escribí un comentario</mat-label> <!-- etiqueta -->
+          <!-- Entrada enlazada a nuevoComentario(). -->
           <input
             matInput
             [ngModel]="nuevoComentario()"
@@ -148,6 +210,7 @@
             maxlength="500"
           />
         </mat-form-field>
+        <!-- Botón que llama enviarComentario(). -->
         <button
           mat-flat-button
           color="primary"
@@ -155,13 +218,17 @@
           [disabled]="enviandoComentario() || !nuevoComentario().trim()"
           (click)="enviarComentario()"
         >
+          <!-- Si está enviando, muestra un spinner. -->
           @if (enviandoComentario()) {
-            <mat-spinner diameter="18" aria-label="Enviando comentario" />
+            <!-- Spinner de envío. -->
+            <mat-spinner diameter="18" aria-label="Enviando comentario" /> <!-- spinner -->
+          <!-- Si no, muestra el texto. -->
           } @else {
-            Enviar
+            <!-- Texto enviar. -->
+            Enviar <!-- texto enviar -->
           }
-        </button>
-      </div>
-    </div>
-  }
-</mat-card>
+        </button> <!-- cierra botón enviar -->
+      </div> <!-- cierra formulario -->
+    </div> <!-- cierra contenedor -->
+  } <!-- fin condicional -->
+</mat-card> <!-- cierra tarjeta -->

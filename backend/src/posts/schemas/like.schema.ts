@@ -1,23 +1,35 @@
+/**
+ * Archivo: posts/schemas/like.schema.ts
+ * Propósito: define la colección de likes para estadísticas y seguimiento histórico.
+ * Miembros y comunicación:
+ *  - Like
+ *  - LikeDocument
+ *  - LikeSchema
+ * Se comunica con: posts.service.ts:46 y :38, que lo crea y actualiza al dar o quitar like; stats.service.ts:18 y :20, que lo consulta; y posts.module.ts:12 y stats.module.ts:12, que lo registran.
+ */
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Types } from 'mongoose';
 
-export type LikeDocument = HydratedDocument<Like>;
+// Tipo de documento Mongoose de Like; usado en posts.service.ts:68 y stats.service.ts:34.
+export type LikeDocument = HydratedDocument<Like>; // alias del documento hidratado de Like
 
-@Schema({ timestamps: true })
-export class Like {
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
-  usuario: Types.ObjectId;
+@Schema({ timestamps: true }) // schema con timestamps automáticos
+// Clase del schema Like; usada en posts.service.ts:46 y stats.service.ts:18.
+export class Like { // clase que representa un like
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // referencia al usuario que dio like
+  usuario: Types.ObjectId; // id del usuario
 
-  @Prop({ type: Types.ObjectId, ref: 'Post', required: true })
-  publicacion: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: 'Post', required: true }) // referencia a la publicación
+  publicacion: Types.ObjectId; // id de la publicación
 
-  @Prop({ default: true })
-  activo: boolean;
+  @Prop({ default: true }) // valor por defecto activo
+  activo: boolean; // indica si el like sigue vigente
 
-  createdAt?: Date;
-  updatedAt?: Date;
-}
+  createdAt?: Date; // fecha automática de creación
+  updatedAt?: Date; // fecha automática de actualización
+} // cierra la clase
 
-export const LikeSchema = SchemaFactory.createForClass(Like);
-LikeSchema.index({ createdAt: 1 });
-LikeSchema.index({ usuario: 1, publicacion: 1, activo: 1 });
+// Schema generado; registrado en posts.module.ts:22 y stats.module.ts:26.
+export const LikeSchema = SchemaFactory.createForClass(Like); // genera el schema
+LikeSchema.index({ createdAt: 1 }); // índice por fecha para estadísticas
+LikeSchema.index({ usuario: 1, publicacion: 1, activo: 1 }); // índice para buscar likes de un usuario en una publicación

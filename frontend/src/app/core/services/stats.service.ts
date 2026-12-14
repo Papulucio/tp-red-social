@@ -1,3 +1,16 @@
+/**
+ * Archivo: core/services/stats.service.ts
+ * Propósito: encapsula las llamadas HTTP a los endpoints de estadísticas del backend.
+ * Miembros y comunicación:
+ *  - publicacionesPorUsuario
+ *  - comentariosPorPeriodo
+ *  - comentariosPorPublicacion
+ *  - ingresosPorUsuario
+ *  - visitasMiPerfil
+ *  - meGustaPorDia
+ *  - params
+ * Se comunica con: backend /estadisticas y con estadisticas.component.ts.
+ */
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -11,56 +24,64 @@ import {
   StatsQuery,
 } from '../models/stats.model';
 
-@Injectable({ providedIn: 'root' })
-export class StatsService {
-  private readonly http = inject(HttpClient);
-  private readonly apiUrl = `${environment.apiUrl}/estadisticas`;
+@Injectable({ providedIn: 'root' }) // @Injectable del servicio como singleton
+// Clase del servicio de estadísticas; inyectado en estadisticas.component.ts:45.
+export class StatsService { // clase del servicio de estadísticas
+  private readonly http = inject(HttpClient); // cliente HTTP inyectado
+  private readonly apiUrl = `${environment.apiUrl}/estadisticas`; // url base /estadisticas
 
-  publicacionesPorUsuario(query: StatsQuery): Observable<PublicacionesPorUsuarioStat[]> {
-    return this.http.get<PublicacionesPorUsuarioStat[]>(
-      `${this.apiUrl}/publicaciones-por-usuario`,
-      { params: this.params(query) },
-    );
-  }
+  // Publicaciones por usuario; disponible, no se invoca en la UI actual.
+  publicacionesPorUsuario(query: StatsQuery): Observable<PublicacionesPorUsuarioStat[]> { // publicaciones por usuario
+    return this.http.get<PublicacionesPorUsuarioStat[]>( // GET al endpoint
+      `${this.apiUrl}/publicaciones-por-usuario`, // url del recurso
+      { params: this.params(query) }, // parámetros de fecha
+    ); // cierra la llamada
+  } // cierra el método
 
-  comentariosPorPeriodo(query: StatsQuery): Observable<ComentariosPorPeriodoStat[]> {
-    return this.http.get<ComentariosPorPeriodoStat[]>(
-      `${this.apiUrl}/comentarios-por-periodo`,
-      { params: this.params(query) },
-    );
-  }
+  // Comentarios por período; disponible, no se invoca en la UI actual.
+  comentariosPorPeriodo(query: StatsQuery): Observable<ComentariosPorPeriodoStat[]> { // comentarios por período
+    return this.http.get<ComentariosPorPeriodoStat[]>( // GET al endpoint
+      `${this.apiUrl}/comentarios-por-periodo`, // url del recurso
+      { params: this.params(query) }, // parámetros de fecha
+    ); // cierra la llamada
+  } // cierra el método
 
-  comentariosPorPublicacion(query: StatsQuery): Observable<ComentariosPorPublicacionStat[]> {
-    return this.http.get<ComentariosPorPublicacionStat[]>(
-      `${this.apiUrl}/comentarios-por-publicacion`,
-      { params: this.params(query) },
-    );
-  }
+  // Comentarios por publicación; disponible, no se invoca en la UI actual.
+  comentariosPorPublicacion(query: StatsQuery): Observable<ComentariosPorPublicacionStat[]> { // comentarios por publicación
+    return this.http.get<ComentariosPorPublicacionStat[]>( // GET al endpoint
+      `${this.apiUrl}/comentarios-por-publicacion`, // url del recurso
+      { params: this.params(query) }, // parámetros de fecha
+    ); // cierra la llamada
+  } // cierra el método
 
-  ingresosPorUsuario(query: StatsQuery): Observable<IngresosPorUsuarioStat[]> {
-    return this.http.get<IngresosPorUsuarioStat[]>(
-      `${this.apiUrl}/ingresos-por-usuario`,
-      { params: this.params(query) },
-    );
-  }
+  // Ingresos por usuario; llamado desde estadisticas.component.ts:133.
+  ingresosPorUsuario(query: StatsQuery): Observable<IngresosPorUsuarioStat[]> { // ingresos por usuario
+    return this.http.get<IngresosPorUsuarioStat[]>( // GET al endpoint
+      `${this.apiUrl}/ingresos-por-usuario`, // url del recurso
+      { params: this.params(query) }, // parámetros de fecha
+    ); // cierra la llamada
+  } // cierra el método
 
-  visitasMiPerfil(query: StatsQuery): Observable<ConteoPorFechaStat[]> {
-    return this.http.get<ConteoPorFechaStat[]>(
-      `${this.apiUrl}/visitas-a-mi-perfil`,
-      { params: this.params(query) },
-    );
-  }
+  // Visitas a mi perfil; llamado desde estadisticas.component.ts:119 y :109.
+  visitasMiPerfil(query: StatsQuery): Observable<ConteoPorFechaStat[]> { // visitas a mi perfil
+    return this.http.get<ConteoPorFechaStat[]>( // GET al endpoint
+      `${this.apiUrl}/visitas-a-mi-perfil`, // url del recurso
+      { params: this.params(query) }, // parámetros de fecha
+    ); // cierra la llamada
+  } // cierra el método
 
-  meGustaPorDia(query: StatsQuery): Observable<ConteoPorFechaStat[]> {
-    return this.http.get<ConteoPorFechaStat[]>(
-      `${this.apiUrl}/me-gusta-por-dia`,
-      { params: this.params(query) },
-    );
-  }
+  // Me gusta por día; llamado desde estadisticas.component.ts:135.
+  meGustaPorDia(query: StatsQuery): Observable<ConteoPorFechaStat[]> { // me gusta por día
+    return this.http.get<ConteoPorFechaStat[]>( // GET al endpoint
+      `${this.apiUrl}/me-gusta-por-dia`, // url del recurso
+      { params: this.params(query) }, // parámetros de fecha
+    ); // cierra la llamada
+  } // cierra el método
 
-  private params(query: StatsQuery): HttpParams {
-    return new HttpParams()
-      .set('fechaInicio', query.fechaInicio)
-      .set('fechaFin', query.fechaFin);
-  }
-}
+  // Construye los parámetros de fecha; usado por todos los métodos de este servicio.
+  private params(query: StatsQuery): HttpParams { // arma los parámetros de fecha
+    return new HttpParams() // crea los parámetros HTTP
+      .set('fechaInicio', query.fechaInicio) // fecha de inicio
+      .set('fechaFin', query.fechaFin); // fecha de fin
+  } // cierra el método
+} // cierra la clase

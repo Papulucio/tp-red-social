@@ -1,21 +1,29 @@
+/**
+ * Archivo: core/guards/admin.guard.ts
+ * Propósito: permite el acceso solo a usuarios autenticados con perfil administrador.
+ * Miembros y comunicación:
+ *  - adminGuard
+ * Se comunica con: app.routes.ts:83 (dashboard/usuarios) y con AuthService para leer el usuario actual.
+ */
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
-export const adminGuard: CanActivateFn = () => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
+// Guard funcional de administrador; usado en app.routes.ts:83.
+export const adminGuard: CanActivateFn = () => { // guard que exige perfil administrador
+  const auth = inject(AuthService); // inyecta AuthService
+  const router = inject(Router); // inyecta Router
 
-  return auth.cuandoInicializado$.pipe(
-    map(() => {
-      const usuario = auth.currentUser();
-      if (!usuario) {
-        return router.createUrlTree(['/login']);
-      }
-      return usuario.perfil === 'administrador'
-        ? true
-        : router.createUrlTree(['/publicaciones']);
-    }),
-  );
-};
+  return auth.cuandoInicializado$.pipe( // espera a que la sesión esté inicializada
+    map(() => { // evalúa el usuario
+      const usuario = auth.currentUser(); // lee el usuario actual
+      if (!usuario) { // si no hay usuario
+        return router.createUrlTree(['/login']); // redirige al login
+      } // cierra el if
+      return usuario.perfil === 'administrador' // si el perfil es administrador permite
+        ? true // si no, vuelve a publicaciones
+        : router.createUrlTree(['/publicaciones']); // cierra la condición
+    }), // cierra el map
+  ); // cierra el pipe
+}; // cierra el guard

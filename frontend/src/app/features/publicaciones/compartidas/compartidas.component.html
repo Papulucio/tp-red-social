@@ -1,47 +1,70 @@
-﻿<section class="app-container feed">
-  <header class="feed__cabecera">
-    <div>
-      <h1 class="feed__titulo">Compartidos conmigo</h1>
-      <p class="feed__subtitulo">Publicaciones que otros usuarios te compartieron</p>
-    </div>
-    <a mat-stroked-button routerLink="/publicaciones">
-      <mat-icon aria-hidden="true">arrow_back</mat-icon>
-      Volver al feed
-    </a>
-  </header>
+<!--
+Archivo: features/publicaciones/compartidas/compartidas.component.html
+Propósito: muestra las publicaciones que otros usuarios compartieron con el usuario.
+Vinculación TS: usa cargando(), items(), hasMore(), cargandoMas(), auth.currentUser(), nombreEmisor(), usuarioEmisor(); llama cargar(), actualizar(), eliminar().
+Se comunica con: compartidas.component.ts y con PublicacionCardComponent.
+-->
+<!-- Sección principal de compartidos conmigo. -->
+<section class="app-container feed"> <!-- contenedor del feed -->
+  <!-- Cabecera con título y enlace de volver. -->
+  <header class="feed__cabecera"> <!-- cabecera -->
+    <div> <!-- bloque de título -->
+      <!-- Título de la sección. -->
+      <h1 class="feed__titulo">Compartidos conmigo</h1> <!-- título -->
+      <!-- Subtítulo descriptivo. -->
+      <p class="feed__subtitulo">Publicaciones que otros usuarios te compartieron</p> <!-- subtítulo -->
+    </div> <!-- cierra el bloque -->
+    <!-- Enlace para volver al feed. -->
+    <a mat-stroked-button routerLink="/publicaciones"> <!-- enlace volver -->
+      <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver -->
+      Volver al feed <!-- texto volver -->
+    </a> <!-- cierra el enlace -->
+  </header> <!-- cierra la cabecera -->
 
+  <!-- Mientras carga, muestra un spinner. -->
   @if (cargando()) {
-    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando compartidos" /></div>
+    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando compartidos" /></div> <!-- estado de carga -->
+  <!-- Si no hay compartidas, muestra el estado vacío. -->
   } @else if (items().length === 0) {
-    <mat-card class="feed__vacio" appearance="outlined">
-      <mat-icon aria-hidden="true">share</mat-icon>
-      <h2>No tenés publicaciones compartidas</h2>
-      <p>Cuando alguien te comparta una publicación, va a aparecer acá.</p>
-    </mat-card>
+    <!-- Tarjeta de estado vacío. -->
+    <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía -->
+      <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono vacío -->
+      <h2>No tenés publicaciones compartidas</h2> <!-- título vacío -->
+      <p>Cuando alguien te comparta una publicación, va a aparecer acá.</p> <!-- texto vacío -->
+    </mat-card> <!-- cierra la tarjeta vacía -->
   } @else {
+    <!-- Si hay compartidas, muestra la lista. -->
     <div class="feed__lista">
-      @for (item of items(); track item._id) {
-        <div class="compartido">
-          <div class="compartido__meta">
-            <mat-icon aria-hidden="true">share</mat-icon>
-            <span>Compartido por <strong>{{ nombreEmisor(item.emisor) }}</strong> {{ usuarioEmisor(item.emisor) }}</span>
-            <span class="compartido__fecha">{{ item.fecha | date: 'short' }}</span>
-          </div>
+      <!-- Itera los compartidos recibidos. -->
+      @for (item of items(); track item._id) { <!-- abre la lista -->
+        <!-- Contenedor de un compartido. -->
+        <div class="compartido"> <!-- abre el compartido -->
+          <!-- Metadatos del emisor y la fecha. -->
+          <div class="compartido__meta"> <!-- metadatos -->
+            <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartido -->
+            <!-- Muestra quién compartió la publicación. -->
+            <span>Compartido por <strong>{{ nombreEmisor(item.emisor) }}</strong> {{ usuarioEmisor(item.emisor) }}</span> <!-- emisor -->
+            <span class="compartido__fecha">{{ item.fecha | date: 'short' }}</span> <!-- fecha -->
+          </div> <!-- cierra metadatos -->
+          <!-- Tarjeta de publicación compartida. -->
           <app-publicacion-card
             [post]="item.publicacion"
             [currentUser]="auth.currentUser()"
             (actualizado)="actualizar($event)"
             (eliminado)="eliminar($event)"
-          />
-        </div>
+          /> <!-- cierra la tarjeta -->
+        </div> <!-- cierra el compartido -->
       }
-    </div>
+    </div> <!-- cierra la lista -->
+    <!-- Si hay más páginas, muestra el botón de cargar más. -->
     @if (hasMore()) {
-      <div class="feed__mas">
-        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()">
-          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más }
-        </button>
-      </div>
+      <div class="feed__mas"> <!-- contenedor cargar más -->
+        <!-- Botón que llama cargar(true). -->
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más -->
+          <!-- Spinner o texto según cargandoMas(). -->
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto -->
+        </button> <!-- cierra el botón -->
+      </div> <!-- cierra el contenedor -->
     }
   }
-</section>
+</section> <!-- cierra la sección -->

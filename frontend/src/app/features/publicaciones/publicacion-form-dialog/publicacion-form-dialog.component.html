@@ -1,53 +1,78 @@
-<h2 mat-dialog-title>Nueva publicación</h2>
+<!--
+Archivo: features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.html
+Propósito: diálogo para crear una publicación con título, mensaje e imagen opcional.
+Vinculación TS: usa form, titulo, mensaje, previsualizacion(), cargando(); llama enviar(), cerrar(), seleccionarArchivo(), quitarImagen().
+Se comunica con: publicacion-form-dialog.component.ts y PostService.crear.
+-->
+<!-- Título del diálogo. -->
+<h2 mat-dialog-title>Nueva publicación</h2> <!-- título -->
 
-<mat-dialog-content>
-  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-publicacion" novalidate>
-    <mat-form-field appearance="outline">
-      <mat-label>Título</mat-label>
-      <input matInput formControlName="titulo" maxlength="120" placeholder="Un título atractivo" />
+<!-- Contenido del diálogo. -->
+<mat-dialog-content> <!-- abre el contenido -->
+  <!-- Formulario reactivo; envía con enviar(). -->
+  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-publicacion" novalidate> <!-- formulario -->
+    <!-- Campo título. -->
+    <mat-form-field appearance="outline"> <!-- campo título -->
+      <mat-label>Título</mat-label> <!-- etiqueta -->
+      <!-- Entrada enlazada a titulo. -->
+      <input matInput formControlName="titulo" maxlength="120" placeholder="Un título atractivo" /> <!-- input título -->
+      <!-- Error si el título es obligatorio. -->
       @if (titulo.touched && titulo.hasError('required')) {
-        <mat-error>El título es obligatorio</mat-error>
+        <mat-error>El título es obligatorio</mat-error> <!-- error obligatorio -->
       }
+      <!-- Error si supera el máximo de caracteres. -->
       @if (titulo.touched && titulo.hasError('maxlength')) {
-        <mat-error>Máximo 120 caracteres</mat-error>
+        <mat-error>Máximo 120 caracteres</mat-error> <!-- error maxlength -->
       }
-    </mat-form-field>
+    </mat-form-field> <!-- cierra campo título -->
 
-    <mat-form-field appearance="outline">
-      <mat-label>Mensaje</mat-label>
+    <!-- Campo mensaje. -->
+    <mat-form-field appearance="outline"> <!-- campo mensaje -->
+      <mat-label>Mensaje</mat-label> <!-- etiqueta -->
+      <!-- Área de texto enlazada a mensaje. -->
       <textarea
         matInput
         formControlName="mensaje"
         rows="4"
         maxlength="2000"
         placeholder="¿Qué querés compartir?"
-      ></textarea>
-      <mat-hint align="end">{{ mensaje.value?.length || 0 }}/2000</mat-hint>
+      ></textarea> <!-- cierra textarea -->
+      <!-- Contador de caracteres del mensaje. -->
+      <mat-hint align="end">{{ mensaje.value?.length || 0 }}/2000</mat-hint> <!-- contador -->
+      <!-- Error si el mensaje es obligatorio. -->
       @if (mensaje.touched && mensaje.hasError('required')) {
-        <mat-error>El mensaje es obligatorio</mat-error>
+        <mat-error>El mensaje es obligatorio</mat-error> <!-- error obligatorio -->
       }
-    </mat-form-field>
+    </mat-form-field> <!-- cierra campo mensaje -->
 
-    <div class="imagen-publicacion">
-      @if (previsualizacion()) {
-        <div class="imagen-publicacion__preview">
-          <img [src]="previsualizacion()!" alt="Previsualización de la imagen" />
+    <!-- Zona de imagen. -->
+    <div class="imagen-publicacion"> <!-- abre zona imagen -->
+      <!-- Si hay previsualización, la muestra. -->
+      @if (previsualizacion()) { <!-- abre preview -->
+        <!-- Contenedor de la previsualización. -->
+        <div class="imagen-publicacion__preview"> <!-- contenedor preview -->
+          <!-- Imagen de previsualización. -->
+          <img [src]="previsualizacion()!" alt="Previsualización de la imagen" /> <!-- imagen preview -->
+          <!-- Botón para quitar la imagen. -->
           <button
             mat-icon-button
             type="button"
             class="imagen-publicacion__quitar"
             aria-label="Quitar imagen"
             (click)="quitarImagen(imagenInput)"
-          >
+          > <!-- cierra botón quitar -->
             <mat-icon aria-hidden="true">close</mat-icon>
           </button>
-        </div>
+        </div> <!-- cierra preview -->
+      <!-- Si no hay previsualización, muestra el selector. -->
       } @else {
-        <label class="imagen-publicacion__boton" for="imagenPublicacion">
-          <mat-icon aria-hidden="true">add_photo_alternate</mat-icon>
-          Agregar imagen (opcional)
-        </label>
+        <!-- Etiqueta que abre el selector de archivo. -->
+        <label class="imagen-publicacion__boton" for="imagenPublicacion"> <!-- etiqueta agregar imagen -->
+          <mat-icon aria-hidden="true">add_photo_alternate</mat-icon> <!-- ícono agregar imagen -->
+          Agregar imagen (opcional) <!-- texto agregar imagen -->
+        </label> <!-- cierra etiqueta -->
       }
+      <!-- Input de archivo que llama seleccionarArchivo(). -->
       <input
         #imagenInput
         id="imagenPublicacion"
@@ -55,24 +80,28 @@
         accept="image/*"
         class="imagen-publicacion__input"
         (change)="seleccionarArchivo($event)"
-      />
-    </div>
-  </form>
-</mat-dialog-content>
+      /> <!-- cierra input archivo -->
+    </div> <!-- cierra zona imagen -->
+  </form> <!-- cierra formulario -->
+</mat-dialog-content> <!-- cierra contenido -->
 
-<mat-dialog-actions align="end">
-  <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+<!-- Acciones del diálogo. -->
+<mat-dialog-actions align="end"> <!-- acciones -->
+  <!-- Botón cancelar que llama cerrar(). -->
+  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar -->
+  <!-- Botón publicar que llama enviar(). -->
   <button
     mat-flat-button
     color="primary"
     type="button"
     [disabled]="cargando()"
     (click)="enviar()"
-  >
+  > <!-- cierra botón publicar -->
+    <!-- Spinner o texto según cargando(). -->
     @if (cargando()) {
-      <mat-spinner diameter="20" aria-label="Publicando" />
+      <mat-spinner diameter="20" aria-label="Publicando" /> <!-- spinner -->
     } @else {
-      Publicar
-    }
-  </button>
-</mat-dialog-actions>
+      Publicar <!-- texto publicar -->
+    } <!-- cierra condicional -->
+  </button> <!-- cierra botón publicar -->
+</mat-dialog-actions> <!-- cierra acciones -->

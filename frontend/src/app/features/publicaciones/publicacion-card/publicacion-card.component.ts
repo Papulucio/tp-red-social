@@ -1,3 +1,24 @@
+/**
+ * Archivo: features/publicaciones/publicacion-card/publicacion-card.component.ts
+ * Propósito: tarjeta reutilizable de publicación con like, guardado, compartir, comentarios y borrado.
+ * Miembros y comunicación:
+ *  - post
+ *  - currentUser
+ *  - idAutor
+ *  - nombreAutor
+ *  - usuarioAutor
+ *  - imagenAutor
+ *  - inicialesAutor
+ *  - nombreComentario
+ *  - idComentarista
+ *  - alternarComentarios
+ *  - toggleLike
+ *  - toggleGuardado
+ *  - compartir
+ *  - enviarComentario
+ *  - eliminar
+ * Se comunica con: publicacion-card.component.html:2 (plantilla), PostService, ConfirmService, NotificationService, CompartirDialogComponent y los componentes que lo usan (publicaciones, guardadas, compartidas, perfil, mi-perfil, detalle).
+ */
 import { DatePipe } from '@angular/common';
 import {
   Component,
@@ -30,221 +51,258 @@ import { TiempoRelativoPipe } from '../../../shared/pipes/tiempo-relativo.pipe';
 import { TruncarTextoPipe } from '../../../shared/pipes/truncar-texto.pipe';
 import { CompartirDialogComponent } from '../compartir-dialog/compartir-dialog.component';
 
-@Component({
-  selector: 'app-publicacion-card',
-  imports: [
-    DatePipe,
-    FormsModule,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatDividerModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
-    MatTooltipModule,
-    RouterLink,
-    ImagenFallbackDirective,
-    TiempoRelativoPipe,
-    TruncarTextoPipe,
-  ],
-  templateUrl: './publicacion-card.component.html',
-  styleUrl: './publicacion-card.component.css',
-})
-export class PublicacionCardComponent {
-  readonly post = input.required<Post>();
-  readonly currentUser = input<User | null>(null);
-  readonly modoDetalle = input(false);
-  readonly mostrarComentariosInline = input(true);
-  readonly comentariosCount = input<number | null>(null);
+@Component({ // decorador de componente
+  selector: 'app-publicacion-card', // selector app-publicacion-card
+  imports: [ // imports
+    DatePipe, // pipe de fecha
+    FormsModule, // módulo de formularios
+    MatCardModule, // módulo de tarjeta
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatDividerModule, // módulo de separador
+    MatFormFieldModule, // módulo de campo de formulario
+    MatInputModule, // módulo de input
+    MatProgressSpinnerModule, // módulo de spinner
+    MatTooltipModule, // módulo de tooltip
+    RouterLink, // enlace de router
+    ImagenFallbackDirective, // directiva de imagen fallback
+    TiempoRelativoPipe, // pipe de tiempo relativo
+    TruncarTextoPipe, // pipe de truncado
+  ], // cierra los imports
+  templateUrl: './publicacion-card.component.html', // plantilla externa
+  styleUrl: './publicacion-card.component.css', // estilos externos
+}) // cierra el decorador
+// Clase de la tarjeta de publicación.
+export class PublicacionCardComponent { // clase de la tarjeta
+  // Publicación a mostrar; la pasan los componentes contenedores (entrada).
+  readonly post = input.required<Post>(); // entrada de la publicación
+  // Usuario actual; lo pasa el contenedor (entrada).
+  readonly currentUser = input<User | null>(null); // entrada del usuario actual
+  // Modo detalle; lo pasa el contenedor (entrada).
+  readonly modoDetalle = input(false); // entrada de modo detalle
+  // Muestra comentarios en línea; lo pasa el contenedor (entrada).
+  readonly mostrarComentariosInline = input(true); // entrada de comentarios en línea
+  // Cantidad de comentarios; lo pasa el contenedor (entrada).
+  readonly comentariosCount = input<number | null>(null); // entrada de cantidad de comentarios
 
-  readonly actualizado = output<Post>();
-  readonly eliminado = output<string>();
+  // Emite la publicación actualizada hacia el contenedor (salida).
+  readonly actualizado = output<Post>(); // salida de publicación actualizada
+  // Emite el id eliminado hacia el contenedor (salida).
+  readonly eliminado = output<string>(); // salida de publicación eliminada
 
-  private readonly postService = inject(PostService);
-  private readonly confirmService = inject(ConfirmService);
-  private readonly notificacion = inject(NotificationService);
-  private readonly dialog = inject(MatDialog);
+  // Servicio de publicaciones inyectado.
+  private readonly postService = inject(PostService); // PostService inyectado
+  // Servicio de confirmación inyectado.
+  private readonly confirmService = inject(ConfirmService); // ConfirmService inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  // Servicio de diálogos inyectado.
+  private readonly dialog = inject(MatDialog); // MatDialog inyectado
 
-  readonly urlImagen = urlImagen;
+  // Utilidad de URLs de imagen; usada en la plantilla.
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
 
-  readonly procesandoLike = signal(false);
-  readonly procesandoGuardado = signal(false);
-  readonly enviandoComentario = signal(false);
-  readonly mostrarComentarios = signal(false);
-  readonly nuevoComentario = signal('');
+  // Señal de like en curso; usada en la plantilla.
+  readonly procesandoLike = signal(false); // señal de like en curso
+  // Señal de guardado en curso; usada en la plantilla.
+  readonly procesandoGuardado = signal(false); // señal de guardado en curso
+  // Señal de comentario en envío; usada en la plantilla.
+  readonly enviandoComentario = signal(false); // señal de comentario en envío
+  // Señal de comentarios visibles; usada en la plantilla.
+  readonly mostrarComentarios = signal(false); // señal de comentarios visibles
+  // Texto del nuevo comentario; usado en la plantilla.
+  readonly nuevoComentario = signal(''); // señal del nuevo comentario
 
-  readonly esAutor = computed(() => {
-    const usuario = this.currentUser();
-    return !!usuario && this.idAutor(this.post().autor) === usuario._id;
-  });
+  // Indica si el usuario es el autor; usado en la plantilla.
+  readonly esAutor = computed(() => { // indica si es el autor
+    const usuario = this.currentUser(); // lee el usuario actual
+    return !!usuario && this.idAutor(this.post().autor) === usuario._id; // compara el id del autor
+  }); // cierra el computed
 
-  readonly puedeEliminar = computed(() => {
-    const usuario = this.currentUser();
-    return !!usuario && (this.esAutor() || usuario.perfil === 'administrador');
-  });
+  // Indica si puede eliminar; usado en la plantilla.
+  readonly puedeEliminar = computed(() => { // indica si puede eliminar
+    const usuario = this.currentUser(); // lee el usuario actual
+    return !!usuario && (this.esAutor() || usuario.perfil === 'administrador'); // autor o administrador
+  }); // cierra el computed
 
-  readonly dioLike = computed(() => {
-    const usuario = this.currentUser();
-    return !!usuario && this.post().meGusta.includes(usuario._id);
-  });
+  // Indica si dio me gusta; usado en la plantilla.
+  readonly dioLike = computed(() => { // indica si dio me gusta
+    const usuario = this.currentUser(); // lee el usuario actual
+    return !!usuario && this.post().meGusta.includes(usuario._id); // verifica el id en meGusta
+  }); // cierra el computed
 
-  readonly estaGuardada = computed(() => {
-    const post = this.post();
-    if (typeof post.guardadoPorUsuarioActual === 'boolean') {
-      return post.guardadoPorUsuarioActual;
-    }
-    const usuario = this.currentUser();
-    return !!usuario && (post.guardados ?? []).includes(usuario._id);
-  });
+  // Indica si está guardada; usado en la plantilla.
+  readonly estaGuardada = computed(() => { // indica si está guardada
+    const post = this.post(); // lee la publicación
+    if (typeof post.guardadoPorUsuarioActual === 'boolean') { // si el backend ya lo indica
+      return post.guardadoPorUsuarioActual; // devuelve ese valor
+    } // cierra el if
+    const usuario = this.currentUser(); // lee el usuario actual
+    return !!usuario && (post.guardados ?? []).includes(usuario._id); // verifica el id en guardados
+  }); // cierra el computed
 
-  readonly cantidadGuardados = computed(() => this.post().cantidadGuardados ?? this.post().guardados?.length ?? 0);
-  readonly cantidadCompartidos = computed(() => this.post().cantidadCompartidos ?? 0);
+  // Cantidad de guardados; usada en la plantilla.
+  readonly cantidadGuardados = computed(() => this.post().cantidadGuardados ?? this.post().guardados?.length ?? 0); // cantidad de guardados
+  // Cantidad de compartidos; usada en la plantilla.
+  readonly cantidadCompartidos = computed(() => this.post().cantidadCompartidos ?? 0); // cantidad de compartidos
 
-  idAutor(autor: AutorResumen | string): string {
-    return typeof autor === 'string' ? autor : autor._id;
-  }
+  // Devuelve el id del autor; usado en la plantilla.
+  idAutor(autor: AutorResumen | string): string { // devuelve el id del autor
+    return typeof autor === 'string' ? autor : autor._id; // id directo o del objeto autor
+  } // cierra el método
 
-  nombreAutor(autor: AutorResumen | string): string {
-    if (typeof autor === 'string') {
-      return 'Usuario';
-    }
-    return `${autor.nombre} ${autor.apellido}`.trim();
-  }
+  // Devuelve el nombre del autor; usado en la plantilla.
+  nombreAutor(autor: AutorResumen | string): string { // devuelve el nombre del autor
+    if (typeof autor === 'string') { // si es solo id
+      return 'Usuario'; // devuelve genérico
+    } // cierra el if
+    return `${autor.nombre} ${autor.apellido}`.trim(); // arma nombre y apellido
+  } // cierra el método
 
-  usuarioAutor(autor: AutorResumen | string): string {
-    return typeof autor === 'string' ? '' : `@${autor.nombreUsuario}`;
-  }
+  // Devuelve el usuario del autor; usado en la plantilla.
+  usuarioAutor(autor: AutorResumen | string): string { // devuelve el usuario del autor
+    return typeof autor === 'string' ? '' : `@${autor.nombreUsuario}`; // vacío si es id, o el @usuario
+  } // cierra el método
 
-  imagenAutor(autor: AutorResumen | string): string {
-    return typeof autor === 'string' ? '' : urlImagen(autor.imagenPerfil);
-  }
+  // Devuelve la imagen del autor; usado en la plantilla.
+  imagenAutor(autor: AutorResumen | string): string { // devuelve la imagen del autor
+    return typeof autor === 'string' ? '' : urlImagen(autor.imagenPerfil); // vacío si es id, o la URL
+  } // cierra el método
 
-  inicialesAutor(autor: AutorResumen | string): string {
-    if (typeof autor === 'string') {
-      return '?';
-    }
-    return `${autor.nombre.charAt(0)}${autor.apellido.charAt(0)}`.toUpperCase();
-  }
+  // Devuelve las iniciales del autor; usado en la plantilla.
+  inicialesAutor(autor: AutorResumen | string): string { // devuelve las iniciales del autor
+    if (typeof autor === 'string') { // si es solo id
+      return '?'; // devuelve signo de pregunta
+    } // cierra el if
+    return `${autor.nombre.charAt(0)}${autor.apellido.charAt(0)}`.toUpperCase(); // toma la primera letra de cada uno
+  } // cierra el método
 
-  nombreComentario(comentario: Comentario): string {
-    return this.nombreAutor(comentario.autor);
-  }
+  // Devuelve el nombre del autor de un comentario; usado en la plantilla.
+  nombreComentario(comentario: Comentario): string { // nombre del autor de un comentario
+    return this.nombreAutor(comentario.autor); // delega en nombreAutor
+  } // cierra el método
 
-  idComentarista(comentario: Comentario): string {
-    return typeof comentario.autor === 'string'
-      ? comentario.autor
-      : comentario.autor._id;
-  }
+  // Devuelve el id del comentarista; usado en la plantilla.
+  idComentarista(comentario: Comentario): string { // id del comentarista
+    return typeof comentario.autor === 'string' // si el autor es un id
+      ? comentario.autor // lo devuelve tal cual
+      : comentario.autor._id; // si no, toma su _id
+  } // cierra el método
 
-  alternarComentarios(): void {
-    this.mostrarComentarios.update((valor) => !valor);
-  }
+  // Alterna la visibilidad de comentarios; se invoca desde la plantilla.
+  alternarComentarios(): void { // alterna comentarios
+    this.mostrarComentarios.update((valor) => !valor); // invierte la señal
+  } // cierra el método
 
-  toggleLike(): void {
-    if (this.procesandoLike()) {
-      return;
-    }
-    this.procesandoLike.set(true);
-    const peticion = this.dioLike()
-      ? this.postService.quitarLike(this.post()._id)
-      : this.postService.darLike(this.post()._id);
+  // Da o quita me gusta; se invoca desde la plantilla.
+  toggleLike(): void { // da o quita me gusta
+    if (this.procesandoLike()) { // si ya procesa, sale
+      return; // sale del método
+    } // cierra el if
+    this.procesandoLike.set(true); // marca like en curso
+    const peticion = this.dioLike() // elige la petición según el estado
+      ? this.postService.quitarLike(this.post()._id) // si ya dio like, quita
+      : this.postService.darLike(this.post()._id); // si no, da like
 
-    peticion.subscribe({
-      next: (postActualizado) => {
-        this.procesandoLike.set(false);
-        this.actualizado.emit(postActualizado);
-      },
-      error: (error: unknown) => {
-        this.procesandoLike.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
+    peticion.subscribe({ // se suscribe a la petición
+      next: (postActualizado) => { // al responder
+        this.procesandoLike.set(false); // quita el estado de procesando
+        this.actualizado.emit(postActualizado); // emite la publicación actualizada
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.procesandoLike.set(false); // quita el estado de procesando
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
 
-  toggleGuardado(): void {
-    if (this.procesandoGuardado()) {
-      return;
-    }
-    this.procesandoGuardado.set(true);
-    const peticion = this.estaGuardada()
-      ? this.postService.quitarGuardado(this.post()._id)
-      : this.postService.guardar(this.post()._id);
+  // Guarda o quita el guardado; se invoca desde la plantilla.
+  toggleGuardado(): void { // guarda o quita el guardado
+    if (this.procesandoGuardado()) { // si ya procesa, sale
+      return; // sale del método
+    } // cierra el if
+    this.procesandoGuardado.set(true); // marca guardado en curso
+    const peticion = this.estaGuardada() // elige la petición según el estado
+      ? this.postService.quitarGuardado(this.post()._id) // si está guardada, quita
+      : this.postService.guardar(this.post()._id); // si no, guarda
 
-    peticion.subscribe({
-      next: (postActualizado) => {
-        this.procesandoGuardado.set(false);
-        this.actualizado.emit(postActualizado);
-      },
-      error: (error: unknown) => {
-        this.procesandoGuardado.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
+    peticion.subscribe({ // se suscribe a la petición
+      next: (postActualizado) => { // al responder
+        this.procesandoGuardado.set(false); // quita el estado de procesando
+        this.actualizado.emit(postActualizado); // emite la publicación actualizada
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.procesandoGuardado.set(false); // quita el estado de procesando
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
 
-  compartir(): void {
-    this.dialog.open(CompartirDialogComponent, {
-      data: { postId: this.post()._id, titulo: this.post().titulo },
-      width: '560px',
-      maxWidth: '95vw',
-    }).afterClosed().subscribe((compartido?: boolean) => {
-      if (compartido) {
-        const actual = this.post();
-        this.actualizado.emit({
-          ...actual,
-          cantidadCompartidos: (actual.cantidadCompartidos ?? 0) + 1,
-        });
-      }
-    });
-  }
+  // Abre el diálogo de compartir; se invoca desde la plantilla.
+  compartir(): void { // abre el diálogo de compartir
+    this.dialog.open(CompartirDialogComponent, { // abre el diálogo
+      data: { postId: this.post()._id, titulo: this.post().titulo }, // pasa id y título de la publicación
+      width: '560px', // ancho del diálogo
+      maxWidth: '95vw', // ancho máximo
+    }).afterClosed().subscribe((compartido?: boolean) => { // al cerrar, se suscribe
+      if (compartido) { // si se compartió
+        const actual = this.post(); // lee la publicación actual
+        this.actualizado.emit({ // emite la publicación actualizada
+          ...actual, // conserva los datos
+          cantidadCompartidos: (actual.cantidadCompartidos ?? 0) + 1, // incrementa compartidos
+        }); // cierra el objeto
+      } // cierra el if
+    }); // cierra la suscripción
+  } // cierra el método
 
-  enviarComentario(): void {
-    const texto = this.nuevoComentario().trim();
-    if (!texto || this.enviandoComentario()) {
-      return;
-    }
-    this.enviandoComentario.set(true);
-    this.postService.comentar(this.post()._id, texto).subscribe({
-      next: (comentario) => {
-        const publicacion = this.post();
-        this.enviandoComentario.set(false);
-        this.nuevoComentario.set('');
-        this.mostrarComentarios.set(true);
-        this.actualizado.emit({
-          ...publicacion,
-          comentarios: [comentario, ...publicacion.comentarios],
-        });
-        this.notificacion.success('Comentario agregado');
-      },
-      error: (error: unknown) => {
-        this.enviandoComentario.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
+  // Envía un comentario; se invoca desde la plantilla.
+  enviarComentario(): void { // envía un comentario
+    const texto = this.nuevoComentario().trim(); // toma el texto sin espacios
+    if (!texto || this.enviandoComentario()) { // si no hay texto o ya envía, sale
+      return; // sale del método
+    } // cierra el if
+    this.enviandoComentario.set(true); // marca envío en curso
+    this.postService.comentar(this.post()._id, texto).subscribe({ // comenta y se suscribe
+      next: (comentario) => { // al responder
+        const publicacion = this.post(); // lee la publicación actual
+        this.enviandoComentario.set(false); // quita el estado de envío
+        this.nuevoComentario.set(''); // limpia el campo
+        this.mostrarComentarios.set(true); // muestra los comentarios
+        this.actualizado.emit({ // emite la publicación actualizada
+          ...publicacion, // conserva los datos
+          comentarios: [comentario, ...publicacion.comentarios], // agrega el comentario al inicio
+        }); // cierra el objeto
+        this.notificacion.success('Comentario agregado'); // notifica éxito
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.enviandoComentario.set(false); // quita el estado de envío
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
 
-  eliminar(): void {
-    this.confirmService
-      .abrir({
-        titulo: 'Eliminar publicación',
-        mensaje:
-          '¿Seguro que querés eliminar esta publicación? Se dará de baja del feed.',
-        textoConfirmar: 'Eliminar',
-        peligro: true,
-      })
-      .subscribe((confirmado) => {
-        if (!confirmado) {
-          return;
-        }
-        this.postService.eliminar(this.post()._id).subscribe({
-          next: () => {
-            this.eliminado.emit(this.post()._id);
-            this.notificacion.success('Publicación eliminada');
-          },
-          error: (error: unknown) =>
-            this.notificacion.error(extraerMensajeError(error)),
-        });
-      });
-  }
-}
+  // Elimina la publicación; se invoca desde la plantilla.
+  eliminar(): void { // elimina la publicación
+    this.confirmService // usa el servicio de confirmación
+      .abrir({ // abre el diálogo
+        titulo: 'Eliminar publicación', // título del diálogo
+        mensaje: // mensaje del diálogo
+          '¿Seguro que querés eliminar esta publicación? Se dará de baja del feed.', // texto del mensaje
+        textoConfirmar: 'Eliminar', // texto del botón confirmar
+        peligro: true, // marca peligro
+      }) // cierra la configuración
+      .subscribe((confirmado) => { // se suscribe a la respuesta
+        if (!confirmado) { // si no confirma, sale
+          return; // sale del método
+        } // cierra el if
+        this.postService.eliminar(this.post()._id).subscribe({ // elimina y se suscribe
+          next: () => { // al responder
+            this.eliminado.emit(this.post()._id); // emite el id eliminado
+            this.notificacion.success('Publicación eliminada'); // notifica éxito
+          }, // cierra el next
+          error: (error: unknown) => // si hay error
+            this.notificacion.error(extraerMensajeError(error)), // muestra el error
+        }); // cierra el error
+      }); // cierra la suscripción del diálogo
+  } // cierra el método
+} // cierra la clase

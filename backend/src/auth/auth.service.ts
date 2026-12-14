@@ -1,3 +1,15 @@
+/**
+ * Archivo: auth/auth.service.ts
+ * Propósito: lógica de autenticación: registro, login, autorización, refresco de token y firma de JWT.
+ * Miembros y comunicación:
+ *  - registro
+ *  - login
+ *  - autorizar
+ *  - refrescar
+ *  - signToken
+ *  - verificar
+ * Se comunica con: users.service.ts para buscar y crear usuarios, ingreso.schema.ts para registrar logins, token.util.ts para normalizar el payload y auth.controller.ts, que expone los métodos por HTTP.
+ */
 import {
   BadRequestException,
   Injectable,
@@ -18,124 +30,131 @@ import {
   normalizarPayload,
 } from './utils/token.util.js';
 
-@Injectable()
-export class AuthService {
-  constructor(
-    private readonly usersService: UsersService,
-    private readonly jwtService: JwtService,
-    @InjectModel(Ingreso.name)
-    private readonly ingresoModel: Model<IngresoDocument>,
-  ) {}
+@Injectable() // @Injectable registra el servicio
+// Clase del servicio de autenticación; usada por auth.controller.ts:32.
+export class AuthService { // clase con la lógica de autenticación
+  constructor( // constructor con dependencias inyectadas
+    private readonly usersService: UsersService, // UsersService para buscar y crear usuarios
+    private readonly jwtService: JwtService, // JwtService para firmar y verificar tokens
+    @InjectModel(Ingreso.name) // @InjectModel inyecta el modelo de Ingreso
+    private readonly ingresoModel: Model<IngresoDocument>, // modelo Mongoose de ingresos
+  ) {} // cierra el constructor
 
-  async registro(dto: RegistroDto, file?: Express.Multer.File) {
-    const correo = dto.correo.toLowerCase();
+  // Método de registro; llamado desde auth.controller.ts:42.
+  async registro(dto: RegistroDto, file?: Express.Multer.File) { // recibe el DTO de registro y un archivo opcional
+    const correo = dto.correo.toLowerCase(); // normaliza el correo a minúsculas
 
-    if (await this.usersService.findByCorreo(correo)) {
-      throw new BadRequestException('El correo ya está registrado');
-    }
+    if (await this.usersService.findByCorreo(correo)) { // si ya existe un usuario con ese correo
+      throw new BadRequestException('El correo ya está registrado'); // lanza error de correo repetido
+    } // cierra el if
 
-    if (await this.usersService.findByNombreUsuario(dto.nombreUsuario)) {
-      throw new BadRequestException('El nombre de usuario ya está en uso');
-    }
+    if (await this.usersService.findByNombreUsuario(dto.nombreUsuario)) { // si ya existe el nombre de usuario
+      throw new BadRequestException('El nombre de usuario ya está en uso'); // lanza error de nombre de usuario en uso
+    } // cierra el if
 
-    const password = await bcrypt.hash(dto.password, 10);
+    const password = await bcrypt.hash(dto.password, 10); // hashea la contraseña con bcrypt y salt 10
 
-    const user = await this.usersService.create({
-      nombre: dto.nombre,
-      apellido: dto.apellido,
-      correo,
-      nombreUsuario: dto.nombreUsuario,
-      password,
-      fechaNacimiento: new Date(dto.fechaNacimiento),
-      descripcion: dto.descripcion ?? '',
-      imagenPerfil: file ? `/uploads/${file.filename}` : '',
-    });
+    const user = await this.usersService.create({ // crea el usuario con los datos normalizados
+      nombre: dto.nombre, // nombre
+      apellido: dto.apellido, // apellido
+      correo, // correo normalizado
+      nombreUsuario: dto.nombreUsuario, // nombre de usuario
+      password, // contraseña hasheada
+      fechaNacimiento: new Date(dto.fechaNacimiento), // fecha de nacimiento convertida a Date
+      descripcion: dto.descripcion ?? '', // descripción o cadena vacía
+      imagenPerfil: file ? `/uploads/${file.filename}` : '', // ruta del archivo subido o vacía
+    }); // cierra el objeto de creación
 
-    return {
-      usuario: user.toJSON(),
-      token: this.signToken(user),
-    };
-  }
+    return { // devuelve usuario y token
+      usuario: user.toJSON(), // usuario serializado sin password
+      token: this.signToken(user), // token JWT firmado para el usuario
+    }; // cierra el retorno
+  } // cierra registro
 
-  async login(dto: LoginDto) {
-    const user = await this.usersService.findByIdentifier(dto.identificador);
+  // Método de login; llamado desde auth.controller.ts:49.
+  async login(dto: LoginDto) { // recibe el DTO con identificador y contraseña
+    const user = await this.usersService.findByIdentifier(dto.identificador); // busca al usuario por correo o nombre de usuario
 
-    if (!user) {
-      throw new UnauthorizedException('Credenciales inválidas');
-    }
+    if (!user) { // si no se encontró
+      throw new UnauthorizedException('Credenciales inválidas'); // lanza 401 por credenciales inválidas
+    } // cierra el if
 
-    if (user.activo === false) {
-      throw new UnauthorizedException(
-        'Tu cuenta está deshabilitada. Contactá al administrador.',
-      );
-    }
+    if (user.activo === false) { // si la cuenta está deshabilitada
+      throw new UnauthorizedException( // lanza 401 explicando que está deshabilitada
+        'Tu cuenta está deshabilitada. Contactá al administrador.', // mensaje para el usuario
+      ); // cierra la excepción
+    } // cierra el if
 
-    const coincide = await bcrypt.compare(dto.password, user.password);
+    const coincide = await bcrypt.compare(dto.password, user.password); // compara la contraseña enviada con el hash guardado
 
-    if (!coincide) {
-      throw new UnauthorizedException('Credenciales inválidas');
-    }
+    if (!coincide) { // si no coincide
+      throw new UnauthorizedException('Credenciales inválidas'); // lanza 401 por credenciales inválidas
+    } // cierra el if
 
-    await this.ingresoModel.create({
-      usuario: user._id,
-      createdAt: new Date(),
-    });
+    await this.ingresoModel.create({ // registra el ingreso del usuario
+      usuario: user._id, // referencia al usuario
+      createdAt: new Date(), // fecha del ingreso
+    }); // cierra el objeto de ingreso
 
-    return {
-      usuario: user.toJSON(),
-      token: this.signToken(user),
-    };
-  }
+    return { // devuelve usuario y token
+      usuario: user.toJSON(), // usuario serializado
+      token: this.signToken(user), // token JWT firmado
+    }; // cierra el retorno
+  } // cierra login
 
-  async autorizar(token: string) {
-    const payload = this.verificar(token);
+  // Método que valida un token y devuelve el usuario; llamado desde auth.controller.ts:56.
+  async autorizar(token: string) { // recibe el token y valida la sesión
+    const payload = this.verificar(token); // verifica y normaliza el token
 
-    let usuario: UserDocument;
-    try {
-      usuario = await this.usersService.findById(payload.uuid);
-    } catch {
-      throw new UnauthorizedException('Token inválido o expirado');
-    }
+    let usuario: UserDocument; // declara la variable usuario
+    try { // intenta buscar al usuario del token
+      usuario = await this.usersService.findById(payload.uuid); // busca por uuid del payload
+    } catch { // si la búsqueda falla
+      throw new UnauthorizedException('Token inválido o expirado'); // lanza 401 por token inválido o expirado
+    } // cierra el catch
 
-    if (usuario.activo === false) {
-      throw new UnauthorizedException(
-        'Tu cuenta está deshabilitada. Contactá al administrador.',
-      );
-    }
+    if (usuario.activo === false) { // si la cuenta está deshabilitada
+      throw new UnauthorizedException( // lanza 401 explicando que está deshabilitada
+        'Tu cuenta está deshabilitada. Contactá al administrador.', // mensaje para el usuario
+      ); // cierra la excepción
+    } // cierra el if
 
-    return {
-      uuid: payload.uuid,
-      correo: payload.correo,
-      nombreUsuario: payload.nombreUsuario,
-      rol: payload.rol,
-      usuario: usuario.toJSON(),
-    };
-  }
+    return { // devuelve los datos de sesión
+      uuid: payload.uuid, // uuid del usuario
+      correo: payload.correo, // correo
+      nombreUsuario: payload.nombreUsuario, // nombre de usuario
+      rol: payload.rol, // rol
+      usuario: usuario.toJSON(), // usuario serializado
+    }; // cierra el objeto
+  } // cierra autorizar
 
-  refrescar(token: string) {
-    const payload = this.verificar(token);
-    return { token: this.jwtService.sign(payload) };
-  }
+  // Método que renueva el token; llamado desde auth.controller.ts:65.
+  refrescar(token: string) { // recibe un token válido
+    const payload = this.verificar(token); // lo verifica y normaliza
+    return { token: this.jwtService.sign(payload) }; // firma un nuevo token con el mismo payload y lo devuelve
+  } // cierra refrescar
 
-  private signToken(user: UserDocument): string {
-    return this.jwtService.sign({
-      uuid: user._id.toString(),
-      nombreUsuario: user.nombreUsuario,
-      correo: user.correo,
-      rol: user.perfil,
-    });
-  }
+  // Método privado que firma un JWT; se usa en este archivo en auth.service.ts:70 y auth.service.ts:101.
+  private signToken(user: UserDocument): string { // recibe el documento de usuario y devuelve el token
+    return this.jwtService.sign({ // firma el payload con JwtService
+      uuid: user._id.toString(), // uuid del usuario como string
+      nombreUsuario: user.nombreUsuario, // nombre de usuario
+      correo: user.correo, // correo
+      rol: user.perfil, // perfil como rol
+    }); // cierra el payload firmado
+  } // cierra signToken
 
-  private verificar(token: string): JwtPayload {
-    try {
-      return normalizarPayload(
-        this.jwtService.verify<PayloadSinNormalizar>(token),
-      );
-    } catch (error) {
-      if (error instanceof UnauthorizedException) {
-        throw error;
-      }
-      throw new UnauthorizedException('Token inválido o expirado');
-    }
-  }
-}
+  // Método privado que verifica un token; se usa en este archivo en auth.service.ts:107 y auth.service.ts:133.
+  private verificar(token: string): JwtPayload { // recibe el token y devuelve el payload normalizado
+    try { // intenta verificar el token
+      return normalizarPayload( // normaliza el payload verificado
+        this.jwtService.verify<PayloadSinNormalizar>(token), // verifica firma y expiración con JwtService
+      ); // cierra la llamada a normalizarPayload
+    } catch (error) { // captura cualquier error de verificación
+      if (error instanceof UnauthorizedException) { // si el error ya es UnauthorizedException
+        throw error; // lo vuelve a lanzar tal cual
+      } // cierra el if
+      throw new UnauthorizedException('Token inválido o expirado'); // lanza 401 por token inválido o expirado
+    } // cierra el catch
+  } // cierra verificar
+} // cierra la clase

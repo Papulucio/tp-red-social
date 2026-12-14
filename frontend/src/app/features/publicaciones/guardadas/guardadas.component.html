@@ -1,41 +1,62 @@
-﻿<section class="app-container feed">
-  <header class="feed__cabecera">
-    <div>
-      <h1 class="feed__titulo">Guardados</h1>
-      <p class="feed__subtitulo">Publicaciones que guardaste para ver más tarde</p>
-    </div>
-    <a mat-stroked-button routerLink="/publicaciones">
-      <mat-icon aria-hidden="true">arrow_back</mat-icon>
-      Volver al feed
-    </a>
-  </header>
+<!--
+Archivo: features/publicaciones/guardadas/guardadas.component.html
+Propósito: muestra las publicaciones guardadas por el usuario con scroll de paginación.
+Vinculación TS: usa cargando(), publicaciones(), hasMore(), cargandoMas(), auth.currentUser(); llama cargar(), actualizar(), eliminar().
+Se comunica con: guardadas.component.ts y con PublicacionCardComponent.
+-->
+<!-- Sección principal del listado de guardados. -->
+<section class="app-container feed"> <!-- contenedor del feed -->
+  <!-- Cabecera con título y enlace de volver. -->
+  <header class="feed__cabecera"> <!-- cabecera -->
+    <div> <!-- bloque de título -->
+      <!-- Título de la sección. -->
+      <h1 class="feed__titulo">Guardados</h1> <!-- título -->
+      <!-- Subtítulo descriptivo. -->
+      <p class="feed__subtitulo">Publicaciones que guardaste para ver más tarde</p> <!-- subtítulo -->
+    </div> <!-- cierra el bloque -->
+    <!-- Enlace para volver al feed. -->
+    <a mat-stroked-button routerLink="/publicaciones"> <!-- enlace volver -->
+      <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver -->
+      Volver al feed <!-- texto volver -->
+    </a> <!-- cierra el enlace -->
+  </header> <!-- cierra la cabecera -->
 
+  <!-- Mientras carga, muestra un spinner. -->
   @if (cargando()) {
-    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando guardados" /></div>
+    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando guardados" /></div> <!-- estado de carga -->
+  <!-- Si no hay guardadas, muestra el estado vacío. -->
   } @else if (publicaciones().length === 0) {
-    <mat-card class="feed__vacio" appearance="outlined">
-      <mat-icon aria-hidden="true">bookmark_border</mat-icon>
-      <h2>No tenés publicaciones guardadas</h2>
-      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p>
-      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a>
-    </mat-card>
+    <!-- Tarjeta de estado vacío. -->
+    <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía -->
+      <mat-icon aria-hidden="true">bookmark_border</mat-icon> <!-- ícono vacío -->
+      <h2>No tenés publicaciones guardadas</h2> <!-- título vacío -->
+      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p> <!-- texto vacío -->
+      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a> <!-- enlace a publicaciones -->
+    </mat-card> <!-- cierra la tarjeta vacía -->
+  <!-- Si hay publicaciones, muestra la lista. -->
   } @else {
-    <div class="feed__lista">
+    <!-- Lista de tarjetas de publicaciones. -->
+    <div class="feed__lista"> <!-- abre la lista -->
+      <!-- Itera las publicaciones guardadas. -->
       @for (publicacion of publicaciones(); track publicacion._id) {
+        <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. -->
         <app-publicacion-card
           [post]="publicacion"
           [currentUser]="auth.currentUser()"
           (actualizado)="actualizar($event)"
           (eliminado)="eliminar($event)"
-        />
+        /> <!-- cierra la tarjeta -->
       }
-    </div>
+    </div> <!-- cierra la lista -->
+    <!-- Si hay más páginas, muestra el botón de cargar más. -->
     @if (hasMore()) {
-      <div class="feed__mas">
-        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()">
-          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más }
-        </button>
-      </div>
+      <div class="feed__mas"> <!-- contenedor cargar más -->
+        <!-- Botón que llama cargar(true). -->
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más -->
+          <!-- Spinner o texto según cargandoMas(). -->
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto -->
+        </button> <!-- cierra el botón -->
+      </div> <!-- cierra el contenedor -->
     }
   }
-</section>
+</section> <!-- cierra la sección -->

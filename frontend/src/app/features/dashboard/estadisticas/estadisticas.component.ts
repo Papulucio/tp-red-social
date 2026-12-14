@@ -1,3 +1,14 @@
+/**
+ * Archivo: features/dashboard/estadisticas/estadisticas.component.ts
+ * Propósito: muestra gráficos de estadísticas (ingresos, visitas y me gusta) por rango de fechas.
+ * Miembros y comunicación:
+ *  - ngOnInit
+ *  - cargar
+ *  - datosPorFecha
+ *  - hoy
+ *  - fechaHace
+ * Se comunica con: estadisticas.component.html:2 (plantilla), StatsService, AuthService, NotificationService y Chart.js.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,150 +25,168 @@ import { StatsService } from '../../../core/services/stats.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
-@Component({
-  selector: 'app-estadisticas',
-  imports: [
-    FormsModule,
-    MatButtonModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
-    BaseChartDirective,
-  ],
-  templateUrl: './estadisticas.component.html',
-  styleUrl: './estadisticas.component.css',
-})
-export class EstadisticasComponent implements OnInit {
-  private readonly statsService = inject(StatsService);
-  private readonly notificacion = inject(NotificationService);
-  readonly auth = inject(AuthService);
+@Component({ // decorador de componente
+  selector: 'app-estadisticas', // selector app-estadisticas
+  imports: [ // imports
+    FormsModule, // módulo de formularios
+    MatButtonModule, // módulo de botón
+    MatCardModule, // módulo de tarjeta
+    MatFormFieldModule, // módulo de campo de formulario
+    MatIconModule, // módulo de ícono
+    MatInputModule, // módulo de input
+    MatProgressSpinnerModule, // módulo de spinner
+    BaseChartDirective, // directiva de gráficos
+  ], // cierra los imports
+  templateUrl: './estadisticas.component.html', // plantilla externa
+  styleUrl: './estadisticas.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del componente de estadísticas; cargado por la ruta /dashboard/estadisticas (app.routes.ts:89).
+export class EstadisticasComponent implements OnInit { // clase del componente
+  // Servicio de estadísticas inyectado.
+  private readonly statsService = inject(StatsService); // StatsService inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  // Servicio de autenticación expuesto a la plantilla.
+  readonly auth = inject(AuthService); // AuthService inyectado
 
-  readonly cargando = signal(true);
-  readonly fechaInicio = signal(this.fechaHace(30));
-  readonly fechaFin = signal(this.hoy());
+  // Se?al de carga; usada en estadisticas.component.html:35,43.
+  readonly cargando = signal(true); // señal de carga
+  // Fecha de inicio (hace 30 días); usada en la plantilla.
+  readonly fechaInicio = signal(this.fechaHace(30)); // señal de fecha de inicio
+  // Fecha de fin (hoy); usada en la plantilla.
+  readonly fechaFin = signal(this.hoy()); // señal de fecha de fin
 
-  readonly ingresosData = signal<ChartData<'bar'>>({ labels: [], datasets: [] });
-  readonly visitasData = signal<ChartData<'line'>>({ labels: [], datasets: [] });
-  readonly likesData = signal<ChartData<'line'>>({ labels: [], datasets: [] });
+  // Datos del gráfico de ingresos; usados en la plantilla.
+  readonly ingresosData = signal<ChartData<'bar'>>({ labels: [], datasets: [] }); // señal de datos de ingresos
+  // Datos del gráfico de visitas; usados en la plantilla.
+  readonly visitasData = signal<ChartData<'line'>>({ labels: [], datasets: [] }); // señal de datos de visitas
+  // Datos del gráfico de me gusta; usados en la plantilla.
+  readonly likesData = signal<ChartData<'line'>>({ labels: [], datasets: [] }); // señal de datos de me gusta
 
-  readonly barOptions: ChartConfiguration<'bar'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      title: { display: true, text: 'Cantidad de ingresos por usuario' },
-    },
-    scales: {
-      x: { ticks: { autoSkip: false, maxRotation: 45 } },
-      y: { beginAtZero: true, ticks: { precision: 0 } },
-    },
-  };
+  // Opciones del gráfico de barras de ingresos; usadas en la plantilla.
+  readonly barOptions: ChartConfiguration<'bar'>['options'] = { // opciones del gráfico de barras
+    responsive: true, // responsive
+    maintainAspectRatio: false, // sin relación de aspecto fija
+    plugins: { // configuración de plugins
+      legend: { display: false }, // oculta la leyenda
+      title: { display: true, text: 'Cantidad de ingresos por usuario' }, // título del gráfico
+    }, // cierra los plugins
+    scales: { // configuración de ejes
+      x: { ticks: { autoSkip: false, maxRotation: 45 } }, // eje x
+      y: { beginAtZero: true, ticks: { precision: 0 } }, // eje y desde cero
+    }, // cierra los ejes
+  }; // cierra las opciones
 
-  readonly visitasOptions: ChartConfiguration<'line'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      title: { display: true, text: 'Visitas recibidas por día' },
-    },
-    scales: {
-      y: { beginAtZero: true, ticks: { precision: 0 } },
-    },
-  };
+  // Opciones del gráfico de visitas; usadas en la plantilla.
+  readonly visitasOptions: ChartConfiguration<'line'>['options'] = { // opciones del gráfico de visitas
+    responsive: true, // responsive
+    maintainAspectRatio: false, // sin relación de aspecto fija
+    plugins: { // configuración de plugins
+      title: { display: true, text: 'Visitas recibidas por día' }, // título del gráfico
+    }, // cierra los plugins
+    scales: { // configuración de ejes
+      y: { beginAtZero: true, ticks: { precision: 0 } }, // eje y desde cero
+    }, // cierra los ejes
+  }; // cierra las opciones
 
-  readonly likesOptions: ChartConfiguration<'line'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      title: { display: true, text: 'Me gusta otorgados por día' },
-    },
-    scales: {
-      y: { beginAtZero: true, ticks: { precision: 0 } },
-    },
-  };
+  // Opciones del gráfico de me gusta; usadas en la plantilla.
+  readonly likesOptions: ChartConfiguration<'line'>['options'] = { // opciones del gráfico de me gusta
+    responsive: true, // responsive
+    maintainAspectRatio: false, // sin relación de aspecto fija
+    plugins: { // configuración de plugins
+      title: { display: true, text: 'Me gusta otorgados por día' }, // título del gráfico
+    }, // cierra los plugins
+    scales: { // configuración de ejes
+      y: { beginAtZero: true, ticks: { precision: 0 } }, // eje y desde cero
+    }, // cierra los ejes
+  }; // cierra las opciones
 
-  ngOnInit(): void {
-    this.cargar();
-  }
+  // Inicializa el componente cargando las estadísticas.
+  ngOnInit(): void { // hook de inicialización
+    this.cargar(); // carga las estadísticas
+  } // cierra el hook
 
-  cargar(): void {
-    if (this.fechaInicio() > this.fechaFin()) {
-      this.notificacion.error('La fecha desde no puede ser mayor a la fecha hasta');
-      return;
-    }
+  // Carga las estadísticas; se invoca desde ngOnInit y desde la plantilla.
+  cargar(): void { // método que carga las estadísticas
+    if (this.fechaInicio() > this.fechaFin()) { // si el rango de fechas es inválido
+      this.notificacion.error('La fecha desde no puede ser mayor a la fecha hasta'); // muestra el error
+      return; // sale del método
+    } // cierra el if
 
-    this.cargando.set(true);
-    const query = { fechaInicio: this.fechaInicio(), fechaFin: this.fechaFin() };
+    this.cargando.set(true); // activa el estado de carga
+    const query = { fechaInicio: this.fechaInicio(), fechaFin: this.fechaFin() }; // arma el rango de fechas
 
-    if (!this.auth.isAdmin()) {
-      this.statsService.visitasMiPerfil(query).subscribe({
-        next: (visitas) => {
-          this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2'));
-          this.cargando.set(false);
-        },
-        error: (error: unknown) => {
-          this.cargando.set(false);
-          this.notificacion.error(extraerMensajeError(error));
-        },
-      });
-      return;
-    }
+    if (!this.auth.isAdmin()) { // si el usuario no es administrador
+      this.statsService.visitasMiPerfil(query).subscribe({ // pide las visitas a su propio perfil
+        next: (visitas) => { // al responder
+          this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2')); // setea los datos de visitas
+          this.cargando.set(false); // quita el estado de carga
+        }, // cierra el next
+        error: (error: unknown) => { // si hay error
+          this.cargando.set(false); // quita el estado de carga
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        }, // cierra el error
+      }); // cierra la suscripción
+      return; // sale del método
+    } // cierra el if de admin
 
-    forkJoin({
-      ingresos: this.statsService.ingresosPorUsuario(query),
-      visitas: this.statsService.visitasMiPerfil(query),
-      likes: this.statsService.meGustaPorDia(query),
-    }).subscribe({
-      next: ({ ingresos, visitas, likes }) => {
-        this.ingresosData.set({
-          labels: ingresos.map((item) => item.nombreUsuario),
-          datasets: [
-            {
-              label: 'Ingresos',
-              data: ingresos.map((item) => item.cantidad),
-              backgroundColor: '#5c6bc0',
-            },
-          ],
-        });
-        this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2'));
-        this.likesData.set(this.datosPorFecha(likes, 'Me gusta', '#26a69a'));
-        this.cargando.set(false);
-      },
-      error: (error: unknown) => {
-        this.cargando.set(false);
-        this.notificacion.error(extraerMensajeError(error));
-      },
-    });
-  }
+    forkJoin({ // pide ingresos, visitas y me gusta en paralelo
+      ingresos: this.statsService.ingresosPorUsuario(query), // ingresos por usuario
+      visitas: this.statsService.visitasMiPerfil(query), // visitas al perfil
+      likes: this.statsService.meGustaPorDia(query), // me gusta por día
+    }).subscribe({ // se suscribe al conjunto
+      next: ({ ingresos, visitas, likes }) => { // al responder las tres peticiones
+        this.ingresosData.set({ // setea los datos de ingresos
+          labels: ingresos.map((item) => item.nombreUsuario), // etiquetas con los usuarios
+          datasets: [ // serie de datos
+            { // abre el dataset
+              label: 'Ingresos', // etiqueta de la serie
+              data: ingresos.map((item) => item.cantidad), // datos de cantidad
+              backgroundColor: '#5c6bc0', // color de las barras
+            }, // cierra el dataset
+          ], // cierra los datasets
+        }); // cierra los datos
+        this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2')); // setea los datos de visitas
+        this.likesData.set(this.datosPorFecha(likes, 'Me gusta', '#26a69a')); // setea los datos de me gusta
+        this.cargando.set(false); // quita el estado de carga
+      }, // cierra el next
+      error: (error: unknown) => { // si hay error
+        this.cargando.set(false); // quita el estado de carga
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+      }, // cierra el error
+    }); // cierra la suscripción
+  } // cierra el método
 
-  private datosPorFecha(
-    datos: { fecha: string; cantidad: number }[],
-    etiqueta: string,
-    color: string,
-  ): ChartData<'line'> {
-    return {
-      labels: datos.map((item) => item.fecha),
-      datasets: [
-        {
-          label: etiqueta,
-          data: datos.map((item) => item.cantidad),
-          borderColor: color,
-          backgroundColor: `${color}33`,
-          fill: true,
-          tension: 0.3,
-        },
-      ],
-    };
-  }
+  // Convierte datos de fecha en ChartData; usado en cargar.
+  private datosPorFecha( // arma datos de gráfico por fecha
+    datos: { fecha: string; cantidad: number }[], // recibe la lista de datos
+    etiqueta: string, // etiqueta de la serie
+    color: string, // color de la serie
+  ): ChartData<'line'> { // cierra la firma
+    return { // devuelve los datos
+      labels: datos.map((item) => item.fecha), // etiquetas con las fechas
+      datasets: [ // serie de datos
+        { // abre el dataset
+          label: etiqueta, // etiqueta
+          data: datos.map((item) => item.cantidad), // datos de cantidad
+          borderColor: color, // color del borde
+          backgroundColor: `${color}33`, // relleno con transparencia
+          fill: true, // rellena el área
+          tension: 0.3, // curvatura de la línea
+        }, // cierra el dataset
+      ], // cierra los datasets
+    }; // cierra el objeto
+  } // cierra el método
 
-  private hoy(): string {
-    return new Date().toISOString().slice(0, 10);
-  }
+  // Devuelve la fecha de hoy en formato ISO corto.
+  private hoy(): string { // fecha de hoy
+    return new Date().toISOString().slice(0, 10); // devuelve la fecha en ISO corto
+  } // cierra el método
 
-  private fechaHace(dias: number): string {
-    const d = new Date();
-    d.setDate(d.getDate() - dias);
-    return d.toISOString().slice(0, 10);
-  }
-}
+  // Devuelve la fecha de hace N días.
+  private fechaHace(dias: number): string { // fecha de hace N días
+    const d = new Date(); // crea una fecha
+    d.setDate(d.getDate() - dias); // resta los días
+    return d.toISOString().slice(0, 10); // devuelve la fecha en ISO corto
+  } // cierra el método
+} // cierra la clase

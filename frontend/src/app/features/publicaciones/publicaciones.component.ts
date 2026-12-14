@@ -1,3 +1,18 @@
+/**
+ * Archivo: features/publicaciones/publicaciones.component.ts
+ * Propósito: muestra el feed de publicaciones con ordenamiento y carga infinita por scroll.
+ * Miembros y comunicación:
+ *  - ngOnInit
+ *  - ngAfterViewInit
+ *  - cargar
+ *  - cargarMas
+ *  - verificarSentinela
+ *  - cambiarOrden
+ *  - abrirCrear
+ *  - actualizar
+ *  - eliminar
+ * Se comunica con: publicaciones.component.html:2 (plantilla), PostService, AuthService, PublicacionCardComponent y PublicacionFormDialogComponent.
+ */
 import {
   AfterViewInit,
   Component,
@@ -22,157 +37,182 @@ import { extraerMensajeError } from '../../core/utils/error-message';
 import { PublicacionCardComponent } from './publicacion-card/publicacion-card.component';
 import { PublicacionFormDialogComponent } from './publicacion-form-dialog/publicacion-form-dialog.component';
 
-@Component({
-  selector: 'app-publicaciones',
-  imports: [
-    PublicacionCardComponent,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatButtonToggleModule,
-    MatProgressSpinnerModule,
-  ],
-  templateUrl: './publicaciones.component.html',
-  styleUrl: './publicaciones.component.css',
-})
-export class PublicacionesComponent implements OnInit, AfterViewInit {
-  private readonly postService = inject(PostService);
-  private readonly dialog = inject(MatDialog);
-  private readonly notificacion = inject(NotificationService);
-  private readonly destroyRef = inject(DestroyRef);
-  readonly auth = inject(AuthService);
+@Component({ // decorador de componente
+  selector: 'app-publicaciones', // selector app-publicaciones
+  imports: [ // imports
+    PublicacionCardComponent, // tarjeta de publicación
+    MatCardModule, // módulo de tarjeta
+    MatButtonModule, // módulo de botón
+    MatIconModule, // módulo de ícono
+    MatButtonToggleModule, // módulo de botón toggle
+    MatProgressSpinnerModule, // módulo de spinner
+  ], // cierra los imports
+  templateUrl: './publicaciones.component.html', // plantilla externa
+  styleUrl: './publicaciones.component.css', // estilos externos
+}) // cierra el decorador
+// Clase del componente del feed; cargado por la ruta /publicaciones (app.routes.ts:33).
+export class PublicacionesComponent implements OnInit, AfterViewInit { // clase del componente
+  // Servicio de publicaciones inyectado.
+  private readonly postService = inject(PostService); // PostService inyectado
+  // Servicio de diálogos inyectado.
+  private readonly dialog = inject(MatDialog); // MatDialog inyectado
+  // Servicio de notificaciones inyectado.
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  // DestroyRef para limpiar el observer.
+  private readonly destroyRef = inject(DestroyRef); // DestroyRef inyectado
+  // Servicio de autenticación expuesto a la plantilla.
+  readonly auth = inject(AuthService); // AuthService inyectado
 
-  @ViewChild('sentinela') private sentinela?: ElementRef<HTMLElement>;
+  // Elemento centinela para el scroll infinito; referenciado en la plantilla.
+  @ViewChild('sentinela') private sentinela?: ElementRef<HTMLElement>; // referencia al centinela
 
-  private observer?: IntersectionObserver;
+  // Observer de intersección del scroll.
+  private observer?: IntersectionObserver; // observer del scroll
 
-  readonly publicaciones = signal<Post[]>([]);
-  readonly total = signal(0);
-  readonly cargando = signal(false);
-  readonly cargandoMas = signal(false);
-  readonly hasMore = signal(false);
-  readonly orden = signal<'fecha' | 'likes' | 'guardados' | 'compartidos'>('fecha');
-  readonly offset = signal(0);
-  readonly limite = signal(10);
+  // Lista de publicaciones; usada en la plantilla.
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones
+  // Total de publicaciones; usado en la plantilla.
+  readonly total = signal(0); // señal con el total
+  // Señal de carga; usada en la plantilla.
+  readonly cargando = signal(false); // señal de carga
+  // Señal de carga de más; usada en la plantilla.
+  readonly cargandoMas = signal(false); // señal de carga de más
+  // Indica si hay más; usado en la plantilla.
+  readonly hasMore = signal(false); // señal de hay más
+  // Orden actual; usado en la plantilla.
+  readonly orden = signal<'fecha' | 'likes' | 'guardados' | 'compartidos'>('fecha'); // señal del orden
+  // Desplazamiento actual.
+  readonly offset = signal(0); // señal del offset
+  // Límite por página.
+  readonly limite = signal(10); // señal del límite
 
-  ngOnInit(): void {
-    this.cargar();
-  }
+  // Inicializa cargando el feed.
+  ngOnInit(): void { // hook de inicialización
+    this.cargar(); // carga el feed
+  } // cierra el hook
 
-  ngAfterViewInit(): void {
-    const elemento = this.sentinela?.nativeElement;
-    if (!elemento || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
+  // Configura el scroll infinito tras montar la vista.
+  ngAfterViewInit(): void { // hook tras montar la vista
+    const elemento = this.sentinela?.nativeElement; // obtiene el elemento centinela
+    if (!elemento || typeof IntersectionObserver === 'undefined') { // si no hay centinela o soporte
+      return; // sale del método
+    } // cierra el if
 
-    this.observer = new IntersectionObserver(
-      (entradas) => {
-        if (entradas.some((entrada) => entrada.isIntersecting)) {
-          this.cargarMas();
-        }
-      },
-      { rootMargin: '250px 0px' },
-    );
-    this.observer.observe(elemento);
-    this.destroyRef.onDestroy(() => this.observer?.disconnect());
-  }
+    this.observer = new IntersectionObserver( // crea el observer
+      (entradas) => { // al intersectar
+        if (entradas.some((entrada) => entrada.isIntersecting)) { // si el centinela es visible
+          this.cargarMas(); // carga más
+        } // cierra el if
+      }, // cierra el callback
+      { rootMargin: '250px 0px' }, // margen de anticipación
+    ); // cierra el observer
+    this.observer.observe(elemento); // observa el centinela
+    this.destroyRef.onDestroy(() => this.observer?.disconnect()); // desconecta al destruir
+  } // cierra el hook
 
-  cargar(reiniciar = true): void {
-    if (this.cargando() || this.cargandoMas()) {
-      return;
-    }
+  // Carga publicaciones; se invoca desde ngOnInit y la plantilla.
+  cargar(reiniciar = true): void { // método que carga publicaciones
+    if (this.cargando() || this.cargandoMas()) { // si ya está cargando
+      return; // sale del método
+    } // cierra el if
 
-    if (reiniciar) {
-      this.offset.set(0);
-      this.publicaciones.set([]);
-    }
-    this.cargando.set(reiniciar);
-    this.cargandoMas.set(!reiniciar);
+    if (reiniciar) { // si reinicia la lista
+      this.offset.set(0); // resetea el offset
+      this.publicaciones.set([]); // limpia la lista
+    } // cierra el if
+    this.cargando.set(reiniciar); // marca carga principal
+    this.cargandoMas.set(!reiniciar); // marca carga de más
 
-    const offset = this.offset();
-    this.postService
-      .listar({
-        sort: this.orden(),
-        offset,
-        limit: this.limite(),
-      })
-      .subscribe({
-        next: (respuesta) => {
-          const obtenidas = respuesta.publicaciones;
-          this.publicaciones.update((actuales) =>
-            reiniciar ? obtenidas : [...actuales, ...obtenidas],
-          );
-          this.total.set(respuesta.total);
-          this.offset.set(offset + obtenidas.length);
-          this.hasMore.set(
-            respuesta.hasMore ?? this.offset() < respuesta.total,
-          );
-          this.cargando.set(false);
-          this.cargandoMas.set(false);
-          if (typeof requestAnimationFrame !== 'undefined') {
-            requestAnimationFrame(() => this.verificarSentinela());
-          }
-        },
-        error: (error: unknown) => {
-          this.cargando.set(false);
-          this.cargandoMas.set(false);
-          this.notificacion.error(extraerMensajeError(error));
-        },
-      });
-  }
+    const offset = this.offset(); // lee el offset actual
+    this.postService // pide las publicaciones
+      .listar({ // con los parámetros
+        sort: this.orden(), // orden
+        offset, // offset
+        limit: this.limite(), // límite
+      }) // cierra los parámetros
+      .subscribe({ // se suscribe
+        next: (respuesta) => { // al responder
+          const obtenidas = respuesta.publicaciones; // toma las publicaciones recibidas
+          this.publicaciones.update((actuales) => // actualiza la lista
+            reiniciar ? obtenidas : [...actuales, ...obtenidas], // reemplaza o agrega según reinicio
+          ); // cierra el update
+          this.total.set(respuesta.total); // setea el total
+          this.offset.set(offset + obtenidas.length); // avanza el offset
+          this.hasMore.set( // calcula si hay más
+            respuesta.hasMore ?? this.offset() < respuesta.total, // usa hasMore o compara con el total
+          ); // cierra el set
+          this.cargando.set(false); // quita la carga principal
+          this.cargandoMas.set(false); // quita la carga de más
+          if (typeof requestAnimationFrame !== 'undefined') { // si hay requestAnimationFrame
+            requestAnimationFrame(() => this.verificarSentinela()); // revalida el centinela
+          } // cierra el if
+        }, // cierra el next
+        error: (error: unknown) => { // si hay error
+          this.cargando.set(false); // quita la carga principal
+          this.cargandoMas.set(false); // quita la carga de más
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        }, // cierra el error
+      }); // cierra la suscripción
+  } // cierra el método
 
-  cargarMas(): void {
-    if (!this.hasMore() || this.cargando() || this.cargandoMas()) {
-      return;
-    }
-    this.cargar(false);
-  }
+  // Carga la siguiente página; se invoca desde el observer y la plantilla.
+  cargarMas(): void { // carga la siguiente página
+    if (!this.hasMore() || this.cargando() || this.cargandoMas()) { // si no hay más o ya carga
+      return; // sale del método
+    } // cierra el if
+    this.cargar(false); // carga sin reiniciar
+  } // cierra el método
 
-  private verificarSentinela(): void {
-    const elemento = this.sentinela?.nativeElement;
-    if (!elemento || !this.hasMore() || typeof window === 'undefined') {
-      return;
-    }
-    const rect = elemento.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 250) {
-      this.cargarMas();
-    }
-  }
+  // Verifica el centinela como respaldo del observer.
+  private verificarSentinela(): void { // verifica el centinela manualmente
+    const elemento = this.sentinela?.nativeElement; // obtiene el centinela
+    if (!elemento || !this.hasMore() || typeof window === 'undefined') { // si no hay centinela, más páginas o window
+      return; // sale del método
+    } // cierra el if
+    const rect = elemento.getBoundingClientRect(); // mide su posición
+    if (rect.top <= window.innerHeight + 250) { // si está cerca del viewport
+      this.cargarMas(); // carga más
+    } // cierra el if
+  } // cierra el método
 
-  cambiarOrden(orden: 'fecha' | 'likes' | 'guardados' | 'compartidos'): void {
-    if (this.orden() === orden) {
-      return;
-    }
-    this.orden.set(orden);
-    this.cargar();
-  }
+  // Cambia el orden del feed; se invoca desde la plantilla.
+  cambiarOrden(orden: 'fecha' | 'likes' | 'guardados' | 'compartidos'): void { // cambia el orden
+    if (this.orden() === orden) { // si es el mismo orden
+      return; // sale del método
+    } // cierra el if
+    this.orden.set(orden); // setea el nuevo orden
+    this.cargar(); // recarga el feed
+  } // cierra el método
 
-  abrirCrear(): void {
-    this.dialog
-      .open(PublicacionFormDialogComponent, {
-        width: '560px',
-        maxWidth: '95vw',
-        autoFocus: false,
-      })
-      .afterClosed()
-      .subscribe((post?: Post) => {
-        if (post) {
-          this.notificacion.success('Publicación creada');
-          this.cargar();
-        }
-      });
-  }
+  // Abre el diálogo de creación; se invoca desde la plantilla.
+  abrirCrear(): void { // abre el diálogo de creación
+    this.dialog // abre el diálogo
+      .open(PublicacionFormDialogComponent, { // usa el formulario de publicación
+        width: '560px', // ancho del diálogo
+        maxWidth: '95vw', // ancho máximo
+        autoFocus: false, // sin autofocus
+      }) // cierra la configuración
+      .afterClosed() // espera el cierre
+      .subscribe((post?: Post) => { // se suscribe al resultado
+        if (post) { // si se creó una publicación
+          this.notificacion.success('Publicación creada'); // notifica éxito
+          this.cargar(); // recarga el feed
+        } // cierra el if
+      }); // cierra la suscripción
+  } // cierra el método
 
-  actualizar(publicacion: Post): void {
-    this.publicaciones.update((lista) =>
-      lista.map((p) => (p._id === publicacion._id ? publicacion : p)),
-    );
-  }
+  // Actualiza una publicación de la lista.
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada
+    this.publicaciones.update((lista) => // actualiza la lista
+      lista.map((p) => (p._id === publicacion._id ? publicacion : p)), // reemplaza por id
+    ); // cierra el update
+  } // cierra el método
 
-  eliminar(id: string): void {
-    this.publicaciones.update((lista) => lista.filter((p) => p._id !== id));
-    this.total.update((total) => Math.max(0, total - 1));
-    this.offset.update((valor) => Math.max(0, valor - 1));
-    this.hasMore.set(this.offset() < this.total());
-  }
-}
+  // Elimina una publicación de la lista.
+  eliminar(id: string): void { // quita una publicación eliminada
+    this.publicaciones.update((lista) => lista.filter((p) => p._id !== id)); // filtra por id
+    this.total.update((total) => Math.max(0, total - 1)); // decrementa el total
+    this.offset.update((valor) => Math.max(0, valor - 1)); // decrementa el offset
+    this.hasMore.set(this.offset() < this.total()); // recalcula si hay más
+  } // cierra el método
+} // cierra la clase

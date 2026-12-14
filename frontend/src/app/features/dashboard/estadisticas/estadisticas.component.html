@@ -1,86 +1,132 @@
-<section class="app-container dashboard">
-  <header class="dashboard__header">
-    <div>
-      <h1>Estadísticas</h1>
-      <p>Ingresos, visitas a tu perfil y me gusta por rango de fechas.</p>
-    </div>
-  </header>
-  <mat-card appearance="outlined" class="filtros">
-    <mat-card-content class="filtros__content">
-      <mat-form-field appearance="outline">
-        <mat-label>Desde</mat-label>
-        <input matInput type="date" [ngModel]="fechaInicio()" (ngModelChange)="fechaInicio.set($event)" />
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>Hasta</mat-label>
-        <input matInput type="date" [ngModel]="fechaFin()" (ngModelChange)="fechaFin.set($event)" />
-      </mat-form-field>
-      <button mat-flat-button color="primary" type="button" (click)="cargar()" [disabled]="cargando()">
-        <mat-icon aria-hidden="true">refresh</mat-icon>
-        Actualizar
-      </button>
-    </mat-card-content>
-  </mat-card>
+<!--
+Archivo: features/dashboard/estadisticas/estadisticas.component.html
+Propósito: panel de estadísticas con filtros de fecha y gráficos de ingresos, visitas y me gusta.
+Vinculación TS: usa fechaInicio(), fechaFin(), cargando(), ingresosData(), visitasData(), likesData(), barOptions, visitasOptions, likesOptions, auth.isAdmin(); llama cargar().
+Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart).
+-->
+<!-- Sección principal del panel. -->
+<section class="app-container dashboard"> <!-- contenedor del panel -->
+  <!-- Cabecera del panel. -->
+  <header class="dashboard__header"> <!-- cabecera -->
+    <div> <!-- bloque de título -->
+      <!-- Título. -->
+      <h1>Estadísticas</h1> <!-- título -->
+      <!-- Descripción. -->
+      <p>Ingresos, visitas a tu perfil y me gusta por rango de fechas.</p> <!-- descripción -->
+    </div> <!-- cierra el bloque -->
+  </header> <!-- cierra la cabecera -->
+  <!-- Tarjeta de filtros. -->
+  <mat-card appearance="outlined" class="filtros"> <!-- tarjeta de filtros -->
+    <!-- Contenido de filtros. -->
+    <mat-card-content class="filtros__content"> <!-- contenido de filtros -->
+      <!-- Campo desde. -->
+      <mat-form-field appearance="outline"> <!-- campo desde -->
+        <mat-label>Desde</mat-label> <!-- etiqueta desde -->
+        <!-- Entrada de fecha de inicio enlazada a fechaInicio(). -->
+        <input matInput type="date" [ngModel]="fechaInicio()" (ngModelChange)="fechaInicio.set($event)" /> <!-- input desde -->
+      </mat-form-field> <!-- cierra campo desde -->
+      <!-- Campo hasta. -->
+      <mat-form-field appearance="outline"> <!-- campo hasta -->
+        <mat-label>Hasta</mat-label> <!-- etiqueta hasta -->
+        <!-- Entrada de fecha de fin enlazada a fechaFin(). -->
+        <input matInput type="date" [ngModel]="fechaFin()" (ngModelChange)="fechaFin.set($event)" /> <!-- input hasta -->
+      </mat-form-field> <!-- cierra campo hasta -->
+      <!-- Botón que llama cargar(). -->
+      <button mat-flat-button color="primary" type="button" (click)="cargar()" [disabled]="cargando()"> <!-- botón actualizar -->
+        <mat-icon aria-hidden="true">refresh</mat-icon> <!-- ícono actualizar -->
+        Actualizar <!-- texto actualizar -->
+      </button> <!-- cierra botón -->
+    </mat-card-content> <!-- cierra contenido filtros -->
+  </mat-card> <!-- cierra tarjeta filtros -->
 
+  <!-- Mientras carga, muestra un spinner. -->
   @if (cargando()) {
-    <div class="estado"><mat-spinner diameter="44" aria-label="Cargando estadísticas" /></div>
+    <!-- Estado de carga. -->
+    <div class="estado"><mat-spinner diameter="44" aria-label="Cargando estadísticas" /></div> <!-- estado de carga -->
   } @else {
-    <div class="charts-grid">
-      <mat-card appearance="outlined" class="chart-card">
-        <mat-card-header>
-          <mat-card-title>Ingresos por usuario</mat-card-title>
-          <mat-card-subtitle>Cantidad de inicios de sesión en el período</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="chart-wrap">
+    <!-- Cuadrícula de gráficos. -->
+    <div class="charts-grid"> <!-- abre cuadrícula -->
+      <!-- Tarjeta de ingresos por usuario. -->
+      <mat-card appearance="outlined" class="chart-card"> <!-- tarjeta ingresos -->
+        <mat-card-header> <!-- cabecera gráfico -->
+          <!-- Título del gráfico. -->
+          <mat-card-title>Ingresos por usuario</mat-card-title> <!-- título -->
+          <!-- Subtítulo del gráfico. -->
+          <mat-card-subtitle>Cantidad de inicios de sesión en el período</mat-card-subtitle> <!-- subtítulo -->
+        </mat-card-header> <!-- cierra cabecera -->
+        <!-- Contenido del gráfico. -->
+        <mat-card-content> <!-- contenido gráfico -->
+          <!-- Contenedor del gráfico. -->
+          <div class="chart-wrap"> <!-- contenedor gráfico -->
+            <!-- Solo administradores ven este gráfico. -->
             @if (auth.isAdmin()) {
+              <!-- Si hay datos de ingresos, dibuja el gráfico. -->
               @if (ingresosData().labels?.length) {
-                <canvas baseChart [type]="'bar'" [data]="ingresosData()" [options]="barOptions"></canvas>
+                <!-- Gráfico de barras de ingresos. -->
+                <canvas baseChart [type]="'bar'" [data]="ingresosData()" [options]="barOptions"></canvas> <!-- gráfico de barras -->
               } @else {
-                <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+                <!-- Mensaje sin datos. -->
+                <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos -->
               }
+            <!-- Si no es administrador. -->
             } @else {
-              <p class="sin-datos">Disponible para administradores.</p>
+              <!-- Mensaje de acceso restringido. -->
+              <p class="sin-datos">Disponible para administradores.</p> <!-- solo administradores -->
             }
-          </div>
-        </mat-card-content>
-      </mat-card>
+          </div> <!-- cierra contenedor -->
+        </mat-card-content> <!-- cierra contenido -->
+      </mat-card> <!-- cierra tarjeta ingresos -->
 
-      <mat-card appearance="outlined" class="chart-card">
-        <mat-card-header>
-          <mat-card-title>Visitas a mi perfil</mat-card-title>
-          <mat-card-subtitle>Visitas recibidas de otros usuarios</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="chart-wrap">
+      <!-- Tarjeta de visitas al perfil. -->
+      <mat-card appearance="outlined" class="chart-card"> <!-- tarjeta visitas -->
+        <mat-card-header> <!-- cabecera gráfico -->
+          <!-- Título del gráfico. -->
+          <mat-card-title>Visitas a mi perfil</mat-card-title> <!-- título -->
+          <!-- Subtítulo del gráfico. -->
+          <mat-card-subtitle>Visitas recibidas de otros usuarios</mat-card-subtitle> <!-- subtítulo -->
+        </mat-card-header> <!-- cierra cabecera -->
+        <mat-card-content> <!-- contenido gráfico -->
+          <div class="chart-wrap"> <!-- contenedor gráfico -->
+            <!-- Si hay datos de visitas, dibuja el gráfico. -->
             @if (visitasData().labels?.length) {
-              <canvas baseChart [type]="'line'" [data]="visitasData()" [options]="visitasOptions"></canvas>
+              <!-- Gráfico de líneas de visitas. -->
+              <canvas baseChart [type]="'line'" [data]="visitasData()" [options]="visitasOptions"></canvas> <!-- gráfico de líneas -->
             } @else {
-              <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+              <!-- Mensaje sin datos. -->
+              <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos -->
             }
-          </div>
-        </mat-card-content>
-      </mat-card>
+          </div> <!-- cierra contenedor -->
+        </mat-card-content> <!-- cierra contenido -->
+      </mat-card> <!-- cierra tarjeta visitas -->
 
-      <mat-card appearance="outlined" class="chart-card chart-card--wide">
-        <mat-card-header>
-          <mat-card-title>Me gusta por día</mat-card-title>
-          <mat-card-subtitle>Evolución diaria de me gusta otorgados</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="chart-wrap">
+      <!-- Tarjeta de me gusta por día. -->
+      <mat-card appearance="outlined" class="chart-card chart-card--wide"> <!-- tarjeta me gusta -->
+        <mat-card-header> <!-- cabecera gráfico -->
+          <!-- Título del gráfico. -->
+          <mat-card-title>Me gusta por día</mat-card-title> <!-- título -->
+          <!-- Subtítulo del gráfico. -->
+          <mat-card-subtitle>Evolución diaria de me gusta otorgados</mat-card-subtitle> <!-- subtítulo -->
+        </mat-card-header> <!-- cierra cabecera -->
+        <mat-card-content> <!-- contenido gráfico -->
+          <div class="chart-wrap"> <!-- contenedor gráfico -->
+            <!-- Solo administradores ven este gráfico. -->
             @if (auth.isAdmin()) {
+              <!-- Si hay datos de me gusta, dibuja el gráfico. -->
               @if (likesData().labels?.length) {
-                <canvas baseChart [type]="'line'" [data]="likesData()" [options]="likesOptions"></canvas>
+                <!-- Gráfico de líneas de me gusta. -->
+                <canvas baseChart [type]="'line'" [data]="likesData()" [options]="likesOptions"></canvas> <!-- gráfico de líneas -->
               } @else {
-                <p class="sin-datos">Sin datos en el rango seleccionado.</p>
+                <!-- Mensaje sin datos. -->
+                <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos -->
               }
+            <!-- Si no es administrador. -->
             } @else {
-              <p class="sin-datos">Disponible para administradores.</p>
+              <!-- Mensaje de acceso restringido. -->
+              <p class="sin-datos">Disponible para administradores.</p> <!-- solo administradores -->
             }
-          </div>
-        </mat-card-content>
-      </mat-card>
-    </div>
+          </div> <!-- cierra contenedor -->
+        </mat-card-content> <!-- cierra contenido -->
+      </mat-card> <!-- cierra tarjeta me gusta -->
+    </div> <!-- cierra cuadrícula -->
   }
-</section>
+</section> <!-- cierra sección -->

@@ -1,3 +1,10 @@
+/**
+ * Archivo: app.module.ts
+ * Propósito: módulo raíz que configura Mongo, archivos estáticos y une los módulos de usuarios, auth, publicaciones y estadísticas.
+ * Miembros y comunicación:
+ *  - AppModule
+ * Se comunica con: main.ts, que lo arranca; app.controller.ts y app.service.ts; y los módulos UsersModule, AuthModule, PostsModule y StatsModule.
+ */
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -10,26 +17,27 @@ import { PostsModule } from './posts/posts.module.js';
 import { StatsModule } from './stats/stats.module.js';
 import { UsersModule } from './users/users.module.js';
 
-@Module({
-  imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    MongooseModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        uri: config.get<string>('MONGO_URI'),
-      }),
-    }),
-    ServeStaticModule.forRoot({
-      rootPath: join(process.cwd(), 'uploads'),
-      serveRoot: '/uploads',
-      serveStaticOptions: { index: false },
-    }),
-    UsersModule,
-    AuthModule,
-    PostsModule,
-    StatsModule,
-  ],
-  controllers: [AppController],
-  providers: [AppService],
-})
-export class AppModule {}
+// Módulo raíz; arrancado desde main.ts:14.
+@Module({ // @Module define el módulo raíz
+  imports: [ // declara los imports
+    ConfigModule.forRoot({ isGlobal: true }), // carga variables de entorno de forma global
+    MongooseModule.forRootAsync({ // conecta Mongoose de forma asíncrona
+      inject: [ConfigService], // inyecta ConfigService
+      useFactory: (config: ConfigService) => ({ // fábrica que construye la conexión
+        uri: config.get<string>('MONGO_URI'), // toma la URI desde MONGO_URI
+      }), // cierra el objeto de opciones
+    }), // cierra forRootAsync
+    ServeStaticModule.forRoot({ // sirve archivos estáticos
+      rootPath: join(process.cwd(), 'uploads'), // toma la carpeta uploads
+      serveRoot: '/uploads', // los expone en /uploads
+      serveStaticOptions: { index: false }, // desactiva el index automático
+    }), // cierra serveStatic
+    UsersModule, // importa UsersModule
+    AuthModule, // importa AuthModule
+    PostsModule, // importa PostsModule
+    StatsModule, // importa StatsModule
+  ], // cierra el array de imports
+  controllers: [AppController], // declara AppController
+  providers: [AppService], // declara AppService
+}) // cierra el decorador Module
+export class AppModule {} // exporta la clase AppModule

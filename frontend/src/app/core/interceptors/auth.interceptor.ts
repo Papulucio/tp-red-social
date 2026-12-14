@@ -1,3 +1,10 @@
+/**
+ * Archivo: core/interceptors/auth.interceptor.ts
+ * Propósito: agrega el token Bearer a cada petición y, ante un 401, cierra la sesión y vuelve al login.
+ * Miembros y comunicación:
+ *  - authInterceptor
+ * Se comunica con: app.config.ts:25, que lo registra; AuthService (para token y logout); Router; y todos los servicios HTTP.
+ */
 import {
   HttpErrorResponse,
   HttpInterceptorFn,
@@ -7,27 +14,28 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
-export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
+// Interceptor HTTP de autenticación; registrado en app.config.ts:25.
+export const authInterceptor: HttpInterceptorFn = (req, next) => { // interceptor funcional de autenticación
+  const auth = inject(AuthService); // inyecta AuthService
+  const router = inject(Router); // inyecta Router
 
-  const token = auth.getToken();
-  const esRutaPublica =
-    req.url.includes('/auth/login') || req.url.includes('/auth/registro');
+  const token = auth.getToken(); // obtiene el token guardado
+  const esRutaPublica = // detecta rutas públicas
+    req.url.includes('/auth/login') || req.url.includes('/auth/registro'); // login y registro no requieren token
 
-  const peticion = token
-    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
-    : req;
+  const peticion = token // si hay token clona la petición
+    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) // agrega el encabezado Authorization
+    : req; // si no hay token deja la petición igual
 
-  return next(peticion).pipe(
-    catchError((error: HttpErrorResponse) => {
-      if (error.status === 401 && token && !esRutaPublica) {
-        auth.logout();
-        if (!auth.inicializando() && router.url !== '/login') {
-          void router.navigate(['/login']);
-        }
-      }
-      return throwError(() => error);
-    }),
-  );
-};
+  return next(peticion).pipe( // pasa la petición y escucha errores
+    catchError((error: HttpErrorResponse) => { // captura el error HTTP
+      if (error.status === 401 && token && !esRutaPublica) { // si es 401 en ruta protegida y con token
+        auth.logout(); // cierra la sesión
+        if (!auth.inicializando() && router.url !== '/login') { // si ya inicializó y no está en login
+          void router.navigate(['/login']); // navega al login
+        } // cierra el if
+      } // cierra el if externo
+      return throwError(() => error); // repropaga el error
+    }), // cierra el catchError
+  ); // cierra el pipe
+}; // cierra el interceptor

@@ -1,3 +1,16 @@
+/**
+ * Archivo: users/users.controller.ts
+ * Propósito: expone por HTTP la gestión de usuarios y perfiles: listar, buscar para compartir, crear, habilitar, deshabilitar, ver perfil y actualizar.
+ * Miembros y comunicación:
+ *  - findAll
+ *  - listarParaCompartir
+ *  - create
+ *  - disable
+ *  - enable
+ *  - findOne
+ *  - update
+ * Se comunica con: users.service.ts, que contiene la lógica; multer.config.ts para imágenes; y los guards JwtAuthGuard y AdminGuard; el frontend lo consume desde core/services/user.service.ts.
+ */
 import {
   BadRequestException,
   Body,
@@ -26,110 +39,119 @@ import { CreateUserAdminDto } from './dto/create-user-admin.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UsersService } from './users.service.js';
 
-@Controller('usuarios')
-@UseGuards(JwtAuthGuard)
-export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+// Controlador de usuarios con ruta base usuarios; protegido con JwtAuthGuard.
+@Controller('usuarios') // declara el controlador con prefijo usuarios
+@UseGuards(JwtAuthGuard) // aplica JwtAuthGuard a todas las rutas
+// Clase controlador; consumida por el frontend en user.service.ts:26.
+export class UsersController { // clase controlador de usuarios
+  constructor(private readonly usersService: UsersService) {} // inyecta UsersService
 
-  @Get()
-  @UseGuards(AdminGuard)
-  async findAll() {
-    const users = await this.usersService.findAll();
-    return users.map((user) => user.toJSON());
-  }
+  @Get() // define la ruta GET /usuarios
+  @UseGuards(AdminGuard) // restringe a administradores
+  // Endpoint GET /usuarios solo admin; lo llama el frontend en user.service.ts listar.
+  async findAll() { // manejador que lista usuarios
+    const users = await this.usersService.findAll(); // pide todos los usuarios al servicio
+    return users.map((user) => user.toJSON()); // devuelve los usuarios serializados
+  } // cierra el método
 
-  @Get('compartir')
-  async listarParaCompartir(
-    @GetUser() currentUser: AuthUser,
-    @Query('buscar') buscar?: string,
-  ) {
-    const users = await this.usersService.listarParaCompartir(
-      currentUser.userId,
-      buscar ?? '',
-    );
-    return users.map((user) => user.toJSON());
-  }
+  @Get('compartir') // define la ruta GET /usuarios/compartir
+  // Endpoint GET /usuarios/compartir; lo llama el frontend en user.service.ts:39.
+  async listarParaCompartir( // manejador para elegir destinatario al compartir
+    @GetUser() currentUser: AuthUser, // usuario autenticado inyectado por GetUser
+    @Query('buscar') buscar?: string, // texto de búsqueda opcional
+  ) { // cierra la firma
+    const users = await this.usersService.listarParaCompartir( // busca usuarios para compartir excluyendo al actual
+      currentUser.userId, // id del usuario actual
+      buscar ?? '', // texto de búsqueda o vacío
+    ); // cierra la llamada
+    return users.map((user) => user.toJSON()); // devuelve los usuarios serializados
+  } // cierra el método
 
-  @Post()
-  @UseGuards(AdminGuard)
-  @HttpCode(HttpStatus.CREATED)
-  @UseInterceptors(FileInterceptor('imagenPerfil', multerOptions))
-  async create(
-    @Body() dto: CreateUserAdminDto,
-    @UploadedFile() file?: Express.Multer.File,
-  ) {
-    const correo = dto.correo.toLowerCase();
+  @Post() // define la ruta POST /usuarios
+  @UseGuards(AdminGuard) // restringe a administradores
+  @HttpCode(HttpStatus.CREATED) // responde 201
+  @UseInterceptors(FileInterceptor('imagenPerfil', multerOptions)) // interceptor para subir imagenPerfil
+  // Endpoint POST /usuarios solo admin; lo llama el frontend en user.service.ts crear.
+  async create( // manejador de creación de usuario
+    @Body() dto: CreateUserAdminDto, // recibe el DTO validado
+    @UploadedFile() file?: Express.Multer.File, // recibe el archivo opcional
+  ) { // cierra la firma
+    const correo = dto.correo.toLowerCase(); // normaliza el correo
 
-    if (await this.usersService.findByCorreo(correo)) {
-      throw new BadRequestException('El correo ya está registrado');
-    }
+    if (await this.usersService.findByCorreo(correo)) { // si el correo ya existe
+      throw new BadRequestException('El correo ya está registrado'); // lanza error de correo repetido
+    } // cierra el if
 
-    if (await this.usersService.findByNombreUsuario(dto.nombreUsuario)) {
-      throw new BadRequestException('El nombre de usuario ya está en uso');
-    }
+    if (await this.usersService.findByNombreUsuario(dto.nombreUsuario)) { // si el nombre de usuario ya existe
+      throw new BadRequestException('El nombre de usuario ya está en uso'); // lanza error de nombre de usuario en uso
+    } // cierra el if
 
-    const password = await bcrypt.hash(dto.password, 10);
-    const user = await this.usersService.create({
-      nombre: dto.nombre,
-      apellido: dto.apellido,
-      correo,
-      nombreUsuario: dto.nombreUsuario,
-      password,
-      fechaNacimiento: new Date(dto.fechaNacimiento),
-      descripcion: dto.descripcion ?? '',
-      imagenPerfil: file ? `/uploads/${file.filename}` : '',
-      perfil: dto.perfil,
-      activo: true,
-    });
+    const password = await bcrypt.hash(dto.password, 10); // hashea la contraseña
+    const user = await this.usersService.create({ // crea el usuario en la base
+      nombre: dto.nombre, // nombre
+      apellido: dto.apellido, // apellido
+      correo, // correo
+      nombreUsuario: dto.nombreUsuario, // nombre de usuario
+      password, // contraseña hasheada
+      fechaNacimiento: new Date(dto.fechaNacimiento), // fecha de nacimiento convertida
+      descripcion: dto.descripcion ?? '', // descripción o vacío
+      imagenPerfil: file ? `/uploads/${file.filename}` : '', // imagen o vacío
+      perfil: dto.perfil, // perfil
+      activo: true, // activo en true
+    }); // cierra el objeto
 
-    return user.toJSON();
-  }
+    return user.toJSON(); // devuelve el usuario serializado
+  } // cierra el método
 
-  @Delete(':id')
-  @UseGuards(AdminGuard)
-  @HttpCode(HttpStatus.OK)
-  async disable(@Param('id') id: string) {
-    const user = await this.usersService.setActivo(id, false);
-    return user.toJSON();
-  }
+  @Delete(':id') // define la ruta DELETE /usuarios/:id
+  @UseGuards(AdminGuard) // restringe a administradores
+  @HttpCode(HttpStatus.OK) // responde 200
+  // Endpoint DELETE /usuarios/:id solo admin; lo llama el frontend en user.service.ts deshabilitar.
+  async disable(@Param('id') id: string) { // manejador que deshabilita un usuario
+    const user = await this.usersService.setActivo(id, false); // marca al usuario como inactivo
+    return user.toJSON(); // devuelve el usuario serializado
+  } // cierra el método
 
-  @Post(':id/habilitar')
-  @UseGuards(AdminGuard)
-  @HttpCode(HttpStatus.OK)
-  async enable(@Param('id') id: string) {
-    const user = await this.usersService.setActivo(id, true);
-    return user.toJSON();
-  }
+  @Post(':id/habilitar') // define la ruta POST /usuarios/:id/habilitar
+  @UseGuards(AdminGuard) // restringe a administradores
+  @HttpCode(HttpStatus.OK) // responde 200
+  // Endpoint POST /usuarios/:id/habilitar solo admin; lo llama el frontend en user.service.ts habilitar.
+  async enable(@Param('id') id: string) { // manejador que habilita un usuario
+    const user = await this.usersService.setActivo(id, true); // marca al usuario como activo
+    return user.toJSON(); // devuelve el usuario serializado
+  } // cierra el método
 
-  @Get(':id')
-  async findOne(
-    @Param('id') id: string,
-    @GetUser() currentUser: AuthUser,
-  ) {
-    return this.usersService.obtenerPerfil(id, currentUser.userId);
-  }
+  @Get(':id') // define la ruta GET /usuarios/:id
+  // Endpoint GET /usuarios/:id; lo llama el frontend en user.service.ts obtenerPerfil.
+  async findOne( // manejador que obtiene un perfil
+    @Param('id') id: string, // id del usuario pedido
+    @GetUser() currentUser: AuthUser, // usuario autenticado
+  ) { // cierra la firma
+    return this.usersService.obtenerPerfil(id, currentUser.userId); // delega en obtenerPerfil y registra visita si corresponde
+  } // cierra el método
 
-  @Patch(':id')
-  @UseInterceptors(FileInterceptor('imagenPerfil', multerOptions))
-  async update(
-    @Param('id') id: string,
-    @Body() dto: UpdateUserDto,
-    @GetUser() currentUser: AuthUser,
-    @UploadedFile() file?: Express.Multer.File,
-  ) {
-    const esPropietario = currentUser.userId === id;
-    const esAdmin = currentUser.perfil === 'administrador';
-    if (!esPropietario && !esAdmin) {
-      throw new ForbiddenException('No podés editar el perfil de otro usuario');
-    }
+  @Patch(':id') // define la ruta PATCH /usuarios/:id
+  @UseInterceptors(FileInterceptor('imagenPerfil', multerOptions)) // interceptor para subir imagenPerfil
+  // Endpoint PATCH /usuarios/:id; lo llama el frontend en user.service.ts actualizar.
+  async update( // manejador de actualización
+    @Param('id') id: string, // id del usuario a editar
+    @Body() dto: UpdateUserDto, // DTO con campos opcionales
+    @GetUser() currentUser: AuthUser, // usuario autenticado
+    @UploadedFile() file?: Express.Multer.File, // archivo opcional
+  ) { // cierra la firma
+    const esPropietario = currentUser.userId === id; // verifica si es el propio perfil
+    const esAdmin = currentUser.perfil === 'administrador'; // verifica si es administrador
+    if (!esPropietario && !esAdmin) { // si no es propietario ni admin
+      throw new ForbiddenException('No podés editar el perfil de otro usuario'); // lanza 403
+    } // cierra el if
 
-    const user = await this.usersService.update(id, {
-      nombre: dto.nombre,
-      apellido: dto.apellido,
-      descripcion: dto.descripcion,
-      fechaNacimiento: dto.fechaNacimiento ? new Date(dto.fechaNacimiento) : undefined,
-      imagenPerfil: file ? `/uploads/${file.filename}` : undefined,
-    });
-    return user.toJSON();
-  }
-}
+    const user = await this.usersService.update(id, { // actualiza el usuario con los campos enviados
+      nombre: dto.nombre, // nombre
+      apellido: dto.apellido, // apellido
+      descripcion: dto.descripcion, // descripción
+      fechaNacimiento: dto.fechaNacimiento ? new Date(dto.fechaNacimiento) : undefined, // fecha convertida o undefined
+      imagenPerfil: file ? `/uploads/${file.filename}` : undefined, // imagen o undefined
+    }); // cierra el objeto
+    return user.toJSON(); // devuelve el usuario serializado
+  } // cierra el método
+} // cierra la clase
