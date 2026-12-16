@@ -26,6 +26,6 @@ async function bootstrap() { // define la función principal de arranque
     }), // cierra la configuración del pipe
   ); // cierra useGlobalPipes
 
-  await app.listen(process.env.PORT ?? 3000); // escucha en el puerto de entorno o 3000
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0'); // escucha en el puerto de entorno o 3000
 } // cierra bootstrap
 await bootstrap(); // ejecuta bootstrap al iniciar
