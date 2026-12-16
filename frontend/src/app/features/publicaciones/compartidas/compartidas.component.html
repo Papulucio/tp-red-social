@@ -36,14 +36,14 @@ Se comunica con: compartidas.component.ts y con PublicacionCardComponent.
     <!-- Si hay compartidas, muestra la lista. (S6) -->
     <div class="feed__lista">
       <!-- Itera los compartidos recibidos. (S6) -->
-      @for (item of items(); track item._id) { <!-- abre la lista (S6) -->
+      @for (item of items(); track item._id) { <!-- abre la lista (S6); extra?do de frontend/src/app/features/publicaciones/compartidas/compartidas.component.ts:43 -->
         <!-- Contenedor de un compartido. (S6) -->
         <div class="compartido"> <!-- abre el compartido (S6) -->
           <!-- Metadatos del emisor y la fecha. (S6) -->
           <div class="compartido__meta"> <!-- metadatos (S6) -->
             <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartido (S6) -->
             <!-- Muestra quién compartió la publicación. (S6) -->
-            <span>Compartido por <strong>{{ nombreEmisor(item.emisor) }}</strong> {{ usuarioEmisor(item.emisor) }}</span> <!-- emisor (S6) -->
+            <span>Compartido por <strong>{{ nombreEmisor(item.emisor) }}</strong> {{ usuarioEmisor(item.emisor) }}</span> <!-- emisor (S6); extra?do de frontend/src/app/features/publicaciones/compartidas/compartidas.component.ts:92, frontend/src/app/features/publicaciones/compartidas/compartidas.component.ts:86 -->
             <span class="compartido__fecha">{{ item.fecha | date: 'short' }}</span> <!-- fecha (S6) -->
           </div> <!-- cierra metadatos (S6) -->
           <!-- Tarjeta de publicación compartida. (S6) -->
@@ -60,9 +60,9 @@ Se comunica con: compartidas.component.ts y con PublicacionCardComponent.
     @if (hasMore()) {
       <div class="feed__mas"> <!-- contenedor cargar más (S6) -->
         <!-- Botón que llama cargar(true). (S6) -->
-        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más (S6) -->
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más (S6); extra?do de frontend/src/app/features/publicaciones/compartidas/compartidas.component.ts:47, frontend/src/app/features/publicaciones/compartidas/compartidas.component.ts:61 -->
           <!-- Spinner o texto según cargandoMas(). (S6) -->
-          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto (S6) -->
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto (S6); extra?do de frontend/src/app/features/publicaciones/compartidas/compartidas.component.ts:47 -->
         </button> <!-- cierra el botón (S6) -->
       </div> <!-- cierra el contenedor (S6) -->
     }

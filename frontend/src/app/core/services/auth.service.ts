@@ -49,12 +49,12 @@ export class AuthService { // clase del servicio de autenticación
   // Router para redirecciones.
   private readonly router = inject(Router); // router inyectado
   // Servicio de temporizadores de sesión.
-  private readonly session = inject(SessionService); // servicio de sesión inyectado
+  private readonly session = inject(SessionService); // servicio de sesión inyectado; extra?do de frontend/src/app/core/services/session.service.ts:22
   // URL base del recurso /auth. ((S1))
-  private readonly apiUrl = `${environment.apiUrl}/auth`; // url base /auth
+  private readonly apiUrl = `${environment.apiUrl}/auth`; // url base /auth; extra?do de frontend/src/environments/environment.ts:9
 
   // Señal con el usuario actual, cargada desde localStorage.
-  private readonly _currentUser = signal<User | null>(this.loadUser()); // señal del usuario actual
+  private readonly _currentUser = signal<User | null>(this.loadUser()); // señal del usuario actual; extra?do de frontend/src/app/core/models/user.model.ts:13
   // Señal que indica si la sesión ya se inicializó.
   private readonly _inicializado = signal(false); // señal de inicialización completada
   // Subject que avisa cuando termina la inicialización. ((S1))
@@ -156,14 +156,14 @@ export class AuthService { // clase del servicio de autenticación
         }), // cierra el catchError
         tap((res) => { // al recibir el token
           this.guardarToken(res.token); // guarda el nuevo token
-          this.session.start(); // reinicia el temporizador de sesión
+          this.session.start(); // reinicia el temporizador de sesión; extra?do de frontend/src/app/core/services/session.service.ts:34
         }), // cierra el tap
       ); // cierra el pipe
   } // cierra el método
 
   // Cierra la sesión; llamado desde app.ts:64 y auth.interceptor.ts:33.
   logout(): void { // cierra la sesión (S3)
-    this.session.clear(); // detiene los temporizadores
+    this.session.clear(); // detiene los temporizadores; extra?do de frontend/src/app/core/services/session.service.ts:53
     localStorage.removeItem(TOKEN_KEY); // borra el token
     localStorage.removeItem(USER_KEY); // borra el usuario
     this._currentUser.set(null); // limpia el usuario actual
@@ -175,7 +175,7 @@ export class AuthService { // clase del servicio de autenticación
   } // cierra el método
 
   // Actualiza el usuario actual; llamado desde perfil.component.ts:121 y mi-perfil.component.ts:76 y :97.
-  updateCurrentUser(user: User): void { // actualiza el usuario actual (S1)
+  updateCurrentUser(user: User): void { // actualiza el usuario actual; extra?do de frontend/src/app/core/models/user.model.ts:13 (S1)
     localStorage.setItem(USER_KEY, JSON.stringify(user)); // guarda el usuario en localStorage
     this._currentUser.set(user); // actualiza la señal
   } // cierra el método
@@ -198,17 +198,17 @@ export class AuthService { // clase del servicio de autenticación
     this.guardarToken(res.token); // guarda el token
     localStorage.setItem(USER_KEY, JSON.stringify(res.usuario)); // guarda el usuario en localStorage
     this._currentUser.set(res.usuario); // actualiza la señal del usuario
-    this.session.start(); // inicia el temporizador de sesión
+    this.session.start(); // inicia el temporizador de sesión; extra?do de frontend/src/app/core/services/session.service.ts:34
   } // cierra el método
 
   // Carga el usuario desde localStorage; llamado en auth.service.ts:57 y :93. (S3)
-  private loadUser(): User | null { // carga el usuario desde localStorage
+  private loadUser(): User | null { // carga el usuario desde localStorage; extra?do de frontend/src/app/core/models/user.model.ts:13
     const raw = localStorage.getItem(USER_KEY); // lee el valor crudo
     if (!raw) { // si no hay valor
       return null; // devuelve null
     } // cierra el if
     try { // intenta parsear
-      return JSON.parse(raw) as User; // devuelve el usuario parseado
+      return JSON.parse(raw) as User; // devuelve el usuario parseado; extra?do de frontend/src/app/core/models/user.model.ts:13
     } catch { // si falla el parseo
       return null; // devuelve null
     } // cierra el try

@@ -16,7 +16,7 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
   <!-- Sección de detalle. (S3) -->
   <section class="detalle"> <!-- sección detalle (S3) -->
     <!-- Botón que llama volver(). (S3) -->
-    <button mat-button type="button" class="detalle__volver" (click)="volver()"> <!-- botón volver (S3) -->
+    <button mat-button type="button" class="detalle__volver" (click)="volver()"> <!-- botón volver (S3); extra?do de frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:281 -->
       <!-- Ícono de volver. (S3) -->
       <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver (S3) -->
       <!-- Texto volver. (S3) -->
@@ -35,13 +35,13 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
     /> <!-- cierra tarjeta publicación (S3) -->
 
     <!-- Tarjeta de comentarios. (S3) -->
-    <mat-card class="comentarios" appearance="outlined"> <!-- tarjeta comentarios (S3) -->
+    <mat-card class="comentarios" appearance="outlined"> <!-- tarjeta comentarios (S3); extra?do de frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:79 -->
       <!-- Cabecera de comentarios. (S3) -->
       <mat-card-header> <!-- cabecera (S3) -->
         <!-- Título comentarios. (S3) -->
         <mat-card-title>Comentarios</mat-card-title> <!-- título (S3) -->
         <!-- Subtítulo con el total. (S3) -->
-        <mat-card-subtitle>{{ total() }} comentarios</mat-card-subtitle> <!-- subtítulo total (S3) -->
+        <mat-card-subtitle>{{ total() }} comentarios</mat-card-subtitle> <!-- subtítulo total (S3); extra?do de frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:81, frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:79 -->
       </mat-card-header> <!-- cierra cabecera (S3) -->
 
       <!-- Contenido de comentarios. (S3) -->
@@ -92,7 +92,7 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
           <!-- Lista de comentarios. (S3) -->
           <ul class="comentarios__lista"> <!-- lista comentarios (S3) -->
             <!-- Itera los comentarios. (S3) -->
-            @for (comentario of comentarios(); track comentario._id || $index) { <!-- itera comentarios (S3) -->
+            @for (comentario of comentarios(); track comentario._id || $index) { <!-- itera comentarios (S3); extra?do de frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:79 -->
               <!-- Comentario individual. (S3) -->
               <li class="comentarios__item"> <!-- item comentario (S3) -->
                 <!-- Cabecera del comentario. (S3) -->
@@ -104,7 +104,7 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
                     >{{ nombreAutor(comentario) }}</a
                   > <!-- cierra enlace perfil (S3) -->
                   <!-- Nombre de usuario del comentarista. (S3) -->
-                  <span>{{ usuarioAutor(comentario) }}</span> <!-- usuario comentarista (S3) -->
+                  <span>{{ usuarioAutor(comentario) }}</span> <!-- usuario comentarista (S3); extra?do de frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:153 -->
                   <!-- Fecha del comentario. (S3) -->
                   <span class="comentarios__fecha"> <!-- fecha comentario (S3) -->
                     {{ comentario.fecha | date: 'short' }} <!-- valor fecha (S3) -->
@@ -193,7 +193,7 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
                 <!-- Si está cargando más, muestra un spinner. (S3) -->
                 @if (cargandoMas()) {
                   <!-- Spinner de cargar más. (S3) -->
-                  <mat-spinner diameter="18" aria-label="Cargando más comentarios" /> <!-- spinner (S3) -->
+                  <mat-spinner diameter="18" aria-label="Cargando más comentarios" /> <!-- spinner (S3); extra?do de frontend/src/app/features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts:79 -->
                 <!-- Si no, muestra el texto. (S3) -->
                 } @else {
                   <!-- Texto cargar más. (S3) -->

@@ -35,13 +35,13 @@ export class JwtAuthGuard implements CanActivate { // implementa CanActivate
       const payload = normalizarPayload( // normaliza el payload verificado
         this.jwtService.verify<PayloadSinNormalizar>(token), // verifica firma y expiración con JwtService
       ); // cierra la llamada a normalizarPayload
-      const user: AuthUser = { // construye el usuario autenticado a partir del payload
+      const user: AuthUser = { // construye el usuario autenticado a partir del payload; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9
         userId: payload.uuid, // id del usuario
         nombreUsuario: payload.nombreUsuario, // nombre de usuario
         correo: payload.correo, // correo
         perfil: payload.rol, // perfil o rol
       }; // cierra el objeto user
-      (request as Request & { user: AuthUser }).user = user; // adjunta el usuario al request para que GetUser lo lea
+      (request as Request & { user: AuthUser }).user = user; // adjunta el usuario al request para que GetUser lo lea; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9
       return true; // permite el paso
     } catch { // si algo falla
       throw new UnauthorizedException('Token inválido o expirado'); // lanza 401 por token inválido o expirado

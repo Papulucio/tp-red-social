@@ -15,7 +15,7 @@ Se comunica con: guardadas.component.ts y con PublicacionCardComponent.
       <p class="feed__subtitulo">Publicaciones que guardaste para ver más tarde</p> <!-- subtítulo (S6) -->
     </div> <!-- cierra el bloque (S6) -->
     <!-- Enlace para volver al feed. (S6) -->
-    <a mat-stroked-button routerLink="/publicaciones"> <!-- enlace volver (S6) -->
+    <a mat-stroked-button routerLink="/publicaciones"> <!-- enlace volver (S6); extra?do de frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:40 -->
       <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver (S6) -->
       Volver al feed <!-- texto volver (S6) -->
     </a> <!-- cierra el enlace (S6) -->
@@ -29,9 +29,9 @@ Se comunica con: guardadas.component.ts y con PublicacionCardComponent.
     <!-- Tarjeta de estado vacío. (S6) -->
     <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía (S6) -->
       <mat-icon aria-hidden="true">bookmark_border</mat-icon> <!-- ícono vacío (S6) -->
-      <h2>No tenés publicaciones guardadas</h2> <!-- título vacío (S6) -->
-      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p> <!-- texto vacío (S6) -->
-      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a> <!-- enlace a publicaciones (S6) -->
+      <h2>No tenés publicaciones guardadas</h2> <!-- título vacío (S6); extra?do de frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:40 -->
+      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p> <!-- texto vacío (S6); extra?do de frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:40 -->
+      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a> <!-- enlace a publicaciones (S6); extra?do de frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:40 -->
     </mat-card> <!-- cierra la tarjeta vacía (S6) -->
   <!-- Si hay publicaciones, muestra la lista. (S6) -->
   } @else {
@@ -52,9 +52,9 @@ Se comunica con: guardadas.component.ts y con PublicacionCardComponent.
     @if (hasMore()) {
       <div class="feed__mas"> <!-- contenedor cargar más (S6) -->
         <!-- Botón que llama cargar(true). (S6) -->
-        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más (S6) -->
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más (S6); extra?do de frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:44, frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:58 -->
           <!-- Spinner o texto según cargandoMas(). (S6) -->
-          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto (S6) -->
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto (S6); extra?do de frontend/src/app/features/publicaciones/guardadas/guardadas.component.ts:44 -->
         </button> <!-- cierra el botón (S6) -->
       </div> <!-- cierra el contenedor (S6) -->
     }

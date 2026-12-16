@@ -8,4 +8,4 @@
 import { CreateUserDto } from '../../users/dto/create-user.dto.js';
 
 // Extiende CreateUserDto; usado en auth.controller.ts:39 y auth.service.ts:44.
-export class RegistroDto extends CreateUserDto {} // hereda validaciones y campos de CreateUserDto sin agregar nada (S1)
+export class RegistroDto extends CreateUserDto {} // hereda validaciones y campos de CreateUserDto sin agregar nada; extra?do de backend/src/users/dto/create-user.dto.ts:25 (S1)

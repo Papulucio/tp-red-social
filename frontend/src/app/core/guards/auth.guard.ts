@@ -12,7 +12,7 @@ import { AuthService } from '../services/auth.service';
 
 // Guard funcional de sesión; usado en las rutas protegidas de app.routes.ts. ((S3))
 export const authGuard: CanActivateFn = () => { // guard que exige sesión iniciada
-  const auth = inject(AuthService); // inyecta AuthService
+  const auth = inject(AuthService); // inyecta AuthService; extra?do de frontend/src/app/core/services/auth.service.ts:46
   const router = inject(Router); // inyecta Router
 
   return auth.cuandoInicializado$.pipe( // espera a que la sesión esté inicializada

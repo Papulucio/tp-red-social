@@ -11,7 +11,7 @@ import { AppModule } from './app.module.js';
 
 // Función de arranque de la aplicación. ((S1))
 async function bootstrap() { // define la función principal de arranque
-  const app = await NestFactory.create(AppModule); // crea la instancia de Nest con AppModule
+  const app = await NestFactory.create(AppModule); // crea la instancia de Nest con AppModule; extra?do de backend/src/app.module.ts:43
 
   app.enableCors({ // habilita CORS
     origin: true, // acepta cualquier origen

@@ -33,7 +33,7 @@ import { PerfilFormDialogComponent } from './perfil-form-dialog/perfil-form-dial
   selector: 'app-mi-perfil', // selector app-mi-perfil (S2)
   imports: [ // imports (S2)
     DatePipe, // pipe de fecha
-    PublicacionCardComponent, // tarjeta de publicación
+    PublicacionCardComponent, // tarjeta de publicación; extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:76
     MatCardModule, // módulo de tarjeta
     MatButtonModule, // módulo de botón
     MatIconModule, // módulo de ícono
@@ -47,22 +47,22 @@ import { PerfilFormDialogComponent } from './perfil-form-dialog/perfil-form-dial
 // Clase del componente de mi perfil.
 export class MiPerfilComponent implements OnInit { // clase del componente
   // Servicio de autenticación inyectado.
-  private readonly auth = inject(AuthService); // AuthService inyectado
+  private readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46
   // Servicio de usuarios inyectado. ((S2))
-  private readonly userService = inject(UserService); // UserService inyectado
+  private readonly userService = inject(UserService); // UserService inyectado; extra?do de frontend/src/app/core/services/user.service.ts:24
   // Servicio de publicaciones inyectado.
-  private readonly postService = inject(PostService); // PostService inyectado
+  private readonly postService = inject(PostService); // PostService inyectado; extra?do de frontend/src/app/core/services/post.service.ts:55
   // Servicio de diálogos inyectado.
   private readonly dialog = inject(MatDialog); // MatDialog inyectado
   // Servicio de notificaciones inyectado. ((S2))
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Usuario actual; usado en la plantilla.
   readonly usuario = this.auth.currentUser; // expone el usuario actual (S2)
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S2)
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen; extra?do de frontend/src/app/core/utils/asset-url.ts:11 (S2)
   // Publicaciones del usuario; usadas en la plantilla.
-  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones (S2)
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones; extra?do de frontend/src/app/core/models/post.model.ts:32 (S2)
   // Señal de carga; usada en la plantilla.
   readonly cargando = signal(true); // señal de carga (S2)
 
@@ -73,8 +73,8 @@ export class MiPerfilComponent implements OnInit { // clase del componente
       return; // sale del método
     } // cierra el if
 
-    this.userService.obtenerPerfil(usuario._id).subscribe({ // trae el perfil y se suscribe
-      next: (respuesta) => this.auth.updateCurrentUser(respuesta.usuario), // actualiza el usuario con los datos frescos
+    this.userService.obtenerPerfil(usuario._id).subscribe({ // trae el perfil y se suscribe; extra?do de frontend/src/app/core/services/user.service.ts:43
+      next: (respuesta) => this.auth.updateCurrentUser(respuesta.usuario), // actualiza el usuario con los datos frescos; extra?do de frontend/src/app/core/services/auth.service.ts:178
       error: () => undefined, // ignora errores
     }); // cierra la suscripción
 
@@ -97,7 +97,7 @@ export class MiPerfilComponent implements OnInit { // clase del componente
         }, // cierra el next
         error: (error: unknown) => { // si hay error
           this.cargando.set(false); // quita el estado de carga
-          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }, // cierra el error
       }); // cierra la suscripción
   } // cierra el método
@@ -109,23 +109,23 @@ export class MiPerfilComponent implements OnInit { // clase del componente
       return; // sale del método
     } // cierra el if
     this.dialog // abre el diálogo
-      .open(PerfilFormDialogComponent, { // usa el diálogo de edición de perfil
+      .open(PerfilFormDialogComponent, { // usa el diálogo de edición de perfil; extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:51
         data: usuario, // pasa el usuario como dato
         width: '560px', // ancho del diálogo
         maxWidth: '95vw', // ancho máximo
         autoFocus: false, // sin autofocus
       }) // cierra la configuración
       .afterClosed() // espera el cierre
-      .subscribe((actualizado?: User) => { // se suscribe al resultado
+      .subscribe((actualizado?: User) => { // se suscribe al resultado; extra?do de frontend/src/app/core/models/user.model.ts:13
         if (actualizado) { // si hubo cambios
-          this.auth.updateCurrentUser(actualizado); // actualiza el usuario actual
-          this.notificacion.success('Perfil actualizado'); // notifica éxito
+          this.auth.updateCurrentUser(actualizado); // actualiza el usuario actual; extra?do de frontend/src/app/core/services/auth.service.ts:178
+          this.notificacion.success('Perfil actualizado'); // notifica éxito; extra?do de frontend/src/app/core/services/notification.service.ts:19
         } // cierra el if
       }); // cierra la suscripción
   } // cierra el método
 
   // Actualiza una publicación de la lista; usado por los eventos de PublicacionCardComponent.
-  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada (S2)
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada; extra?do de frontend/src/app/core/models/post.model.ts:32 (S2)
     this.publicaciones.update((lista) => // actualiza la lista
       lista.map((p) => (p._id === publicacion._id ? publicacion : p)), // reemplaza el elemento por id
     ); // cierra el update

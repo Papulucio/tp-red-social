@@ -14,12 +14,12 @@ import { Perfil, User, UserDocument } from '../users/schemas/user.schema.js';
 
 // Función que crea o promueve al administrador; se ejecuta al correr el script.
 async function seedAdmin(): Promise<void> { // define la función de seed (S4)
-  const app = await NestFactory.createApplicationContext(AppModule, { // crea un contexto de aplicación Nest
+  const app = await NestFactory.createApplicationContext(AppModule, { // crea un contexto de aplicación Nest; extra?do de backend/src/app.module.ts:43
     logger: false, // desactiva los logs de Nest
   }); // cierra las opciones del contexto
 
   try { // inicia el bloque try
-    const userModel = app.get<Model<UserDocument>>(getModelToken(User.name)); // obtiene el modelo User del contenedor
+    const userModel = app.get<Model<UserDocument>>(getModelToken(User.name)); // obtiene el modelo User del contenedor; extra?do de backend/src/users/schemas/user.schema.ts:33, backend/src/users/schemas/user.schema.ts:14
 
     const nombre = process.env.ADMIN_NOMBRE ?? 'Administrador'; // nombre desde entorno o por defecto
     const apellido = process.env.ADMIN_APELLIDO ?? 'Red Social'; // apellido desde entorno o por defecto
@@ -34,7 +34,7 @@ async function seedAdmin(): Promise<void> { // define la función de seed (S4)
     }); // cierra el filtro
 
     if (existente) { // si ya existe
-      existente.perfil = Perfil.ADMINISTRADOR; // lo promueve a administrador
+      existente.perfil = Perfil.ADMINISTRADOR; // lo promueve a administrador; extra?do de backend/src/users/schemas/user.schema.ts:17
       await existente.save(); // guarda el cambio
       console.log( // imprime el resultado
         `Usuario promovido a administrador: ${existente.correo} (usuario: ${existente.nombreUsuario})`, // mensaje con correo y usuario
@@ -50,7 +50,7 @@ async function seedAdmin(): Promise<void> { // define la función de seed (S4)
         fechaNacimiento: new Date('1990-01-01'), // fecha de nacimiento fija
         descripcion: 'Cuenta de administrador', // descripción de la cuenta
         imagenPerfil: '', // sin imagen de perfil
-        perfil: Perfil.ADMINISTRADOR, // perfil administrador
+        perfil: Perfil.ADMINISTRADOR, // perfil administrador; extra?do de backend/src/users/schemas/user.schema.ts:17
       }); // cierra el objeto de creación
       console.log( // imprime el resultado
         `Administrador creado -> correo: ${correo} | usuario: ${nombreUsuario} | contraseña: ${password}`, // mensaje con credenciales

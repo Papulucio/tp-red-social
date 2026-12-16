@@ -5,13 +5,13 @@ Vinculación TS: usa form, identificador, password, ocultarPassword(), cargando(
 Se comunica con: login.component.ts y AuthService.login.
 -->
 <!-- Contenedor de la página de login. (S1) -->
-<div class="auth-page"> <!-- página de login (S1) -->
+<div class="auth-page"> <!-- página de login (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:49 -->
   <!-- Tarjeta del formulario. (S1) -->
-  <mat-card class="auth-card" appearance="outlined"> <!-- tarjeta del formulario (S1) -->
+  <mat-card class="auth-card" appearance="outlined"> <!-- tarjeta del formulario (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:49 -->
     <!-- Cabecera de la tarjeta. (S1) -->
-    <mat-card-header class="auth-card__header"> <!-- cabecera (S1) -->
+    <mat-card-header class="auth-card__header"> <!-- cabecera (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:49 -->
       <!-- Logo de la app. (S1) -->
-      <div class="auth-card__logo" aria-hidden="true"> <!-- logo (S1) -->
+      <div class="auth-card__logo" aria-hidden="true"> <!-- logo (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:49 -->
         <mat-icon>hub</mat-icon> <!-- ícono de la app (S1) -->
       </div> <!-- cierra logo (S1) -->
       <!-- Título de la tarjeta. (S1) -->
@@ -23,9 +23,9 @@ Se comunica con: login.component.ts y AuthService.login.
     <!-- Contenido con el formulario. (S1) -->
     <mat-card-content> <!-- abre contenido (S1) -->
       <!-- Formulario reactivo; envía con enviar(). (S1) -->
-      <form [formGroup]="form" (ngSubmit)="enviar()" class="auth-form" novalidate> <!-- formulario (S1) -->
+      <form [formGroup]="form" (ngSubmit)="enviar()" class="auth-form" novalidate> <!-- formulario (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:77, frontend/src/app/features/auth/login/login.component.ts:49 -->
         <!-- Campo identificador. (S1) -->
-        <mat-form-field appearance="outline"> <!-- campo identificador (S1) -->
+        <mat-form-field appearance="outline"> <!-- campo identificador (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:61 -->
           <mat-label>Correo o nombre de usuario</mat-label> <!-- etiqueta (S1) -->
           <mat-icon matPrefix aria-hidden="true">person</mat-icon> <!-- ícono (S1) -->
           <!-- Entrada enlazada al control identificador. (S1) -->
@@ -37,12 +37,12 @@ Se comunica con: login.component.ts y AuthService.login.
           /> <!-- cierra input (S1) -->
           <!-- Error si el identificador es obligatorio. (S1) -->
           @if (identificador.touched && identificador.hasError('required')) {
-            <mat-error>Este campo es obligatorio</mat-error> <!-- error obligatorio (S1) -->
+            <mat-error>Este campo es obligatorio</mat-error> <!-- error obligatorio (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:91 -->
           }
-        </mat-form-field> <!-- cierra campo (S1) -->
+        </mat-form-field> <!-- cierra campo (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:61 -->
 
         <!-- Campo contraseña. (S1) -->
-        <mat-form-field appearance="outline"> <!-- campo contraseña (S1) -->
+        <mat-form-field appearance="outline"> <!-- campo contraseña (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:61 -->
           <mat-label>Contraseña</mat-label> <!-- etiqueta (S1) -->
           <mat-icon matPrefix aria-hidden="true">lock</mat-icon> <!-- ícono (S1) -->
           <!-- Entrada enlazada a password; alterna el tipo según ocultarPassword(). (S1) -->
@@ -61,7 +61,7 @@ Se comunica con: login.component.ts y AuthService.login.
             [attr.aria-label]="ocultarPassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
           > <!-- cierra botón visibilidad (S1) -->
             <!-- Ícono de visibilidad. (S1) -->
-            <mat-icon aria-hidden="true">{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S1) -->
+            <mat-icon aria-hidden="true">{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:58 -->
           </button> <!-- cierra botón (S1) -->
           <!-- Errores de validación de la contraseña. (S1) -->
           @if (password.touched && password.hasError('required')) {
@@ -76,7 +76,7 @@ Se comunica con: login.component.ts y AuthService.login.
           @if (password.touched && password.hasError('numero')) {
             <mat-error>Debe incluir al menos 1 número</mat-error>
           }
-        </mat-form-field> <!-- cierra campo contraseña (S1) -->
+        </mat-form-field> <!-- cierra campo contraseña (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:61 -->
 
         <!-- Botón de envío. (S1) -->
         <button
@@ -93,11 +93,11 @@ Se comunica con: login.component.ts y AuthService.login.
             Ingresar
           }
         </button> <!-- cierra botón enviar (S1) -->
-      </form> <!-- cierra formulario (S1) -->
+      </form> <!-- cierra formulario (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:61 -->
     </mat-card-content> <!-- cierra contenido (S1) -->
 
     <!-- Pie de la tarjeta con enlace a registro. (S1) -->
-    <mat-card-footer class="auth-card__footer"> <!-- pie de tarjeta (S1) -->
+    <mat-card-footer class="auth-card__footer"> <!-- pie de tarjeta (S1); extra?do de frontend/src/app/features/auth/login/login.component.ts:49 -->
       <span>¿No tenés cuenta?</span> <!-- texto sin cuenta (S1) -->
       <a mat-button color="primary" routerLink="/registro">Registrate</a> <!-- enlace registro (S1) -->
     </mat-card-footer> <!-- cierra pie (S1) -->

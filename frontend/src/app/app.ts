@@ -41,27 +41,27 @@ import { SplashComponent } from './shared/splash/splash.component';
     MatMenuModule, // módulo de menú
     MatDividerModule, // módulo de separadores
     MatChipsModule, // módulo de chips
-    SplashComponent, // componente de splash
-    SoloAdminDirective, // directiva de solo administrador
+    SplashComponent, // componente de splash; extra?do de frontend/src/app/shared/splash/splash.component.ts:18
+    SoloAdminDirective, // directiva de solo administrador; extra?do de frontend/src/app/shared/directives/solo-admin.directive.ts:22
   ], // cierra el arreglo de imports
   templateUrl: './app.html', // plantilla externa (S1)
   styleUrl: './app.css', // estilos externos (S1)
 }) // cierra el decorador
 // Clase raíz de la aplicación; arrancada en main.ts:13.
 export class App { // clase raíz
-  readonly auth = inject(AuthService); // servicio de autenticación expuesto a la plantilla (S1)
-  readonly urlImagen = urlImagen; // utilidad para construir urls de imagen (S1)
+  readonly auth = inject(AuthService); // servicio de autenticación expuesto a la plantilla; extra?do de frontend/src/app/core/services/auth.service.ts:46 (S1)
+  readonly urlImagen = urlImagen; // utilidad para construir urls de imagen; extra?do de frontend/src/app/core/utils/asset-url.ts:11 (S1)
   private readonly router = inject(Router); // router inyectado
 
   // Constructor que activa la expiración de sesión e inicializa la autenticación.
   constructor() { // constructor
-    inject(SessionExpiryService); // instancia el servicio que vigila la expiración
-    this.auth.inicializar(); // inicializa la sesión existente
+    inject(SessionExpiryService); // instancia el servicio que vigila la expiración; extra?do de frontend/src/app/core/services/session-expiry.service.ts:17
+    this.auth.inicializar(); // inicializa la sesión existente; extra?do de frontend/src/app/core/services/auth.service.ts:104
   } // cierra el constructor
 
   // Cierra la sesi?n; se invoca desde app.html:98.
   cerrarSesion(): void { // método para cerrar sesión (S3)
-    this.auth.logout(); // elimina la sesión
+    this.auth.logout(); // elimina la sesión; extra?do de frontend/src/app/core/services/auth.service.ts:165
     void this.router.navigate(['/login']); // navega al login
   } // cierra el método
 } // cierra la clase

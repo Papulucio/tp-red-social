@@ -36,7 +36,7 @@ Se comunica con: app.ts (App), rutas de app.routes.ts, SplashComponent (splash.c
         <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartidos (S1) -->
         <span class="nav-label">Compartidos</span> <!-- texto compartidos (S1) -->
       </a> <!-- cierra enlace (S1) -->
-      <a mat-button [routerLink]="['/perfil', auth.currentUser()!._id]" routerLinkActive="activo"> <!-- enlace mi perfil (S1) -->
+      <a mat-button [routerLink]="['/perfil', auth.currentUser()!._id]" routerLinkActive="activo"> <!-- enlace mi perfil (S1); extra?do de frontend/src/app/app.ts:52 -->
         <mat-icon aria-hidden="true">person</mat-icon> <!-- ícono mi perfil (S1) -->
         <span class="nav-label">Mi perfil</span> <!-- texto mi perfil (S1) -->
       </a> <!-- cierra enlace (S1) -->
@@ -76,8 +76,8 @@ Se comunica con: app.ts (App), rutas de app.routes.ts, SplashComponent (splash.c
     <!-- Menú desplegable del usuario. (S1) -->
     <mat-menu #menuUsuario="matMenu"> <!-- abre menú usuario (S1) -->
       <div class="menu-usuario__cabecera"> <!-- cabecera del menú (S1) -->
-        <strong>{{ auth.currentUser()?.nombre }} {{ auth.currentUser()?.apellido }}</strong> <!-- nombre completo (S1) -->
-        <span>&#64;{{ auth.currentUser()?.nombreUsuario }}</span> <!-- alias con @ (S1) -->
+        <strong>{{ auth.currentUser()?.nombre }} {{ auth.currentUser()?.apellido }}</strong> <!-- nombre completo (S1); extra?do de frontend/src/app/app.ts:52 -->
+        <span>&#64;{{ auth.currentUser()?.nombreUsuario }}</span> <!-- alias con @ (S1); extra?do de frontend/src/app/app.ts:52 -->
         <!-- Chip de administrador si corresponde. (S1) -->
         @if (auth.currentUser()?.perfil === 'administrador') {
           <mat-chip-set class="menu-usuario__rol"> <!-- conjunto de chips (S1) -->
@@ -90,12 +90,12 @@ Se comunica con: app.ts (App), rutas de app.routes.ts, SplashComponent (splash.c
       </div> <!-- cierra cabecera menú (S1) -->
       <mat-divider></mat-divider> <!-- separador (S1) -->
       <!-- Opción Mi perfil. (S1) -->
-      <button mat-menu-item [routerLink]="['/perfil', auth.currentUser()!._id]"> <!-- opción mi perfil (S1) -->
+      <button mat-menu-item [routerLink]="['/perfil', auth.currentUser()!._id]"> <!-- opción mi perfil (S1); extra?do de frontend/src/app/app.ts:52 -->
         <mat-icon aria-hidden="true">person</mat-icon> <!-- ícono mi perfil (S1) -->
         <span>Mi perfil</span> <!-- texto mi perfil (S1) -->
       </button> <!-- cierra opción (S1) -->
       <!-- Opción cerrar sesión. (S1) -->
-      <button mat-menu-item (click)="cerrarSesion()"> <!-- opción cerrar sesión (S1) -->
+      <button mat-menu-item (click)="cerrarSesion()"> <!-- opción cerrar sesión (S1); extra?do de frontend/src/app/app.ts:63 -->
         <mat-icon aria-hidden="true">logout</mat-icon> <!-- ícono salir (S1) -->
         <span>Cerrar sesión</span> <!-- texto cerrar sesión (S1) -->
       </button> <!-- cierra opción (S1) -->
@@ -111,7 +111,7 @@ Se comunica con: app.ts (App), rutas de app.routes.ts, SplashComponent (splash.c
 
 <!-- Contenedor principal de las vistas. (S1) -->
 <main class="app-main"> <!-- contenedor principal (S1) -->
-  <router-outlet /> <!-- salida de rutas (S1) -->
+  <router-outlet /> <!-- salida de rutas (S1); extra?do de frontend/src/app/app.ts:54 -->
 </main> <!-- cierra contenedor (S1) -->
 <!-- Mientras verifica la sesión, muestra el splash. (S1) -->
 } @else {

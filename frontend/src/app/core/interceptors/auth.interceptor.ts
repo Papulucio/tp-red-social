@@ -16,7 +16,7 @@ import { AuthService } from '../services/auth.service';
 
 // Interceptor HTTP de autenticación; registrado en app.config.ts:25. ((S3))
 export const authInterceptor: HttpInterceptorFn = (req, next) => { // interceptor funcional de autenticación
-  const auth = inject(AuthService); // inyecta AuthService
+  const auth = inject(AuthService); // inyecta AuthService; extra?do de frontend/src/app/core/services/auth.service.ts:46
   const router = inject(Router); // inyecta Router
 
   const token = auth.getToken(); // obtiene el token guardado

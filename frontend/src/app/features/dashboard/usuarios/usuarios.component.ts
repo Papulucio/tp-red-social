@@ -56,9 +56,9 @@ import { urlImagen } from '../../../core/utils/asset-url';
     MatChipsModule, // módulo de chips
     MatTooltipModule, // módulo de tooltip
     RouterLink, // enlace de router
-    EstadoUsuarioPipe, // pipe de estado de usuario
-    ResaltarEstadoDirective, // directiva de resaltado
-    ImagenFallbackDirective, // directiva de imagen fallback
+    EstadoUsuarioPipe, // pipe de estado de usuario; extra?do de frontend/src/app/shared/pipes/estado-usuario.pipe.ts:15
+    ResaltarEstadoDirective, // directiva de resaltado; extra?do de frontend/src/app/shared/directives/resaltar-estado.directive.ts:17
+    ImagenFallbackDirective, // directiva de imagen fallback; extra?do de frontend/src/app/shared/directives/imagen-fallback.directive.ts:16
   ], // cierra los imports
   templateUrl: './usuarios.component.html', // plantilla externa (S4)
   styleUrl: './usuarios.component.css', // estilos externos (S4)
@@ -68,14 +68,14 @@ export class UsuariosComponent implements OnInit { // clase del componente
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
   // Servicio de usuarios inyectado. ((S4))
-  private readonly userService = inject(UserService); // UserService inyectado
+  private readonly userService = inject(UserService); // UserService inyectado; extra?do de frontend/src/app/core/services/user.service.ts:24
   // Servicio de notificaciones inyectado.
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
   // Servicio de confirmación inyectado.
-  private readonly confirmService = inject(ConfirmService); // ConfirmService inyectado
+  private readonly confirmService = inject(ConfirmService); // ConfirmService inyectado; extra?do de frontend/src/app/shared/confirm-dialog/confirm.service.ts:18
 
   // Lista de usuarios; usada en la plantilla.
-  readonly usuarios = signal<User[]>([]); // señal con los usuarios (S4)
+  readonly usuarios = signal<User[]>([]); // señal con los usuarios; extra?do de frontend/src/app/core/models/user.model.ts:13 (S4)
   // Señal de carga; usada en la plantilla.
   readonly cargando = signal(true); // señal de carga (S4)
   // Señal de guardado; usada en la plantilla.
@@ -89,7 +89,7 @@ export class UsuariosComponent implements OnInit { // clase del componente
   // Columnas de la tabla; usadas en la plantilla.
   readonly columnas = ['usuario', 'correo', 'perfil', 'estado', 'acciones']; // columnas de la tabla (S4)
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S4)
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen; extra?do de frontend/src/app/core/utils/asset-url.ts:11 (S4)
 
   // Archivo de imagen seleccionado.
   private archivo: File | null = null; // archivo seleccionado
@@ -108,7 +108,7 @@ export class UsuariosComponent implements OnInit { // clase del componente
       repetirPassword: ['', [Validators.required]], // repetición requerida
       fechaNacimiento: ['', [Validators.required]], // fecha de nacimiento requerida
       descripcion: ['', [Validators.maxLength(200)]], // descripción con máximo
-      perfil: ['usuario' as Perfil, [Validators.required]], // perfil por defecto usuario
+      perfil: ['usuario' as Perfil, [Validators.required]], // perfil por defecto usuario; extra?do de frontend/src/app/core/models/user.model.ts:10
     }, // cierra el grupo
     { validators: passwordsCoinciden }, // validador de coincidencia
   ); // cierra el formulario
@@ -121,14 +121,14 @@ export class UsuariosComponent implements OnInit { // clase del componente
   // Carga la lista de usuarios; se invoca desde ngOnInit y la plantilla.
   cargar(): void { // método que carga la lista (S4)
     this.cargando.set(true); // activa el estado de carga
-    this.userService.listar().subscribe({ // pide la lista y se suscribe
+    this.userService.listar().subscribe({ // pide la lista y se suscribe; extra?do de frontend/src/app/core/services/user.service.ts:29
       next: (usuarios) => { // al responder
         this.usuarios.set(usuarios); // setea la lista
         this.cargando.set(false); // quita el estado de carga
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método
@@ -185,7 +185,7 @@ export class UsuariosComponent implements OnInit { // clase del componente
     formData.append('perfil', v.perfil); // agrega perfil
     if (this.archivo) formData.append('imagenPerfil', this.archivo); // agrega imagen si existe
 
-    this.userService.crear(formData).subscribe({ // crea el usuario y se suscribe
+    this.userService.crear(formData).subscribe({ // crea el usuario y se suscribe; extra?do de frontend/src/app/core/services/user.service.ts:48
       next: (usuario) => { // al responder
         this.guardando.set(false); // quita el estado de guardado
         this.usuarios.update((lista) => [usuario, ...lista]); // agrega el usuario al inicio de la lista
@@ -202,17 +202,17 @@ export class UsuariosComponent implements OnInit { // clase del componente
         }); // cierra el reset
         this.archivo = null; // limpia el archivo
         this.previsualizacion.set(null); // limpia la vista previa
-        this.notificacion.success('Usuario creado correctamente'); // notifica éxito
+        this.notificacion.success('Usuario creado correctamente'); // notifica éxito; extra?do de frontend/src/app/core/services/notification.service.ts:19
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.guardando.set(false); // quita el estado de guardado
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método
 
   // Habilita o deshabilita un usuario; se invoca desde la plantilla.
-  cambiarEstado(usuario: User): void { // método que cambia el estado del usuario (S4)
+  cambiarEstado(usuario: User): void { // método que cambia el estado del usuario; extra?do de frontend/src/app/core/models/user.model.ts:13 (S4)
     const activo = usuario.activo !== false; // determina si está activo
     const accion = activo ? 'deshabilitar' : 'habilitar'; // define la acción
     this.confirmService // usa el servicio de confirmación
@@ -225,19 +225,19 @@ export class UsuariosComponent implements OnInit { // clase del componente
       .subscribe((confirmado) => { // se suscribe a la respuesta
         if (!confirmado) return; // si no confirma, sale
         const peticion = activo // arma la petición
-          ? this.userService.deshabilitar(usuario._id) // deshabilita si estaba activo
-          : this.userService.habilitar(usuario._id); // habilita si estaba inactivo
+          ? this.userService.deshabilitar(usuario._id) // deshabilita si estaba activo; extra?do de frontend/src/app/core/services/user.service.ts:58
+          : this.userService.habilitar(usuario._id); // habilita si estaba inactivo; extra?do de frontend/src/app/core/services/user.service.ts:63
         peticion.subscribe({ // se suscribe a la petición
           next: (actualizado) => { // al responder
             this.usuarios.update((lista) => // actualiza la lista
               lista.map((u) => (u._id === actualizado._id ? actualizado : u)), // reemplaza el usuario por el actualizado
             ); // cierra el update
-            this.notificacion.success( // notifica el resultado
+            this.notificacion.success( // notifica el resultado; extra?do de frontend/src/app/core/services/notification.service.ts:19
               activo ? 'Usuario deshabilitado' : 'Usuario habilitado', // mensaje según la acción
             ); // cierra el mensaje
           }, // cierra el next
           error: (error: unknown) => // si hay error
-            this.notificacion.error(extraerMensajeError(error)), // muestra el error
+            this.notificacion.error(extraerMensajeError(error)), // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }); // cierra el error
       }); // cierra la suscripción del diálogo
   } // cierra el método

@@ -28,7 +28,7 @@ import {
 // Clase del servicio de estadísticas; inyectado en estadisticas.component.ts:45.
 export class StatsService { // clase del servicio de estadísticas
   private readonly http = inject(HttpClient); // cliente HTTP inyectado ((S4))
-  private readonly apiUrl = `${environment.apiUrl}/estadisticas`; // url base /estadisticas
+  private readonly apiUrl = `${environment.apiUrl}/estadisticas`; // url base /estadisticas; extra?do de frontend/src/environments/environment.ts:9
 
   // Publicaciones por usuario; disponible, no se invoca en la UI actual.
   publicacionesPorUsuario(query: StatsQuery): Observable<PublicacionesPorUsuarioStat[]> { // publicaciones por usuario (S4)

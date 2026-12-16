@@ -50,7 +50,7 @@ import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.c
     MatInputModule, // módulo de input
     MatProgressSpinnerModule, // módulo de spinner
     RouterLink, // enlace de router
-    PublicacionCardComponent, // tarjeta de publicación
+    PublicacionCardComponent, // tarjeta de publicación; extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:76
   ], // cierra los imports
   templateUrl: './publicacion-detalle.component.html', // plantilla externa (S3)
   styleUrl: './publicacion-detalle.component.css', // estilos externos (S3)
@@ -62,11 +62,11 @@ export class PublicacionDetalleComponent { // clase del componente
   // Router inyectado. ((S3))
   private readonly router = inject(Router); // Router inyectado
   // Servicio de publicaciones inyectado.
-  private readonly postService = inject(PostService); // PostService inyectado
+  private readonly postService = inject(PostService); // PostService inyectado; extra?do de frontend/src/app/core/services/post.service.ts:55
   // Servicio de notificaciones inyectado.
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado (S3)
+  readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46 (S3)
 
   // Límite de comentarios por página.
   private readonly limite = 5; // límite de comentarios
@@ -74,9 +74,9 @@ export class PublicacionDetalleComponent { // clase del componente
   private publicacionId = ''; // id de la publicación
 
   // Publicación cargada; usada en la plantilla.
-  readonly post = signal<Post | null>(null); // señal de la publicación (S3)
+  readonly post = signal<Post | null>(null); // señal de la publicación; extra?do de frontend/src/app/core/models/post.model.ts:32 (S3)
   // Comentarios cargados; usados en la plantilla.
-  readonly comentarios = signal<Comentario[]>([]); // señal de comentarios (S3)
+  readonly comentarios = signal<Comentario[]>([]); // señal de comentarios; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
   // Total de comentarios; usado en la plantilla.
   readonly total = signal(0); // señal del total (S3)
   // Desplazamiento actual.
@@ -107,8 +107,8 @@ export class PublicacionDetalleComponent { // clase del componente
           this.publicacionId = params.get('id') ?? ''; // guarda el id de la publicación
           this.cargando.set(true); // activa el estado de carga
           return forkJoin({ // lanza ambas peticiones en paralelo
-            post: this.postService.obtener(this.publicacionId), // pide la publicación
-            comentarios: this.postService.listarComentarios(this.publicacionId, { // pide los comentarios
+            post: this.postService.obtener(this.publicacionId), // pide la publicación; extra?do de frontend/src/app/core/services/post.service.ts:99
+            comentarios: this.postService.listarComentarios(this.publicacionId, { // pide los comentarios; extra?do de frontend/src/app/core/services/post.service.ts:156
               offset: 0, // desde el inicio
               limit: this.limite, // con el límite
             }), // cierra los parámetros
@@ -126,13 +126,13 @@ export class PublicacionDetalleComponent { // clase del componente
         }, // cierra el next
         error: (error: unknown) => { // si hay error
           this.cargando.set(false); // quita el estado de carga
-          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }, // cierra el error
       }); // cierra la suscripción
   } // cierra el constructor
 
   // Devuelve el nombre del autor de un comentario; usado en la plantilla.
-  nombreAutor(comentario: Comentario): string { // nombre del autor de un comentario (S3)
+  nombreAutor(comentario: Comentario): string { // nombre del autor de un comentario; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
     if (typeof comentario.autor === 'string') { // si es solo id
       return 'Usuario'; // devuelve genérico
     } // cierra el if
@@ -143,14 +143,14 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Devuelve el id del comentarista; usado en la plantilla.
-  idComentarista(comentario: Comentario): string { // id del comentarista (S3)
+  idComentarista(comentario: Comentario): string { // id del comentarista; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
     return typeof comentario.autor === 'string' // si el autor es un id
       ? comentario.autor // lo devuelve
       : comentario.autor._id; // si no, toma su _id
   } // cierra el método
 
   // Devuelve el usuario del comentarista; usado en la plantilla.
-  usuarioAutor(comentario: Comentario): string { // usuario del comentarista (S3)
+  usuarioAutor(comentario: Comentario): string { // usuario del comentarista; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
     if (typeof comentario.autor === 'string') { // si es solo id
       return ''; // devuelve vacío
     } // cierra el if
@@ -158,8 +158,8 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Indica si puede editar el comentario; usado en la plantilla.
-  puedeEditar(comentario: Comentario): boolean { // indica si puede editar (S3)
-    const usuario = this.auth.currentUser(); // lee el usuario actual
+  puedeEditar(comentario: Comentario): boolean { // indica si puede editar; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
+    const usuario = this.auth.currentUser(); // lee el usuario actual; extra?do de frontend/src/app/core/services/auth.service.ts:64
     if (!usuario) { // si no hay usuario
       return false; // no puede editar
     } // cierra el if
@@ -195,7 +195,7 @@ export class PublicacionDetalleComponent { // clase del componente
         }, // cierra el next
         error: (error: unknown) => { // si hay error
           this.cargandoMas.set(false); // quita la carga de más
-          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }, // cierra el error
       }); // cierra la suscripción
   } // cierra el método
@@ -208,7 +208,7 @@ export class PublicacionDetalleComponent { // clase del componente
     } // cierra el if
 
     this.enviando.set(true); // marca envío en curso
-    this.postService.comentar(this.publicacionId, texto).subscribe({ // comenta y se suscribe
+    this.postService.comentar(this.publicacionId, texto).subscribe({ // comenta y se suscribe; extra?do de frontend/src/app/core/services/post.service.ts:183
       next: (comentario) => { // al responder
         this.comentarios.update((actuales) => [comentario, ...actuales]); // agrega el comentario al inicio
         this.total.update((valor) => valor + 1); // incrementa el total
@@ -216,17 +216,17 @@ export class PublicacionDetalleComponent { // clase del componente
         this.hasMore.set(this.offset() < this.total()); // recalcula si hay más
         this.nuevoComentario.set(''); // limpia el campo
         this.enviando.set(false); // quita el envío en curso
-        this.notificacion.success('Comentario agregado'); // notifica éxito
+        this.notificacion.success('Comentario agregado'); // notifica éxito; extra?do de frontend/src/app/core/models/post.model.ts:23
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.enviando.set(false); // quita el envío en curso
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método
 
   // Inicia la edición de un comentario; se invoca desde la plantilla.
-  empezarEdicion(comentario: Comentario): void { // inicia la edición (S3)
+  empezarEdicion(comentario: Comentario): void { // inicia la edición; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
     this.editandoId.set(comentario._id); // guarda el id en edición
     this.textoEdicion.set(comentario.texto); // copia el texto actual
   } // cierra el método
@@ -238,7 +238,7 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Guarda la edición de un comentario; se invoca desde la plantilla.
-  guardarEdicion(comentario: Comentario): void { // guarda la edición (S3)
+  guardarEdicion(comentario: Comentario): void { // guarda la edición; extra?do de frontend/src/app/core/models/post.model.ts:23 (S3)
     const texto = this.textoEdicion().trim(); // toma el texto sin espacios
     const publicacion = this.post(); // lee la publicación
     if ( // si falta algo
@@ -263,17 +263,17 @@ export class PublicacionDetalleComponent { // clase del componente
           this.editandoId.set(null); // cierra el update
           this.textoEdicion.set(''); // sale del modo edición
           this.guardandoEdicion.set(false); // limpia el texto
-          this.notificacion.success('Comentario actualizado'); // quita el guardado en curso
+          this.notificacion.success('Comentario actualizado'); // quita el guardado en curso; extra?do de frontend/src/app/core/models/post.model.ts:23
         }, // notifica éxito
         error: (error: unknown) => { // cierra el next
           this.guardandoEdicion.set(false); // si hay error
-          this.notificacion.error(extraerMensajeError(error)); // quita el guardado en curso
+          this.notificacion.error(extraerMensajeError(error)); // quita el guardado en curso; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }, // muestra el error
       }); // cierra el error
   } // cierra la suscripción
  // cierra el método
   // Actualiza la publicación desde la tarjeta.
-  actualizarPost(post: Post): void { // actualiza la publicación (S3)
+  actualizarPost(post: Post): void { // actualiza la publicación; extra?do de frontend/src/app/core/models/post.model.ts:32 (S3)
     this.post.set(post); // setea la publicación
   } // cierra el método
 

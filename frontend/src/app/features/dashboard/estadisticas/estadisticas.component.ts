@@ -43,11 +43,11 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 // Clase del componente de estadísticas; cargado por la ruta /dashboard/estadisticas (app.routes.ts:89).
 export class EstadisticasComponent implements OnInit { // clase del componente
   // Servicio de estadísticas inyectado.
-  private readonly statsService = inject(StatsService); // StatsService inyectado
+  private readonly statsService = inject(StatsService); // StatsService inyectado; extra?do de frontend/src/app/core/services/stats.service.ts:29
   // Servicio de notificaciones inyectado. (S4)
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado (S4)
+  readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46 (S4)
 
   // Se?al de carga; usada en estadisticas.component.html:35,43.
   readonly cargando = signal(true); // señal de carga (S4)
@@ -116,24 +116,24 @@ export class EstadisticasComponent implements OnInit { // clase del componente
     this.cargando.set(true); // activa el estado de carga
     const query = { fechaInicio: this.fechaInicio(), fechaFin: this.fechaFin() }; // arma el rango de fechas
 
-    if (!this.auth.isAdmin()) { // si el usuario no es administrador
-      this.statsService.visitasMiPerfil(query).subscribe({ // pide las visitas a su propio perfil
+    if (!this.auth.isAdmin()) { // si el usuario no es administrador; extra?do de frontend/src/app/core/services/auth.service.ts:68
+      this.statsService.visitasMiPerfil(query).subscribe({ // pide las visitas a su propio perfil; extra?do de frontend/src/app/core/services/stats.service.ts:66
         next: (visitas) => { // al responder
           this.visitasData.set(this.datosPorFecha(visitas, 'Visitas', '#7e57c2')); // setea los datos de visitas
           this.cargando.set(false); // quita el estado de carga
         }, // cierra el next
         error: (error: unknown) => { // si hay error
           this.cargando.set(false); // quita el estado de carga
-          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }, // cierra el error
       }); // cierra la suscripción
       return; // sale del método
     } // cierra el if de admin
 
     forkJoin({ // pide ingresos, visitas y me gusta en paralelo
-      ingresos: this.statsService.ingresosPorUsuario(query), // ingresos por usuario
-      visitas: this.statsService.visitasMiPerfil(query), // visitas al perfil
-      likes: this.statsService.meGustaPorDia(query), // me gusta por día
+      ingresos: this.statsService.ingresosPorUsuario(query), // ingresos por usuario; extra?do de frontend/src/app/core/services/stats.service.ts:58
+      visitas: this.statsService.visitasMiPerfil(query), // visitas al perfil; extra?do de frontend/src/app/core/services/stats.service.ts:66
+      likes: this.statsService.meGustaPorDia(query), // me gusta por día; extra?do de frontend/src/app/core/services/stats.service.ts:74
     }).subscribe({ // se suscribe al conjunto
       next: ({ ingresos, visitas, likes }) => { // al responder las tres peticiones
         this.ingresosData.set({ // setea los datos de ingresos
@@ -152,7 +152,7 @@ export class EstadisticasComponent implements OnInit { // clase del componente
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método

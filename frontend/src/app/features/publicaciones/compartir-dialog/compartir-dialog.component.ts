@@ -54,18 +54,18 @@ export class CompartirDialogComponent { // clase del diálogo
   // Referencia al diálogo inyectada.
   private readonly dialogRef = inject(MatDialogRef<CompartirDialogComponent>); // referencia del diálogo inyectada
   // Servicio de usuarios inyectado.
-  private readonly userService = inject(UserService); // UserService inyectado
+  private readonly userService = inject(UserService); // UserService inyectado; extra?do de frontend/src/app/core/services/user.service.ts:24
   // Servicio de publicaciones inyectado.
-  private readonly postService = inject(PostService); // PostService inyectado
+  private readonly postService = inject(PostService); // PostService inyectado; extra?do de frontend/src/app/core/services/post.service.ts:55
   // Servicio de notificaciones inyectado. ((S6))
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S6)
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen; extra?do de frontend/src/app/core/utils/asset-url.ts:11 (S6)
   // Texto de búsqueda; usado en la plantilla.
   readonly busqueda = signal(''); // señal de búsqueda (S6)
   // Usuarios candidatos; usados en la plantilla.
-  readonly usuarios = signal<AutorResumen[]>([]); // señal de usuarios (S6)
+  readonly usuarios = signal<AutorResumen[]>([]); // señal de usuarios; extra?do de frontend/src/app/core/models/post.model.ts:17 (S6)
   // Señal de carga; usada en la plantilla.
   readonly cargando = signal(true); // señal de carga (S6)
   // Id del usuario al que se envía; usado en la plantilla.
@@ -81,20 +81,20 @@ export class CompartirDialogComponent { // clase del diálogo
   // Busca usuarios para compartir; se invoca desde el constructor y la plantilla.
   buscar(): void { // busca usuarios para compartir (S6)
     this.cargando.set(true); // activa el estado de carga
-    this.userService.listarParaCompartir(this.busqueda()).subscribe({ // pide usuarios y se suscribe
+    this.userService.listarParaCompartir(this.busqueda()).subscribe({ // pide usuarios y se suscribe; extra?do de frontend/src/app/core/services/user.service.ts:34
       next: (usuarios) => { // al responder
         this.usuarios.set(usuarios); // setea los usuarios
         this.cargando.set(false); // quita el estado de carga
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método
 
   // Devuelve el nombre del usuario; usado en la plantilla.
-  nombre(usuario: AutorResumen): string { // devuelve el nombre del usuario (S6)
+  nombre(usuario: AutorResumen): string { // devuelve el nombre del usuario; extra?do de frontend/src/app/core/models/post.model.ts:17 (S6)
     return `${usuario.nombre} ${usuario.apellido}`.trim() || usuario.nombreUsuario; // arma nombre y apellido
   } // cierra el método
 
@@ -108,14 +108,14 @@ export class CompartirDialogComponent { // clase del diálogo
     const usuarioDestinoId = this.seleccionadoId(); // lee el usuario seleccionado
     if (!usuarioDestinoId || this.enviandoId()) return; // si no hay seleccionado o ya envía, sale
     this.enviandoId.set(usuarioDestinoId); // marca el envío en curso
-    this.postService.compartir(this.data.postId, usuarioDestinoId).subscribe({ // comparte y se suscribe
+    this.postService.compartir(this.data.postId, usuarioDestinoId).subscribe({ // comparte y se suscribe; extra?do de frontend/src/app/core/services/post.service.ts:149
       next: (res) => { // al responder
-        this.notificacion.success(res.message || 'Publicación compartida'); // notifica el resultado
+        this.notificacion.success(res.message || 'Publicación compartida'); // notifica el resultado; extra?do de frontend/src/app/core/services/notification.service.ts:19
         this.dialogRef.close(true); // cierra el diálogo como compartido
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.enviandoId.set(null); // limpia el envío en curso
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método

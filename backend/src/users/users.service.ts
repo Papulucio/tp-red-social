@@ -35,7 +35,7 @@ export interface CreateUserData { // interfaz de datos para crear usuario
   fechaNacimiento: Date; // fecha de nacimiento (S1)
   descripcion?: string; // descripción opcional (S1)
   imagenPerfil?: string; // imagen de perfil opcional (S1)
-  perfil?: Perfil; // perfil opcional (S1)
+  perfil?: Perfil; // perfil opcional; extra?do de backend/src/users/schemas/user.schema.ts:17 (S1)
   activo?: boolean; // estado activo opcional (S1)
 } // cierra la interfaz
 
@@ -52,29 +52,29 @@ export interface UpdateUserData { // interfaz de datos para actualizar usuario
 // Clase del servicio de usuarios; usada en users.controller.ts:47, auth.service.ts:37 y posts.service.ts:71.
 export class UsersService { // clase del servicio de usuarios
   constructor( // constructor con modelos inyectados
-    @InjectModel(User.name) private readonly userModel: Model<UserDocument>, // modelo Mongoose de User
-    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>, // modelo Mongoose de Post
-    @InjectModel(Visita.name) private readonly visitaModel: Model<VisitaDocument>, // modelo Mongoose de Visita
+    @InjectModel(User.name) private readonly userModel: Model<UserDocument>, // modelo Mongoose de User; extra?do de backend/src/users/schemas/user.schema.ts:33, backend/src/users/schemas/user.schema.ts:14
+    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>, // modelo Mongoose de Post; extra?do de backend/src/posts/schemas/post.schema.ts:39, backend/src/posts/schemas/post.schema.ts:16
+    @InjectModel(Visita.name) private readonly visitaModel: Model<VisitaDocument>, // modelo Mongoose de Visita; extra?do de backend/src/users/schemas/visita.schema.ts:18, backend/src/users/schemas/visita.schema.ts:14
   ) {} // cierra el constructor
 
   // Método create; llamado en users.controller.ts:90 y auth.service.ts:57.
-  async create(data: CreateUserData): Promise<UserDocument> { // crea un usuario en la base (S4)
+  async create(data: CreateUserData): Promise<UserDocument> { // crea un usuario en la base; extra?do de backend/src/users/schemas/user.schema.ts:14 (S4)
     const user = new this.userModel(data); // instancia un documento nuevo
     return user.save(); // lo guarda y lo devuelve
   } // cierra create
 
   // Método findByCorreo; llamado en users.controller.ts:81 y auth.service.ts:47.
-  findByCorreo(correo: string): Promise<UserDocument | null> { // busca un usuario por correo (S1)
+  findByCorreo(correo: string): Promise<UserDocument | null> { // busca un usuario por correo; extra?do de backend/src/users/schemas/user.schema.ts:14 (S1)
     return this.userModel.findOne({ correo: correo.toLowerCase() }).exec(); // consulta por correo normalizado
   } // cierra findByCorreo
 
   // Método findByNombreUsuario; llamado en users.controller.ts:85 y auth.service.ts:51.
-  findByNombreUsuario(nombreUsuario: string): Promise<UserDocument | null> { // busca un usuario por nombre de usuario (S1)
+  findByNombreUsuario(nombreUsuario: string): Promise<UserDocument | null> { // busca un usuario por nombre de usuario; extra?do de backend/src/users/schemas/user.schema.ts:14 (S1)
     return this.userModel.findOne({ nombreUsuario }).exec(); // consulta por nombreUsuario
   } // cierra findByNombreUsuario
 
   // Método findByIdentifier; llamado en auth.service.ts:76.
-  findByIdentifier(identifier: string): Promise<UserDocument | null> { // busca por correo o nombre de usuario (S1)
+  findByIdentifier(identifier: string): Promise<UserDocument | null> { // busca por correo o nombre de usuario; extra?do de backend/src/users/schemas/user.schema.ts:14 (S1)
     return this.userModel // inicia la consulta
       .findOne({ // condición OR
         $or: [ // array de condiciones
@@ -86,7 +86,7 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra findByIdentifier
 
   // Método findById; llamado en users.service.ts:102, :125 y :131 y en posts.service.ts:295.
-  async findById(id: string): Promise<UserDocument> { // busca por id validando el formato (S5)
+  async findById(id: string): Promise<UserDocument> { // busca por id validando el formato; extra?do de backend/src/users/schemas/user.schema.ts:14 (S5)
     if (!isValidObjectId(id)) { // si el id no es válido
       throw new NotFoundException('Usuario no encontrado'); // lanza 404
     } // cierra el if
@@ -121,12 +121,12 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra obtenerPerfil
 
   // Método findAll; llamado en users.controller.ts:53.
-  async findAll(): Promise<UserDocument[]> { // lista todos los usuarios (S4)
+  async findAll(): Promise<UserDocument[]> { // lista todos los usuarios; extra?do de backend/src/users/schemas/user.schema.ts:14 (S4)
     return this.userModel.find().sort({ createdAt: -1 }).exec(); // consulta ordenada por fecha de creación
   } // cierra findAll
 
   // Método listarParaCompartir; llamado en users.controller.ts:63.
-  async listarParaCompartir(currentUserId: string, texto = ''): Promise<UserDocument[]> { // lista usuarios para elegir destinatario al compartir (S6)
+  async listarParaCompartir(currentUserId: string, texto = ''): Promise<UserDocument[]> { // lista usuarios para elegir destinatario al compartir; extra?do de backend/src/users/schemas/user.schema.ts:14 (S6)
     const filtro: Record<string, unknown> = { // arma el filtro base
       activo: true, // solo usuarios activos
       _id: { $ne: new Types.ObjectId(currentUserId) }, // excluye al usuario actual
@@ -151,14 +151,14 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra listarParaCompartir
 
   // Método setActivo; llamado en users.controller.ts:111 y :100.
-  async setActivo(id: string, activo: boolean): Promise<UserDocument> { // activa o desactiva una cuenta (S4)
+  async setActivo(id: string, activo: boolean): Promise<UserDocument> { // activa o desactiva una cuenta; extra?do de backend/src/users/schemas/user.schema.ts:14 (S4)
     const user = await this.findById(id); // busca al usuario
     user.activo = activo; // asigna el nuevo estado
     return user.save(); // guarda y devuelve
   } // cierra setActivo
 
   // Método update; llamado en users.controller.ts:148.
-  async update(id: string, data: UpdateUserData): Promise<UserDocument> { // actualiza los campos enviados (S5)
+  async update(id: string, data: UpdateUserData): Promise<UserDocument> { // actualiza los campos enviados; extra?do de backend/src/users/schemas/user.schema.ts:14 (S5)
     const user = await this.findById(id); // busca al usuario
     if (data.nombre !== undefined) user.nombre = data.nombre; // actualiza nombre si vino
     if (data.apellido !== undefined) user.apellido = data.apellido; // actualiza apellido si vino

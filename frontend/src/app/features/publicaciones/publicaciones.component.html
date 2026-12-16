@@ -15,7 +15,7 @@ Se comunica con: publicaciones.component.ts, PublicacionCardComponent y Publicac
       <p class="feed__subtitulo">Compartí y descubrí lo que publica la comunidad</p> <!-- subtítulo (S2) -->
     </div> <!-- cierra el bloque (S2) -->
     <!-- Botón que abre el diálogo de creación. (S2) -->
-    <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón nueva publicación (S2) -->
+    <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón nueva publicación (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:188 -->
       <mat-icon aria-hidden="true">add</mat-icon> <!-- ícono agregar (S2) -->
       Nueva publicación <!-- texto nueva publicación (S2) -->
     </button> <!-- cierra el botón (S2) -->
@@ -52,23 +52,23 @@ Se comunica con: publicaciones.component.ts, PublicacionCardComponent y Publicac
     </mat-button-toggle-group> <!-- cierra grupo de orden (S2) -->
 
     <!-- Contador total de publicaciones. (S2) -->
-    <span class="feed__contador">{{ total() }} publicaciones</span> <!-- contador total (S2) -->
+    <span class="feed__contador">{{ total() }} publicaciones</span> <!-- contador total (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:75, frontend/src/app/features/publicaciones/publicaciones.component.ts:73 -->
   </div> <!-- cierra barra (S2) -->
 
   <!-- Mientras carga, muestra un spinner. (S2) -->
   @if (cargando()) {
     <div class="feed__estado"> <!-- abre estado carga (S2) -->
-      <mat-spinner diameter="44" aria-label="Cargando publicaciones" /> <!-- spinner (S2) -->
+      <mat-spinner diameter="44" aria-label="Cargando publicaciones" /> <!-- spinner (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:73 -->
     </div> <!-- cierra estado carga (S2) -->
   <!-- Si no hay publicaciones, muestra el estado vacío. (S2) -->
   } @else if (publicaciones().length === 0) {
     <!-- Tarjeta de estado vacío. (S2) -->
     <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía (S2) -->
       <mat-icon aria-hidden="true">forum</mat-icon> <!-- ícono vacío (S2) -->
-      <h2>Todavía no hay publicaciones</h2> <!-- título vacío (S2) -->
+      <h2>Todavía no hay publicaciones</h2> <!-- título vacío (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:73 -->
       <p>Sé el primero en compartir algo con la comunidad.</p> <!-- texto vacío (S2) -->
       <!-- Botón para crear la primera publicación. (S2) -->
-      <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón crear (S2) -->
+      <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón crear (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:188 -->
         Crear la primera publicación <!-- texto crear (S2) -->
       </button> <!-- cierra botón (S2) -->
     </mat-card> <!-- cierra tarjeta vacía (S2) -->
@@ -94,11 +94,11 @@ Se comunica con: publicaciones.component.ts, PublicacionCardComponent y Publicac
   <!-- Mientras carga más, muestra un spinner. (S2) -->
   @if (cargandoMas()) {
     <div class="feed__mas" role="status" aria-live="polite"> <!-- estado cargando más (S2) -->
-      <mat-spinner diameter="32" aria-label="Cargando más publicaciones" /> <!-- spinner (S2) -->
-      <span>Cargando más publicaciones…</span> <!-- texto cargando (S2) -->
+      <mat-spinner diameter="32" aria-label="Cargando más publicaciones" /> <!-- spinner (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:73 -->
+      <span>Cargando más publicaciones…</span> <!-- texto cargando (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:73 -->
     </div> <!-- cierra estado (S2) -->
   <!-- Si no hay más páginas, muestra el aviso de fin. (S2) -->
   } @else if (!cargando() && publicaciones().length > 0 && !hasMore()) {
-    <p class="feed__fin">No hay más publicaciones por cargar.</p> <!-- aviso de fin (S2) -->
+    <p class="feed__fin">No hay más publicaciones por cargar.</p> <!-- aviso de fin (S2); extra?do de frontend/src/app/features/publicaciones/publicaciones.component.ts:73, frontend/src/app/features/publicaciones/publicaciones.component.ts:114 -->
   }
 </section> <!-- cierra sección (S2) -->

@@ -10,24 +10,24 @@ Se comunica con: publicacion-form-dialog.component.ts y PostService.crear.
 <!-- Contenido del diálogo. (S2) -->
 <mat-dialog-content> <!-- abre el contenido (S2) -->
   <!-- Formulario reactivo; envía con enviar(). (S2) -->
-  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-publicacion" novalidate> <!-- formulario (S2) -->
+  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-publicacion" novalidate> <!-- formulario (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:120, frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:68 -->
     <!-- Campo título. (S2) -->
-    <mat-form-field appearance="outline"> <!-- campo título (S2) -->
+    <mat-form-field appearance="outline"> <!-- campo título (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:68 -->
       <mat-label>Título</mat-label> <!-- etiqueta (S2) -->
       <!-- Entrada enlazada a titulo. (S2) -->
-      <input matInput formControlName="titulo" maxlength="120" placeholder="Un título atractivo" /> <!-- input título (S2) -->
+      <input matInput formControlName="titulo" maxlength="120" placeholder="Un título atractivo" /> <!-- input título (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:69 -->
       <!-- Error si el título es obligatorio. (S2) -->
       @if (titulo.touched && titulo.hasError('required')) {
-        <mat-error>El título es obligatorio</mat-error> <!-- error obligatorio (S2) -->
+        <mat-error>El título es obligatorio</mat-error> <!-- error obligatorio (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:138 -->
       }
       <!-- Error si supera el máximo de caracteres. (S2) -->
       @if (titulo.touched && titulo.hasError('maxlength')) {
-        <mat-error>Máximo 120 caracteres</mat-error> <!-- error maxlength (S2) -->
+        <mat-error>Máximo 120 caracteres</mat-error> <!-- error maxlength (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:138 -->
       }
-    </mat-form-field> <!-- cierra campo título (S2) -->
+    </mat-form-field> <!-- cierra campo título (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:68 -->
 
     <!-- Campo mensaje. (S2) -->
-    <mat-form-field appearance="outline"> <!-- campo mensaje (S2) -->
+    <mat-form-field appearance="outline"> <!-- campo mensaje (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:68 -->
       <mat-label>Mensaje</mat-label> <!-- etiqueta (S2) -->
       <!-- Área de texto enlazada a mensaje. (S2) -->
       <textarea
@@ -38,21 +38,21 @@ Se comunica con: publicacion-form-dialog.component.ts y PostService.crear.
         placeholder="¿Qué querés compartir?"
       ></textarea> <!-- cierra textarea (S2) -->
       <!-- Contador de caracteres del mensaje. (S2) -->
-      <mat-hint align="end">{{ mensaje.value?.length || 0 }}/2000</mat-hint> <!-- contador (S2) -->
+      <mat-hint align="end">{{ mensaje.value?.length || 0 }}/2000</mat-hint> <!-- contador (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:70 -->
       <!-- Error si el mensaje es obligatorio. (S2) -->
       @if (mensaje.touched && mensaje.hasError('required')) {
-        <mat-error>El mensaje es obligatorio</mat-error> <!-- error obligatorio (S2) -->
+        <mat-error>El mensaje es obligatorio</mat-error> <!-- error obligatorio (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:70, frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:138 -->
       }
-    </mat-form-field> <!-- cierra campo mensaje (S2) -->
+    </mat-form-field> <!-- cierra campo mensaje (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:68 -->
 
     <!-- Zona de imagen. (S2) -->
     <div class="imagen-publicacion"> <!-- abre zona imagen (S2) -->
       <!-- Si hay previsualización, la muestra. (S2) -->
-      @if (previsualizacion()) { <!-- abre preview (S2) -->
+      @if (previsualizacion()) { <!-- abre preview (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:62 -->
         <!-- Contenedor de la previsualización. (S2) -->
         <div class="imagen-publicacion__preview"> <!-- contenedor preview (S2) -->
           <!-- Imagen de previsualización. (S2) -->
-          <img [src]="previsualizacion()!" alt="Previsualización de la imagen" /> <!-- imagen preview (S2) -->
+          <img [src]="previsualizacion()!" alt="Previsualización de la imagen" /> <!-- imagen preview (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:62 -->
           <!-- Botón para quitar la imagen. (S2) -->
           <button
             mat-icon-button
@@ -82,13 +82,13 @@ Se comunica con: publicacion-form-dialog.component.ts y PostService.crear.
         (change)="seleccionarArchivo($event)"
       /> <!-- cierra input archivo (S2) -->
     </div> <!-- cierra zona imagen (S2) -->
-  </form> <!-- cierra formulario (S2) -->
+  </form> <!-- cierra formulario (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:68 -->
 </mat-dialog-content> <!-- cierra contenido (S2) -->
 
 <!-- Acciones del diálogo. (S2) -->
 <mat-dialog-actions align="end"> <!-- acciones (S2) -->
   <!-- Botón cancelar que llama cerrar(). (S2) -->
-  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar (S2) -->
+  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:115 -->
   <!-- Botón publicar que llama enviar(). (S2) -->
   <button
     mat-flat-button

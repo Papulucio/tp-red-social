@@ -7,23 +7,23 @@ Se comunica con: confirm-dialog.component.ts y es abierto por ConfirmService.
 <!-- Contenedor del diálogo. (S4) -->
 <div class="confirm-dialog"> <!-- contenedor del diálogo (S4) -->
   <!-- Ícono que cambia de color si data.peligro. (S4) -->
-  <div class="confirm-dialog__icono" [class.peligro]="data.peligro"> <!-- clase peligro condicional (S4) -->
+  <div class="confirm-dialog__icono" [class.peligro]="data.peligro"> <!-- clase peligro condicional (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:36 -->
     <!-- Muestra ícono de borrado o de ayuda según data.peligro. (S4) -->
-    <mat-icon>{{ data.peligro ? 'delete_forever' : 'help_outline' }}</mat-icon> <!-- ícono condicional (S4) -->
+    <mat-icon>{{ data.peligro ? 'delete_forever' : 'help_outline' }}</mat-icon> <!-- ícono condicional (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:36 -->
   </div>
   <!-- Título con data.titulo. (S4) -->
-  <h2 mat-dialog-title>{{ data.titulo }}</h2> <!-- título (S4) -->
+  <h2 mat-dialog-title>{{ data.titulo }}</h2> <!-- título (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:36 -->
   <!-- Contenido del diálogo. (S4) -->
   <mat-dialog-content> <!-- abre el contenido (S4) -->
     <!-- Mensaje con data.mensaje. (S4) -->
-    <p>{{ data.mensaje }}</p> <!-- mensaje (S4) -->
+    <p>{{ data.mensaje }}</p> <!-- mensaje (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:36 -->
   </mat-dialog-content> <!-- cierra el contenido (S4) -->
   <!-- Acciones del diálogo alineadas al final. (S4) -->
   <mat-dialog-actions align="end"> <!-- acciones (S4) -->
     <!-- Botón cancelar que llama cancelar(). (S4) -->
-    <button mat-button type="button" (click)="cancelar()"> <!-- botón cancelar (S4) -->
+    <button mat-button type="button" (click)="cancelar()"> <!-- botón cancelar (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:45 -->
       <!-- Texto del botón cancelar (data.textoCancelar o 'Cancelar'). (S4) -->
-      {{ data.textoCancelar || 'Cancelar' }} <!-- texto cancelar (S4) -->
+      {{ data.textoCancelar || 'Cancelar' }} <!-- texto cancelar (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:36 -->
     </button> <!-- cierra el botón cancelar (S4) -->
     <!-- Botón confirmar que llama confirmar(). (S4) -->
     <button
@@ -33,7 +33,7 @@ Se comunica con: confirm-dialog.component.ts y es abierto por ConfirmService.
       (click)="confirmar()"
     >
       <!-- Texto del botón confirmar (data.textoConfirmar o 'Confirmar'). (S4) -->
-      {{ data.textoConfirmar || 'Confirmar' }} <!-- texto confirmar (S4) -->
+      {{ data.textoConfirmar || 'Confirmar' }} <!-- texto confirmar (S4); extra?do de frontend/src/app/shared/confirm-dialog/confirm-dialog.component.ts:36 -->
     <!-- Cierra el botón confirmar. (S4) -->
     </button> <!-- cierra el botón confirmar (S4) -->
   </mat-dialog-actions> <!-- cierra las acciones (S4) -->

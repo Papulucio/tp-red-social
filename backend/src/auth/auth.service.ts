@@ -34,27 +34,27 @@ import {
 // Clase del servicio de autenticación; usada por auth.controller.ts:32.
 export class AuthService { // clase con la lógica de autenticación
   constructor( // constructor con dependencias inyectadas
-    private readonly usersService: UsersService, // UsersService para buscar y crear usuarios
+    private readonly usersService: UsersService, // UsersService para buscar y crear usuarios; extra?do de backend/src/users/users.service.ts:53
     private readonly jwtService: JwtService, // JwtService para firmar y verificar tokens
-    @InjectModel(Ingreso.name) // @InjectModel inyecta el modelo de Ingreso
-    private readonly ingresoModel: Model<IngresoDocument>, // modelo Mongoose de ingresos
+    @InjectModel(Ingreso.name) // @InjectModel inyecta el modelo de Ingreso; extra?do de backend/src/auth/schemas/ingreso.schema.ts:18
+    private readonly ingresoModel: Model<IngresoDocument>, // modelo Mongoose de ingresos; extra?do de backend/src/auth/schemas/ingreso.schema.ts:14
   ) {} // cierra el constructor
 
   // Método de registro; llamado desde auth.controller.ts:42.
-  async registro(dto: RegistroDto, file?: Express.Multer.File) { // recibe el DTO de registro y un archivo opcional (S1)
+  async registro(dto: RegistroDto, file?: Express.Multer.File) { // recibe el DTO de registro y un archivo opcional; extra?do de backend/src/auth/dto/registro.dto.ts:11 (S1)
     const correo = dto.correo.toLowerCase(); // normaliza el correo a minúsculas
 
-    if (await this.usersService.findByCorreo(correo)) { // si ya existe un usuario con ese correo
+    if (await this.usersService.findByCorreo(correo)) { // si ya existe un usuario con ese correo; extra?do de backend/src/users/users.service.ts:67
       throw new BadRequestException('El correo ya está registrado'); // lanza error de correo repetido
     } // cierra el if
 
-    if (await this.usersService.findByNombreUsuario(dto.nombreUsuario)) { // si ya existe el nombre de usuario
+    if (await this.usersService.findByNombreUsuario(dto.nombreUsuario)) { // si ya existe el nombre de usuario; extra?do de backend/src/users/users.service.ts:72
       throw new BadRequestException('El nombre de usuario ya está en uso'); // lanza error de nombre de usuario en uso
     } // cierra el if
 
     const password = await bcrypt.hash(dto.password, 10); // hashea la contraseña con bcrypt y salt 10
 
-    const user = await this.usersService.create({ // crea el usuario con los datos normalizados
+    const user = await this.usersService.create({ // crea el usuario con los datos normalizados; extra?do de backend/src/users/users.service.ts:61
       nombre: dto.nombre, // nombre
       apellido: dto.apellido, // apellido
       correo, // correo normalizado
@@ -72,8 +72,8 @@ export class AuthService { // clase con la lógica de autenticación
   } // cierra registro
 
   // Método de login; llamado desde auth.controller.ts:49.
-  async login(dto: LoginDto) { // recibe el DTO con identificador y contraseña (S1)
-    const user = await this.usersService.findByIdentifier(dto.identificador); // busca al usuario por correo o nombre de usuario
+  async login(dto: LoginDto) { // recibe el DTO con identificador y contraseña; extra?do de backend/src/auth/dto/login.dto.ts:12 (S1)
+    const user = await this.usersService.findByIdentifier(dto.identificador); // busca al usuario por correo o nombre de usuario; extra?do de backend/src/users/users.service.ts:77
 
     if (!user) { // si no se encontró
       throw new UnauthorizedException('Credenciales inválidas'); // lanza 401 por credenciales inválidas
@@ -106,9 +106,9 @@ export class AuthService { // clase con la lógica de autenticación
   async autorizar(token: string) { // recibe el token y valida la sesión (S3)
     const payload = this.verificar(token); // verifica y normaliza el token
 
-    let usuario: UserDocument; // declara la variable usuario
+    let usuario: UserDocument; // declara la variable usuario; extra?do de backend/src/users/schemas/user.schema.ts:14
     try { // intenta buscar al usuario del token
-      usuario = await this.usersService.findById(payload.uuid); // busca por uuid del payload
+      usuario = await this.usersService.findById(payload.uuid); // busca por uuid del payload; extra?do de backend/src/users/users.service.ts:89
     } catch { // si la búsqueda falla
       throw new UnauthorizedException('Token inválido o expirado'); // lanza 401 por token inválido o expirado
     } // cierra el catch
@@ -135,7 +135,7 @@ export class AuthService { // clase con la lógica de autenticación
   } // cierra refrescar
 
   // Método privado que firma un JWT; se usa en este archivo en auth.service.ts:70 y auth.service.ts:101. (S3)
-  private signToken(user: UserDocument): string { // recibe el documento de usuario y devuelve el token
+  private signToken(user: UserDocument): string { // recibe el documento de usuario y devuelve el token; extra?do de backend/src/users/schemas/user.schema.ts:14
     return this.jwtService.sign({ // firma el payload con JwtService
       uuid: user._id.toString(), // uuid del usuario como string
       nombreUsuario: user.nombreUsuario, // nombre de usuario

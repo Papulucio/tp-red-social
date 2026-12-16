@@ -7,9 +7,9 @@ Se comunica con: compartir-dialog.component.ts y es abierto desde PublicacionCar
 <!-- Título del diálogo. (S6) -->
 <h2 mat-dialog-title>Compartir publicación</h2> <!-- título (S6) -->
 <!-- Contenido del diálogo. (S6) -->
-<mat-dialog-content class="compartir"> <!-- abre el contenido (S6) -->
+<mat-dialog-content class="compartir"> <!-- abre el contenido (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:107 -->
   <!-- Subtítulo con el título de la publicación (data.titulo). (S6) -->
-  <p class="compartir__sub">Elegí un usuario para compartir <strong>{{ data.titulo }}</strong>.</p> <!-- subtítulo (S6) -->
+  <p class="compartir__sub">Elegí un usuario para compartir <strong>{{ data.titulo }}</strong>.</p> <!-- subtítulo (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:107, frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:53 -->
 
   <!-- Buscador de usuarios. (S6) -->
   <div class="compartir__busqueda"> <!-- abre el buscador (S6) -->
@@ -28,7 +28,7 @@ Se comunica con: compartir-dialog.component.ts y es abierto desde PublicacionCar
       <mat-icon matPrefix aria-hidden="true">search</mat-icon> <!-- ícono de búsqueda (S6) -->
     </mat-form-field> <!-- cierra el campo (S6) -->
     <!-- Botón que llama buscar(). (S6) -->
-    <button mat-stroked-button type="button" (click)="buscar()" [disabled]="cargando()">Buscar</button> <!-- botón buscar (S6) -->
+    <button mat-stroked-button type="button" (click)="buscar()" [disabled]="cargando()">Buscar</button> <!-- botón buscar (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:70, frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:82 -->
   </div> <!-- cierra el buscador (S6) -->
 
   <!-- Mientras carga, muestra un spinner. (S6) -->
@@ -36,7 +36,7 @@ Se comunica con: compartir-dialog.component.ts y es abierto desde PublicacionCar
     <div class="compartir__estado"><mat-spinner diameter="32" /></div> <!-- estado de carga (S6) -->
   <!-- Si no hay usuarios, muestra un mensaje. (S6) -->
   } @else if (usuarios().length === 0) {
-    <p class="compartir__vacio">No se encontraron usuarios disponibles.</p> <!-- mensaje vacío (S6) -->
+    <p class="compartir__vacio">No se encontraron usuarios disponibles.</p> <!-- mensaje vacío (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:68 -->
   <!-- Si hay usuarios, muestra la lista seleccionable. (S6) -->
   } @else {
     <mat-selection-list [multiple]="false" aria-label="Usuarios disponibles"> <!-- lista seleccionable (S6) -->
@@ -52,17 +52,17 @@ Se comunica con: compartir-dialog.component.ts y es abierto desde PublicacionCar
             <!-- Si tiene imagen de perfil, la muestra. (S6) -->
             @if (usuario.imagenPerfil) {
               <!-- Avatar con la imagen del usuario. (S6) -->
-              <img class="compartir__avatar" [src]="urlImagen(usuario.imagenPerfil)" [alt]="'Foto de ' + usuario.nombreUsuario" /> <!-- avatar con imagen (S6) -->
+              <img class="compartir__avatar" [src]="urlImagen(usuario.imagenPerfil)" [alt]="'Foto de ' + usuario.nombreUsuario" /> <!-- avatar con imagen (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:64 -->
             } @else {
               <!-- Si no tiene imagen, muestra iniciales. (S6) -->
               <div class="compartir__avatar compartir__avatar--placeholder" aria-hidden="true"> <!-- avatar con iniciales (S6) -->
-                {{ usuario.nombre.charAt(0) }}{{ usuario.apellido.charAt(0) }} <!-- iniciales del usuario (S6) -->
+                {{ usuario.nombre.charAt(0) }}{{ usuario.apellido.charAt(0) }} <!-- iniciales del usuario (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:97 -->
               </div> <!-- cierra el avatar (S6) -->
             } <!-- cierra el condicional de imagen (S6) -->
             <!-- Datos del usuario. (S6) -->
             <div class="compartir__datos"> <!-- abre los datos (S6) -->
               <!-- Nombre completo. (S6) -->
-              <span class="compartir__nombre">{{ nombre(usuario) }}</span> <!-- nombre (S6) -->
+              <span class="compartir__nombre">{{ nombre(usuario) }}</span> <!-- nombre (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:97 -->
               <!-- Alias precedido por @. (S6) -->
               <span class="compartir__alias">@{{ usuario.nombreUsuario }}</span> <!-- alias (S6) -->
             </div> <!-- cierra los datos (S6) -->
@@ -75,10 +75,10 @@ Se comunica con: compartir-dialog.component.ts y es abierto desde PublicacionCar
 <!-- Acciones del diálogo alineadas al final. (S6) -->
 <mat-dialog-actions align="end"> <!-- acciones (S6) -->
   <!-- Botón cancelar que llama cerrar(). (S6) -->
-  <button mat-button type="button" (click)="cerrar()" [disabled]="!!enviandoId()">Cancelar</button> <!-- botón cancelar (S6) -->
+  <button mat-button type="button" (click)="cerrar()" [disabled]="!!enviandoId()">Cancelar</button> <!-- botón cancelar (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:72, frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:124 -->
   <!-- Botón compartir que llama compartir(). (S6) -->
-  <button mat-flat-button color="primary" type="button" (click)="compartir()" [disabled]="!seleccionadoId() || !!enviandoId()"> <!-- botón compartir (S6) -->
+  <button mat-flat-button color="primary" type="button" (click)="compartir()" [disabled]="!seleccionadoId() || !!enviandoId()"> <!-- botón compartir (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:74, frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:72 -->
     <!-- Spinner o texto según enviandoId(). (S6) -->
-    @if (enviandoId()) { <mat-spinner diameter="18" /> } @else { Compartir } <!-- spinner o texto (S6) -->
+    @if (enviandoId()) { <mat-spinner diameter="18" /> } @else { Compartir } <!-- spinner o texto (S6); extra?do de frontend/src/app/features/publicaciones/compartir-dialog/compartir-dialog.component.ts:72 -->
   </button> <!-- cierra el botón compartir (S6) -->
 </mat-dialog-actions> <!-- cierra las acciones (S6) -->

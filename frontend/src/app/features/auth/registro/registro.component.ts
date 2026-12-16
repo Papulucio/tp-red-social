@@ -58,11 +58,11 @@ export class RegistroComponent { // clase del componente
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
   // Servicio de autenticación inyectado. ((S1))
-  private readonly auth = inject(AuthService); // AuthService inyectado
+  private readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46
   // Router inyectado.
   private readonly router = inject(Router); // Router inyectado
   // Servicio de notificaciones inyectado.
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Se?al de carga; usada en registro.component.html:227,229,230.
   readonly cargando = signal(false); // señal de carga (S1)
@@ -179,14 +179,14 @@ export class RegistroComponent { // clase del componente
       formData.append('imagenPerfil', this.archivo); // agrega la imagen
     } // cierra el if
 
-    this.auth.registro(formData).subscribe({ // llama al registro y se suscribe
+    this.auth.registro(formData).subscribe({ // llama al registro y se suscribe; extra?do de frontend/src/app/core/services/auth.service.ts:97
       next: () => { // si responde bien
-        this.notificacion.success('¡Cuenta creada con éxito!'); // muestra notificación de éxito
+        this.notificacion.success('¡Cuenta creada con éxito!'); // muestra notificación de éxito; extra?do de frontend/src/app/core/services/notification.service.ts:19
         void this.router.navigate(['/publicaciones']); // navega a publicaciones
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método

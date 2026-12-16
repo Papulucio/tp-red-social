@@ -40,7 +40,7 @@ import { PublicacionFormDialogComponent } from './publicacion-form-dialog/public
 @Component({ // decorador de componente
   selector: 'app-publicaciones', // selector app-publicaciones (S2)
   imports: [ // imports (S2)
-    PublicacionCardComponent, // tarjeta de publicación
+    PublicacionCardComponent, // tarjeta de publicación; extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:76
     MatCardModule, // módulo de tarjeta
     MatButtonModule, // módulo de botón
     MatIconModule, // módulo de ícono
@@ -53,15 +53,15 @@ import { PublicacionFormDialogComponent } from './publicacion-form-dialog/public
 // Clase del componente del feed; cargado por la ruta /publicaciones (app.routes.ts:33).
 export class PublicacionesComponent implements OnInit, AfterViewInit { // clase del componente
   // Servicio de publicaciones inyectado.
-  private readonly postService = inject(PostService); // PostService inyectado
+  private readonly postService = inject(PostService); // PostService inyectado; extra?do de frontend/src/app/core/services/post.service.ts:55
   // Servicio de diálogos inyectado. ((S2))
   private readonly dialog = inject(MatDialog); // MatDialog inyectado
   // Servicio de notificaciones inyectado.
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
   // DestroyRef para limpiar el observer.
   private readonly destroyRef = inject(DestroyRef); // DestroyRef inyectado
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado (S2)
+  readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46 (S2)
 
   // Elemento centinela para el scroll infinito; referenciado en la plantilla.
   @ViewChild('sentinela') private sentinela?: ElementRef<HTMLElement>; // referencia al centinela
@@ -70,7 +70,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   private observer?: IntersectionObserver; // observer del scroll
 
   // Lista de publicaciones; usada en la plantilla.
-  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones (S2)
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones; extra?do de frontend/src/app/core/models/post.model.ts:32 (S2)
   // Total de publicaciones; usado en la plantilla.
   readonly total = signal(0); // señal con el total (S2)
   // Señal de carga; usada en la plantilla.
@@ -150,7 +150,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
         error: (error: unknown) => { // si hay error
           this.cargando.set(false); // quita la carga principal
           this.cargandoMas.set(false); // quita la carga de más
-          this.notificacion.error(extraerMensajeError(error)); // muestra el error
+          this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
         }, // cierra el error
       }); // cierra la suscripción
   } // cierra el método
@@ -187,22 +187,22 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   // Abre el diálogo de creación; se invoca desde la plantilla.
   abrirCrear(): void { // abre el diálogo de creación (S2)
     this.dialog // abre el diálogo
-      .open(PublicacionFormDialogComponent, { // usa el formulario de publicación
+      .open(PublicacionFormDialogComponent, { // usa el formulario de publicación; extra?do de frontend/src/app/features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts:47
         width: '560px', // ancho del diálogo
         maxWidth: '95vw', // ancho máximo
         autoFocus: false, // sin autofocus
       }) // cierra la configuración
       .afterClosed() // espera el cierre
-      .subscribe((post?: Post) => { // se suscribe al resultado
+      .subscribe((post?: Post) => { // se suscribe al resultado; extra?do de frontend/src/app/core/models/post.model.ts:32
         if (post) { // si se creó una publicación
-          this.notificacion.success('Publicación creada'); // notifica éxito
+          this.notificacion.success('Publicación creada'); // notifica éxito; extra?do de frontend/src/app/core/services/notification.service.ts:19
           this.cargar(); // recarga el feed
         } // cierra el if
       }); // cierra la suscripción
   } // cierra el método
 
   // Actualiza una publicación de la lista.
-  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada (S2)
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada; extra?do de frontend/src/app/core/models/post.model.ts:32 (S2)
     this.publicaciones.update((lista) => // actualiza la lista
       lista.map((p) => (p._id === publicacion._id ? publicacion : p)), // reemplaza por id
     ); // cierra el update

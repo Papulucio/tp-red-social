@@ -11,7 +11,7 @@ import { AuthService } from '../services/auth.service';
 
 // Guard que redirige a /perfil/:id; usado en app.routes.ts:75.
 export const redirectMiPerfilGuard: CanActivateFn = () => { // guard de redirección a mi perfil (S5)
-  const auth = inject(AuthService); // inyecta AuthService
+  const auth = inject(AuthService); // inyecta AuthService; extra?do de frontend/src/app/core/services/auth.service.ts:46
   const router = inject(Router); // inyecta Router
   const id = auth.currentUser()?._id; // obtiene el id del usuario actual
 

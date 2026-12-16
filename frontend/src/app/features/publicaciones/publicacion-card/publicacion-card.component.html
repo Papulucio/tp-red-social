@@ -23,23 +23,23 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
         <!-- Si el autor tiene imagen, la muestra. (S2) -->
         @if (imagenAutor(post().autor)) {
           <!-- Imagen de avatar con fallback. (S2) -->
-          <img [src]="imagenAutor(post().autor)" [alt]="'Foto de ' + nombreAutor(post().autor)" appImagenFallback /> <!-- imagen avatar (S2) -->
+          <img [src]="imagenAutor(post().autor)" [alt]="'Foto de ' + nombreAutor(post().autor)" appImagenFallback /> <!-- imagen avatar (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:155, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:168 -->
         <!-- Si no tiene imagen, usa iniciales. (S2) -->
         } @else {
           <!-- Iniciales del autor. (S2) -->
-          <span aria-hidden="true">{{ inicialesAutor(post().autor) }}</span> <!-- iniciales (S2) -->
+          <span aria-hidden="true">{{ inicialesAutor(post().autor) }}</span> <!-- iniciales (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:173, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
         }
       </div>
       <!-- Bloque con nombre y usuario. (S2) -->
       <div class="publicacion__autor"> <!-- bloque autor (S2) -->
         <!-- Nombre del autor. (S2) -->
-        <strong>{{ nombreAutor(post().autor) }}</strong> <!-- nombre autor (S2) -->
+        <strong>{{ nombreAutor(post().autor) }}</strong> <!-- nombre autor (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:155, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
         <!-- Nombre de usuario del autor. (S2) -->
-        <span>{{ usuarioAutor(post().autor) }}</span> <!-- usuario autor (S2) -->
+        <span>{{ usuarioAutor(post().autor) }}</span> <!-- usuario autor (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:163, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
       </div>
     </a> <!-- cierra enlace autor (S2) -->
     <!-- Fecha de creación relativa. (S2) -->
-    <span class="publicacion__fecha" [matTooltip]="post().createdAt | date: 'short'">{{ post().createdAt | tiempoRelativo }}</span> <!-- fecha (S2) -->
+    <span class="publicacion__fecha" [matTooltip]="post().createdAt | date: 'short'">{{ post().createdAt | tiempoRelativo }}</span> <!-- fecha (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
 
     <!-- Si puede eliminar, muestra el botón. (S2) -->
     @if (puedeEliminar()) {
@@ -61,9 +61,9 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
   <!-- Contenido de la publicación. (S2) -->
   <mat-card-content class="publicacion__contenido"> <!-- contenido (S2) -->
     <!-- Título de la publicación. (S2) -->
-    <h3 class="publicacion__titulo">{{ post().titulo }}</h3> <!-- título (S2) -->
+    <h3 class="publicacion__titulo">{{ post().titulo }}</h3> <!-- título (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:288 -->
     <!-- Mensaje, truncado salvo en modo detalle. (S2) -->
-    <p class="publicacion__mensaje">{{ modoDetalle() ? post().mensaje : (post().mensaje | truncarTexto:220) }}</p> <!-- mensaje (S2) -->
+    <p class="publicacion__mensaje">{{ modoDetalle() ? post().mensaje : (post().mensaje | truncarTexto:220) }}</p> <!-- mensaje (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:82, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
     <!-- Si hay imagen, la muestra. (S2) -->
     @if (post().imagenUrl) {
       <!-- Imagen de la publicación. (S2) -->
@@ -91,17 +91,17 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
       [attr.aria-label]="dioLike() ? 'Quitar me gusta' : 'Dar me gusta'"
     >
       <!-- Ícono según dioLike(). (S2) -->
-      <mat-icon aria-hidden="true">{{ dioLike() ? 'favorite' : 'favorite_border' }}</mat-icon> <!-- ícono like (S2) -->
+      <mat-icon aria-hidden="true">{{ dioLike() ? 'favorite' : 'favorite_border' }}</mat-icon> <!-- ícono like (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:129 -->
       <!-- Contador de me gusta. (S2) -->
-      <span>{{ post().meGusta.length }}</span> <!-- contador likes (S2) -->
+      <span>{{ post().meGusta.length }}</span> <!-- contador likes (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
     </button> <!-- cierra botón like (S2) -->
 
     <!-- Botón que alterna los comentarios. (S2) -->
-    <button mat-button type="button" (click)="alternarComentarios()" aria-label="Ver comentarios"> <!-- botón comentarios (S2) -->
+    <button mat-button type="button" (click)="alternarComentarios()" aria-label="Ver comentarios"> <!-- botón comentarios (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:193, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:273 -->
       <!-- Ícono de comentarios. (S2) -->
       <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon> <!-- ícono comentarios (S2) -->
       <!-- Contador de comentarios. (S2) -->
-      <span>{{ comentariosCount() ?? post().comentarios.length }}</span> <!-- contador comentarios (S2) -->
+      <span>{{ comentariosCount() ?? post().comentarios.length }}</span> <!-- contador comentarios (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:86, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78 -->
     </button> <!-- cierra botón comentarios (S2) -->
 
     <!-- Botón de guardado. (S2) -->
@@ -117,9 +117,9 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
       [matTooltip]="estaGuardada() ? 'Quitar de guardados' : 'Guardar'"
     >
       <!-- Ícono según estaGuardada(). (S2) -->
-      <mat-icon aria-hidden="true">{{ estaGuardada() ? 'bookmark' : 'bookmark_border' }}</mat-icon> <!-- ícono guardar (S2) -->
+      <mat-icon aria-hidden="true">{{ estaGuardada() ? 'bookmark' : 'bookmark_border' }}</mat-icon> <!-- ícono guardar (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:135 -->
       <!-- Contador de guardados. (S2) -->
-      <span>{{ cantidadGuardados() }}</span> <!-- contador guardados (S2) -->
+      <span>{{ cantidadGuardados() }}</span> <!-- contador guardados (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:145 -->
     </button> <!-- cierra botón guardar (S2) -->
 
     <!-- Botón de compartir. (S2) -->
@@ -133,7 +133,7 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
       <!-- Ícono de compartir. (S2) -->
       <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartir (S2) -->
       <!-- Contador de compartidos. (S2) -->
-      <span>{{ cantidadCompartidos() }}</span> <!-- contador compartidos (S2) -->
+      <span>{{ cantidadCompartidos() }}</span> <!-- contador compartidos (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:147 -->
     </button> <!-- cierra botón compartir (S2) -->
 
     <!-- Si no es modo detalle, muestra el enlace. (S2) -->
@@ -157,13 +157,13 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
     <!-- Separador. (S2) -->
     <mat-divider /> <!-- separador (S2) -->
     <!-- Contenedor de comentarios. (S2) -->
-    <div class="comentarios"> <!-- contenedor comentarios (S2) -->
+    <div class="comentarios"> <!-- contenedor comentarios (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:273 -->
       <!-- Si hay comentarios, muestra la lista. (S2) -->
       @if (post().comentarios.length > 0) {
         <!-- Lista de comentarios. (S2) -->
         <ul class="comentarios__lista"> <!-- lista comentarios (S2) -->
           <!-- Itera los comentarios. (S2) -->
-          @for (comentario of post().comentarios; track comentario._id) { <!-- itera comentarios (S2) -->
+          @for (comentario of post().comentarios; track comentario._id) { <!-- itera comentarios (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:78, frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:273 -->
             <!-- Comentario individual. (S2) -->
             <li class="comentarios__item"> <!-- item comentario (S2) -->
               <!-- Texto y autor del comentario. (S2) -->
@@ -192,7 +192,7 @@ Se comunica con: publicacion-card.component.ts y el contenedor que pasa post/cur
       <!-- Si no hay comentarios, muestra el estado vacío. (S2) -->
       } @else {
         <!-- Mensaje sin comentarios. (S2) -->
-        <p class="comentarios__vacio">Todavía no hay comentarios. ¡Sé el primero!</p> <!-- mensaje vacío (S2) -->
+        <p class="comentarios__vacio">Todavía no hay comentarios. ¡Sé el primero!</p> <!-- mensaje vacío (S2); extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:273 -->
       }
 
       <!-- Formulario para comentar. (S2) -->

@@ -19,10 +19,10 @@ export const appConfig: ApplicationConfig = { // objeto de configuración de Ang
   providers: [ // declara los providers (S1)
     provideBrowserGlobalErrorListeners(), // captura errores globales del navegador
     provideRouter( // configura el router
-      routes, // pasa las rutas de app.routes.ts
+      routes, // pasa las rutas de app.routes.ts; extra?do de frontend/src/app/app.routes.ts:15
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }), // restaura el scroll arriba al navegar
     ), // cierra provideRouter
-    provideHttpClient(withInterceptors([authInterceptor])), // cliente HTTP con el interceptor de autenticación
+    provideHttpClient(withInterceptors([authInterceptor])), // cliente HTTP con el interceptor de autenticación; extra?do de frontend/src/app/core/interceptors/auth.interceptor.ts:18
     provideAnimationsAsync(), // carga las animaciones de forma asíncrona
     provideCharts(withDefaultRegisterables()), // registra los gráficos por defecto
     provideServiceWorker('ngsw-worker.js', { // registra el service worker

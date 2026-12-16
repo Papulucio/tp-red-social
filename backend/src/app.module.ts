@@ -32,12 +32,12 @@ import { UsersModule } from './users/users.module.js';
       serveRoot: '/uploads', // los expone en /uploads
       serveStaticOptions: { index: false }, // desactiva el index automático
     }), // cierra serveStatic
-    UsersModule, // importa UsersModule
-    AuthModule, // importa AuthModule
-    PostsModule, // importa PostsModule
-    StatsModule, // importa StatsModule
+    UsersModule, // importa UsersModule; extra?do de backend/src/users/users.module.ts:29
+    AuthModule, // importa AuthModule; extra?do de backend/src/auth/auth.module.ts:39
+    PostsModule, // importa PostsModule; extra?do de backend/src/posts/posts.module.ts:31
+    StatsModule, // importa StatsModule; extra?do de backend/src/stats/stats.module.ts:32
   ], // cierra el array de imports
-  controllers: [AppController], // declara AppController (S1)
-  providers: [AppService], // declara AppService (S1)
+  controllers: [AppController], // declara AppController; extra?do de backend/src/app.controller.ts:13 (S1)
+  providers: [AppService], // declara AppService; extra?do de backend/src/app.service.ts:12 (S1)
 }) // cierra el decorador Module
 export class AppModule {} // exporta la clase AppModule

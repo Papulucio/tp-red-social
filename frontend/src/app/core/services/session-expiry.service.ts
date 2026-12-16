@@ -15,10 +15,10 @@ import { ConfirmService } from '../../shared/confirm-dialog/confirm.service';
 @Injectable({ providedIn: 'root' }) // @Injectable del servicio como singleton
 // Clase del servicio de expiración de sesión; instanciado en app.ts:58.
 export class SessionExpiryService { // clase del servicio de expiración
-  private readonly session = inject(SessionService); // servicio de sesión inyectado ((S3))
-  private readonly confirm = inject(ConfirmService); // servicio de confirmación inyectado
-  private readonly auth = inject(AuthService); // servicio de autenticación inyectado
-  private readonly notificacion = inject(NotificationService); // servicio de notificaciones inyectado
+  private readonly session = inject(SessionService); // servicio de sesión inyectado ((S3)); extra?do de frontend/src/app/core/services/session.service.ts:22
+  private readonly confirm = inject(ConfirmService); // servicio de confirmación inyectado; extra?do de frontend/src/app/shared/confirm-dialog/confirm.service.ts:18
+  private readonly auth = inject(AuthService); // servicio de autenticación inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46
+  private readonly notificacion = inject(NotificationService); // servicio de notificaciones inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Constructor que escucha la advertencia de sesión.
   constructor() { // constructor
@@ -36,13 +36,13 @@ export class SessionExpiryService { // clase del servicio de expiración
       }) // cierra la configuración
       .subscribe((extender) => { // se suscribe a la respuesta
         if (!extender) { // si no quiere extender
-          this.session.programarExpiracionFinal(); // programa la expiración final
+          this.session.programarExpiracionFinal(); // programa la expiración final; extra?do de frontend/src/app/core/services/session.service.ts:43
           return; // sale del método
         } // cierra el if
 
-        this.auth.refrescar().subscribe({ // si quiere extender, refresca el token
-          next: () => this.notificacion.success('Sesión extendida'), // notifica éxito
-          error: () => this.session.programarExpiracionFinal(), // si falla, programa la expiración final
+        this.auth.refrescar().subscribe({ // si quiere extender, refresca el token; extra?do de frontend/src/app/core/services/auth.service.ts:146
+          next: () => this.notificacion.success('Sesión extendida'), // notifica éxito; extra?do de frontend/src/app/core/services/notification.service.ts:19
+          error: () => this.session.programarExpiracionFinal(), // si falla, programa la expiración final; extra?do de frontend/src/app/core/services/session.service.ts:43
         }); // cierra la suscripción
       }); // cierra la suscripción del diálogo
   } // cierra el método

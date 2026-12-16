@@ -18,14 +18,14 @@ import { PostsService } from './posts.service.js';
 @Module({ // @Module define el módulo Nest
   imports: [ // declara los imports (S2)
     MongooseModule.forFeature([ // registra los modelos de publicaciones en Mongoose
-      { name: Post.name, schema: PostSchema }, // modelo Post
-      { name: Like.name, schema: LikeSchema }, // modelo Like
-      { name: Compartido.name, schema: CompartidoSchema }, // modelo Compartido
+      { name: Post.name, schema: PostSchema }, // modelo Post; extra?do de backend/src/posts/schemas/post.schema.ts:39, backend/src/posts/schemas/post.schema.ts:72
+      { name: Like.name, schema: LikeSchema }, // modelo Like; extra?do de backend/src/posts/schemas/like.schema.ts:18, backend/src/posts/schemas/like.schema.ts:33
+      { name: Compartido.name, schema: CompartidoSchema }, // modelo Compartido; extra?do de backend/src/posts/schemas/compartido.schema.ts:18, backend/src/posts/schemas/compartido.schema.ts:33
     ]), // cierra el forFeature
-    UsersModule, // importa UsersModule para usar UsersService
+    UsersModule, // importa UsersModule para usar UsersService; extra?do de backend/src/users/users.module.ts:29
   ], // cierra el array de imports
-  controllers: [PostsController], // declara PostsController (S2)
-  providers: [PostsService], // declara PostsService (S2)
-  exports: [PostsService], // exporta PostsService (S2)
+  controllers: [PostsController], // declara PostsController; extra?do de backend/src/posts/posts.controller.ts:54 (S2)
+  providers: [PostsService], // declara PostsService; extra?do de backend/src/posts/posts.service.ts:65 (S2)
+  exports: [PostsService], // exporta PostsService; extra?do de backend/src/posts/posts.service.ts:65 (S2)
 }) // cierra el decorador Module
 export class PostsModule {} // exporta la clase PostsModule

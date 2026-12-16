@@ -16,7 +16,7 @@ export interface JwtPayload { // interfaz del payload ya normalizado
   uuid: string; // id del usuario (S3)
   correo: string; // correo (S3)
   nombreUsuario: string; // nombre de usuario (S3)
-  rol: Perfil; // rol o perfil (S3)
+  rol: Perfil; // rol o perfil; extra?do de backend/src/users/schemas/user.schema.ts:17 (S3)
 } // cierra la interfaz
 
 // Tipo del payload JWT sin normalizar; usado en jwt-auth.guard.ts:19 y auth.service.ts:151.
@@ -25,8 +25,8 @@ export interface PayloadSinNormalizar { // interfaz del payload tal como viene d
   sub?: string; // posible campo sub estándar de JWT (S3)
   correo?: string; // posible correo (S3)
   nombreUsuario?: string; // posible nombre de usuario (S3)
-  rol?: string | Perfil; // posible rol (S3)
-  perfil?: string | Perfil; // posible perfil alternativo (S3)
+  rol?: string | Perfil; // posible rol; extra?do de backend/src/users/schemas/user.schema.ts:17 (S3)
+  perfil?: string | Perfil; // posible perfil alternativo; extra?do de backend/src/users/schemas/user.schema.ts:17 (S3)
 } // cierra la interfaz
 
 // Función que extrae el token del header; usada en jwt-auth.guard.ts:32 y auth.controller.ts:57 y :51.
@@ -56,6 +56,6 @@ export function normalizarPayload(payload: PayloadSinNormalizar): JwtPayload { /
     uuid, // uuid resuelto
     correo: payload.correo, // correo
     nombreUsuario: payload.nombreUsuario, // nombre de usuario
-    rol: rol as Perfil, // rol casteado a Perfil
+    rol: rol as Perfil, // rol casteado a Perfil; extra?do de backend/src/users/schemas/user.schema.ts:17
   }; // cierra el objeto
 } // cierra la función

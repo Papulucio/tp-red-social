@@ -15,5 +15,5 @@ export function urlImagen(path: string | null | undefined): string { // recibe u
   if (path.startsWith('http://') || path.startsWith('https://')) { // si ya es una URL absoluta
     return path; // la devuelve tal cual
   } // cierra el if
-  return `${environment.apiUrl}${path}`; // antepone la URL del backend
+  return `${environment.apiUrl}${path}`; // antepone la URL del backend; extra?do de frontend/src/environments/environment.ts:9
 } // cierra la función

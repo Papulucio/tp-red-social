@@ -21,7 +21,7 @@ import { AuthService } from '../../core/services/auth.service';
 // Clase de la directiva; usada en app.html:48.
 export class SoloAdminDirective { // clase de la directiva
   // Servicio de autenticación inyectado.
-  private readonly auth = inject(AuthService); // AuthService inyectado
+  private readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46
   // Plantilla a renderizar condicionalmente. ((S4))
   private readonly templateRef = inject(TemplateRef<unknown>); // referencia a la plantilla
   // Contenedor donde se inserta o quita la plantilla.
@@ -32,7 +32,7 @@ export class SoloAdminDirective { // clase de la directiva
   // Constructor que reacciona a los cambios del perfil.
   constructor() { // constructor
     effect(() => { // efecto reactivo al perfil
-      const esAdmin = this.auth.isAdmin(); // lee si es administrador
+      const esAdmin = this.auth.isAdmin(); // lee si es administrador; extra?do de frontend/src/app/core/services/auth.service.ts:68
       if (esAdmin && !this.visible) { // si es admin y no está visible
         this.viewContainer.createEmbeddedView(this.templateRef); // inserta la plantilla
         this.visible = true; // marca visible

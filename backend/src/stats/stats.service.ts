@@ -25,17 +25,17 @@ import { StatsQueryDto } from './dto/stats-query.dto.js';
 // Clase del servicio de estadísticas; inyectada en stats.controller.ts:26.
 export class StatsService { // clase del servicio de estadísticas
   constructor( // constructor con modelos inyectados
-    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>, // modelo Post
-    @InjectModel(User.name) private readonly userModel: Model<UserDocument>, // modelo User
-    @InjectModel(Ingreso.name) // @InjectModel del modelo Ingreso
-    private readonly ingresoModel: Model<IngresoDocument>, // modelo Ingreso
-    @InjectModel(Visita.name) // @InjectModel del modelo Visita
-    private readonly visitaModel: Model<VisitaDocument>, // modelo Visita
-    @InjectModel(Like.name) private readonly likeModel: Model<LikeDocument>, // modelo Like
+    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>, // modelo Post; extra?do de backend/src/posts/schemas/post.schema.ts:39, backend/src/posts/schemas/post.schema.ts:16
+    @InjectModel(User.name) private readonly userModel: Model<UserDocument>, // modelo User; extra?do de backend/src/users/schemas/user.schema.ts:33, backend/src/users/schemas/user.schema.ts:14
+    @InjectModel(Ingreso.name) // @InjectModel del modelo Ingreso; extra?do de backend/src/auth/schemas/ingreso.schema.ts:18
+    private readonly ingresoModel: Model<IngresoDocument>, // modelo Ingreso; extra?do de backend/src/auth/schemas/ingreso.schema.ts:14
+    @InjectModel(Visita.name) // @InjectModel del modelo Visita; extra?do de backend/src/users/schemas/visita.schema.ts:18
+    private readonly visitaModel: Model<VisitaDocument>, // modelo Visita; extra?do de backend/src/users/schemas/visita.schema.ts:14
+    @InjectModel(Like.name) private readonly likeModel: Model<LikeDocument>, // modelo Like; extra?do de backend/src/posts/schemas/like.schema.ts:18, backend/src/posts/schemas/like.schema.ts:14
   ) {} // cierra el constructor
 
   // Método publicacionesPorUsuario; llamado desde stats.controller.ts:32.
-  async publicacionesPorUsuario(query: StatsQueryDto) { // cuenta publicaciones por usuario en el rango (S4)
+  async publicacionesPorUsuario(query: StatsQueryDto) { // cuenta publicaciones por usuario en el rango; extra?do de backend/src/stats/dto/stats-query.dto.ts:12 (S4)
     const { desde, hasta } = this.rango(query); // obtiene el rango de fechas validado
 
     return this.postModel.aggregate([ // agrega sobre publicaciones
@@ -85,7 +85,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método comentariosPorPeriodo; llamado desde stats.controller.ts:39.
-  async comentariosPorPeriodo(query: StatsQueryDto) { // cuenta comentarios por día en el rango (S4)
+  async comentariosPorPeriodo(query: StatsQueryDto) { // cuenta comentarios por día en el rango; extra?do de backend/src/stats/dto/stats-query.dto.ts:12 (S4)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.postModel.aggregate([ // agrega sobre publicaciones
@@ -115,7 +115,7 @@ export class StatsService { // clase del servicio de estadísticas
   }
 
   // Método comentariosPorPublicacion; llamado desde stats.controller.ts:46.
-  async comentariosPorPublicacion(query: StatsQueryDto) { // cuenta comentarios por publicación en el rango (S4)
+  async comentariosPorPublicacion(query: StatsQueryDto) { // cuenta comentarios por publicación en el rango; extra?do de backend/src/stats/dto/stats-query.dto.ts:12 (S4)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.postModel.aggregate([ // agrega sobre publicaciones
@@ -145,7 +145,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método ingresosPorUsuario; llamado desde stats.controller.ts:53.
-  async ingresosPorUsuario(query: StatsQueryDto) { // cuenta ingresos por usuario en el rango (S5)
+  async ingresosPorUsuario(query: StatsQueryDto) { // cuenta ingresos por usuario en el rango; extra?do de backend/src/stats/dto/stats-query.dto.ts:12 (S5)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.ingresoModel.aggregate([ // agrega sobre ingresos
@@ -186,7 +186,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método visitasMiPerfil; llamado desde stats.controller.ts:62.
-  async visitasMiPerfil(query: StatsQueryDto, userId: string) { // cuenta visitas al perfil del usuario por día (S5)
+  async visitasMiPerfil(query: StatsQueryDto, userId: string) { // cuenta visitas al perfil del usuario por día; extra?do de backend/src/stats/dto/stats-query.dto.ts:12 (S5)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
     const id = new Types.ObjectId(userId); // convierte el id a ObjectId
 
@@ -212,7 +212,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método meGustaPorDia; llamado desde stats.controller.ts:69.
-  async meGustaPorDia(query: StatsQueryDto) { // cuenta me gusta por día en el rango (S5)
+  async meGustaPorDia(query: StatsQueryDto) { // cuenta me gusta por día en el rango; extra?do de backend/src/stats/dto/stats-query.dto.ts:12 (S5)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.likeModel.aggregate([ // agrega sobre likes
@@ -231,7 +231,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el aggregate
  // cierra el método
   // Método privado rango; se usa en este archivo en stats.service.ts:54, stats.service.ts:89, stats.service.ts:119, stats.service.ts:149, stats.service.ts:190 y stats.service.ts:216. ((S4))
-  private rango(query: StatsQueryDto): { desde: Date; hasta: Date } { // convierte y valida el rango de fechas
+  private rango(query: StatsQueryDto): { desde: Date; hasta: Date } { // convierte y valida el rango de fechas; extra?do de backend/src/stats/dto/stats-query.dto.ts:12
     const desde = new Date(query.fechaInicio); // fecha de inicio como Date
     const hasta = new Date(query.fechaFin); // fecha de fin como Date
 

@@ -23,21 +23,21 @@ import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.c
 
 @Component({ // decorador de componente
   selector: 'app-guardadas', // selector app-guardadas (S6)
-  imports: [PublicacionCardComponent, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink], // imports de la plantilla (S6)
+  imports: [PublicacionCardComponent, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink], // imports de la plantilla; extra?do de frontend/src/app/features/publicaciones/publicacion-card/publicacion-card.component.ts:76 (S6)
   templateUrl: './guardadas.component.html', // plantilla externa (S6)
   styleUrl: './guardadas.component.css', // estilos externos (S6)
 }) // cierra el decorador
 // Clase del componente de guardadas; cargado por la ruta /guardadas (app.routes.ts:41).
 export class GuardadasComponent implements OnInit { // clase del componente
   // Servicio de publicaciones inyectado.
-  private readonly postService = inject(PostService); // PostService inyectado
+  private readonly postService = inject(PostService); // PostService inyectado; extra?do de frontend/src/app/core/services/post.service.ts:55
   // Servicio de notificaciones inyectado. ((S6))
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado (S6)
+  readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46 (S6)
 
   // Lista de publicaciones; usada en la plantilla.
-  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones (S6)
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones; extra?do de frontend/src/app/core/models/post.model.ts:32 (S6)
   // Señal de carga; usada en la plantilla.
   readonly cargando = signal(true); // señal de carga (S6)
   // Señal de carga de más; usada en la plantilla.
@@ -63,7 +63,7 @@ export class GuardadasComponent implements OnInit { // clase del componente
       this.cargando.set(true); // activa la carga principal
       this.offset.set(0); // resetea el offset
     } // cierra el if
-    this.postService.listarGuardadas({ offset: this.offset(), limit: this.limite }).subscribe({ // pide guardadas y se suscribe
+    this.postService.listarGuardadas({ offset: this.offset(), limit: this.limite }).subscribe({ // pide guardadas y se suscribe; extra?do de frontend/src/app/core/services/post.service.ts:81
       next: (res) => { // al responder
         this.publicaciones.update((actual) => (mas ? [...actual, ...res.publicaciones] : res.publicaciones)); // reemplaza o agrega según el modo
         this.offset.set(this.offset() + res.publicaciones.length); // avanza el offset
@@ -74,13 +74,13 @@ export class GuardadasComponent implements OnInit { // clase del componente
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita la carga principal
         this.cargandoMas.set(false); // quita la carga de más
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método
 
   // Actualiza una publicación de la lista.
-  actualizar(post: Post): void { // actualiza una publicación (S6)
+  actualizar(post: Post): void { // actualiza una publicación; extra?do de frontend/src/app/core/models/post.model.ts:32 (S6)
     if (post.guardadoPorUsuarioActual === false) { // si dejó de estar guardada
       this.publicaciones.update((lista) => lista.filter((p) => p._id !== post._id)); // la quita de la lista
       return; // sale del método

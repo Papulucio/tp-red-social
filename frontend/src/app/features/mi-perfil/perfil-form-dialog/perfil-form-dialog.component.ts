@@ -50,21 +50,21 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 // Clase del diálogo de edición de perfil; abierto desde perfil.component.ts:110 y mi-perfil.component.ts:111.
 export class PerfilFormDialogComponent { // clase del diálogo
   // Datos del usuario recibidos por el diálogo.
-  readonly data = inject<User>(MAT_DIALOG_DATA); // datos inyectados del diálogo (S2)
+  readonly data = inject<User>(MAT_DIALOG_DATA); // datos inyectados del diálogo; extra?do de frontend/src/app/core/models/user.model.ts:13 (S2)
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
   // Referencia al diálogo inyectada.
   private readonly dialogRef = inject(MatDialogRef<PerfilFormDialogComponent>); // referencia del diálogo inyectada
   // Servicio de usuarios inyectado.
-  private readonly userService = inject(UserService); // UserService inyectado
+  private readonly userService = inject(UserService); // UserService inyectado; extra?do de frontend/src/app/core/services/user.service.ts:24
   // Servicio de notificaciones inyectado. ((S2))
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Señal de carga; usada en la plantilla.
   readonly cargando = signal(false); // señal de carga (S2)
   // Vista previa de la imagen; usada en la plantilla.
   readonly previsualizacion = signal<string | null>( // señal de vista previa (S2)
-    urlImagen(this.data.imagenPerfil) || null, // inicializa con la imagen actual
+    urlImagen(this.data.imagenPerfil) || null, // inicializa con la imagen actual; extra?do de frontend/src/app/core/utils/asset-url.ts:11
   ); // cierra la señal
 
   // Archivo de imagen seleccionado.
@@ -146,11 +146,11 @@ export class PerfilFormDialogComponent { // clase del diálogo
       formData.append('imagenPerfil', this.archivo); // agrega la imagen
     } // cierra el if
 
-    this.userService.actualizar(this.data._id, formData).subscribe({ // actualiza el usuario y se suscribe
+    this.userService.actualizar(this.data._id, formData).subscribe({ // actualiza el usuario y se suscribe; extra?do de frontend/src/app/core/services/user.service.ts:53
       next: (usuario) => this.dialogRef.close(usuario), // cierra el diálogo con el usuario actualizado
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método

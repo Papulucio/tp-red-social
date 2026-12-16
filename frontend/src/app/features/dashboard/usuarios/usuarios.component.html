@@ -10,7 +10,7 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
   <header class="dashboard__header"> <!-- cabecera (S4) -->
     <div> <!-- bloque de título (S4) -->
       <!-- Título. (S4) -->
-      <h1>Administración de usuarios</h1> <!-- título (S4) -->
+      <h1>Administración de usuarios</h1> <!-- título (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:78 -->
       <!-- Descripción. (S4) -->
       <p>Gestioná cuentas, perfiles y estado de acceso.</p> <!-- descripción (S4) -->
     </div> <!-- cierra el bloque (S4) -->
@@ -25,103 +25,103 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
         <!-- Título crear usuario. (S4) -->
         <mat-card-title>Crear usuario</mat-card-title> <!-- título crear (S4) -->
         <!-- Subtítulo del alta. (S4) -->
-        <mat-card-subtitle>Alta con perfil usuario o administrador</mat-card-subtitle> <!-- subtítulo crear (S4) -->
+        <mat-card-subtitle>Alta con perfil usuario o administrador</mat-card-subtitle> <!-- subtítulo crear (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
       </mat-card-header> <!-- cierra cabecera (S4) -->
       <!-- Contenido del alta. (S4) -->
       <mat-card-content> <!-- abre contenido (S4) -->
         <!-- Formulario reactivo; envía con crearUsuario(). (S4) -->
-        <form [formGroup]="form" (ngSubmit)="crearUsuario()" class="form" novalidate> <!-- formulario alta (S4) -->
+        <form [formGroup]="form" (ngSubmit)="crearUsuario()" class="form" novalidate> <!-- formulario alta (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:168, frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
           <!-- Fila nombre y apellido. (S4) -->
           <div class="form__row"> <!-- fila nombre/apellido (S4) -->
             <!-- Campo nombre. (S4) -->
-            <mat-form-field appearance="outline"> <!-- campo nombre (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo nombre (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
               <mat-label>Nombre</mat-label> <!-- etiqueta (S4) -->
               <!-- Entrada enlazada a nombre. (S4) -->
-              <input matInput formControlName="nombre" /> <!-- input nombre (S4) -->
+              <input matInput formControlName="nombre" /> <!-- input nombre (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:100 -->
               <!-- Error si el nombre es inválido. (S4) -->
               @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
-                <mat-error>Nombre requerido</mat-error> <!-- error nombre (S4) -->
+                <mat-error>Nombre requerido</mat-error> <!-- error nombre (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:129 -->
               }
-            </mat-form-field> <!-- cierra campo nombre (S4) -->
+            </mat-form-field> <!-- cierra campo nombre (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
             <!-- Campo apellido. (S4) -->
-            <mat-form-field appearance="outline"> <!-- campo apellido (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo apellido (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
               <mat-label>Apellido</mat-label> <!-- etiqueta (S4) -->
               <!-- Entrada enlazada a apellido. (S4) -->
-              <input matInput formControlName="apellido" /> <!-- input apellido (S4) -->
+              <input matInput formControlName="apellido" /> <!-- input apellido (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:101 -->
               <!-- Error si el apellido es inválido. (S4) -->
               @if (form.controls.apellido.touched && form.controls.apellido.invalid) {
-                <mat-error>Apellido requerido</mat-error> <!-- error apellido (S4) -->
+                <mat-error>Apellido requerido</mat-error> <!-- error apellido (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:129 -->
               }
-            </mat-form-field> <!-- cierra campo apellido (S4) -->
+            </mat-form-field> <!-- cierra campo apellido (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
           </div> <!-- cierra fila (S4) -->
 
           <!-- Campo correo. (S4) -->
-          <mat-form-field appearance="outline"> <!-- campo correo (S4) -->
+          <mat-form-field appearance="outline"> <!-- campo correo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
             <mat-label>Correo</mat-label> <!-- etiqueta (S4) -->
             <!-- Entrada enlazada a correo. (S4) -->
-            <input matInput formControlName="correo" type="email" /> <!-- input correo (S4) -->
+            <input matInput formControlName="correo" type="email" /> <!-- input correo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:102 -->
             <!-- Error si el correo es inválido. (S4) -->
             @if (form.controls.correo.touched && form.controls.correo.invalid) {
-              <mat-error>Correo inválido</mat-error> <!-- error correo (S4) -->
+              <mat-error>Correo inválido</mat-error> <!-- error correo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:129 -->
             }
-          </mat-form-field> <!-- cierra campo correo (S4) -->
+          </mat-form-field> <!-- cierra campo correo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
 
           <!-- Campo nombre de usuario. (S4) -->
-          <mat-form-field appearance="outline"> <!-- campo usuario (S4) -->
+          <mat-form-field appearance="outline"> <!-- campo usuario (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
             <mat-label>Nombre de usuario</mat-label> <!-- etiqueta (S4) -->
             <!-- Entrada enlazada a nombreUsuario. (S4) -->
-            <input matInput formControlName="nombreUsuario" /> <!-- input usuario (S4) -->
+            <input matInput formControlName="nombreUsuario" /> <!-- input usuario (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:103 -->
             <!-- Error si el nombre de usuario es inválido. (S4) -->
             @if (form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid) {
-              <mat-error>3-20 caracteres: letras, números, _ o .</mat-error> <!-- error usuario (S4) -->
+              <mat-error>3-20 caracteres: letras, números, _ o .</mat-error> <!-- error usuario (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:129 -->
             }
-          </mat-form-field> <!-- cierra campo usuario (S4) -->
+          </mat-form-field> <!-- cierra campo usuario (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
 
           <!-- Fila de contraseñas. (S4) -->
           <div class="form__row"> <!-- fila contraseñas (S4) -->
             <!-- Campo contraseña. (S4) -->
-            <mat-form-field appearance="outline"> <!-- campo contraseña (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo contraseña (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
               <mat-label>Contraseña</mat-label> <!-- etiqueta (S4) -->
               <!-- Entrada enlazada a password. (S4) -->
-              <input matInput formControlName="password" [type]="ocultarPassword() ? 'password' : 'text'" /> <!-- input contraseña (S4) -->
+              <input matInput formControlName="password" [type]="ocultarPassword() ? 'password' : 'text'" /> <!-- input contraseña (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:84, frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:107 -->
               <!-- Botón que alterna ocultarPassword(). (S4) -->
-              <button mat-icon-button matSuffix type="button" (click)="ocultarPassword.set(!ocultarPassword())"> <!-- botón visibilidad (S4) -->
-                <mat-icon>{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S4) -->
+              <button mat-icon-button matSuffix type="button" (click)="ocultarPassword.set(!ocultarPassword())"> <!-- botón visibilidad (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:84 -->
+                <mat-icon>{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:84 -->
               </button> <!-- cierra botón (S4) -->
               <!-- Error de contraseña. (S4) -->
               @if (form.controls.password.touched && form.controls.password.invalid) {
-                <mat-error>8+ caracteres, 1 mayúscula y 1 número</mat-error> <!-- error contraseña (S4) -->
+                <mat-error>8+ caracteres, 1 mayúscula y 1 número</mat-error> <!-- error contraseña (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:129 -->
               }
-            </mat-form-field> <!-- cierra campo contraseña (S4) -->
+            </mat-form-field> <!-- cierra campo contraseña (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
             <!-- Campo repetir contraseña. (S4) -->
-            <mat-form-field appearance="outline"> <!-- campo repetir (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo repetir (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
               <mat-label>Repetir contraseña</mat-label> <!-- etiqueta (S4) -->
               <!-- Entrada enlazada a repetirPassword. (S4) -->
-              <input matInput formControlName="repetirPassword" [type]="ocultarRepetir() ? 'password' : 'text'" /> <!-- input repetir (S4) -->
+              <input matInput formControlName="repetirPassword" [type]="ocultarRepetir() ? 'password' : 'text'" /> <!-- input repetir (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:86, frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:108 -->
               <!-- Botón que alterna ocultarRepetir(). (S4) -->
-              <button mat-icon-button matSuffix type="button" (click)="ocultarRepetir.set(!ocultarRepetir())"> <!-- botón visibilidad repetir (S4) -->
-                <mat-icon>{{ ocultarRepetir() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S4) -->
+              <button mat-icon-button matSuffix type="button" (click)="ocultarRepetir.set(!ocultarRepetir())"> <!-- botón visibilidad repetir (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:86 -->
+                <mat-icon>{{ ocultarRepetir() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:86 -->
               </button> <!-- cierra botón (S4) -->
               <!-- Error si las contraseñas no coinciden. (S4) -->
               @if (form.touched && form.hasError('passwordsNoCoinciden')) {
-                <mat-error>Las contraseñas no coinciden</mat-error> <!-- error no coinciden (S4) -->
+                <mat-error>Las contraseñas no coinciden</mat-error> <!-- error no coinciden (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:129 -->
               }
-            </mat-form-field> <!-- cierra campo repetir (S4) -->
+            </mat-form-field> <!-- cierra campo repetir (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
           </div> <!-- cierra fila (S4) -->
 
           <!-- Fila fecha y perfil. (S4) -->
           <div class="form__row"> <!-- fila fecha/perfil (S4) -->
             <!-- Campo fecha de nacimiento. (S4) -->
-            <mat-form-field appearance="outline"> <!-- campo fecha (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo fecha (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
               <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta (S4) -->
               <!-- Entrada enlazada a fechaNacimiento. (S4) -->
-              <input matInput formControlName="fechaNacimiento" type="date" /> <!-- input fecha (S4) -->
-            </mat-form-field> <!-- cierra campo fecha (S4) -->
+              <input matInput formControlName="fechaNacimiento" type="date" /> <!-- input fecha (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:109 -->
+            </mat-form-field> <!-- cierra campo fecha (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
             <!-- Grupo de selección de perfil. (S4) -->
-            <div class="perfil-radio"> <!-- grupo radio perfil (S4) -->
-              <label class="perfil-radio__label">Perfil</label> <!-- etiqueta perfil (S4) -->
+            <div class="perfil-radio"> <!-- grupo radio perfil (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
+              <label class="perfil-radio__label">Perfil</label> <!-- etiqueta perfil (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
               <!-- Grupo de radios enlazado a perfil. (S4) -->
-              <mat-radio-group formControlName="perfil" aria-label="Perfil del usuario"> <!-- radio group perfil (S4) -->
+              <mat-radio-group formControlName="perfil" aria-label="Perfil del usuario"> <!-- radio group perfil (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
                 <!-- Opción usuario. (S4) -->
                 <mat-radio-button value="usuario">Usuario</mat-radio-button> <!-- opción usuario (S4) -->
                 <!-- Opción administrador. (S4) -->
@@ -131,18 +131,18 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
           </div> <!-- cierra fila (S4) -->
 
           <!-- Campo descripción. (S4) -->
-          <mat-form-field appearance="outline"> <!-- campo descripción (S4) -->
+          <mat-form-field appearance="outline"> <!-- campo descripción (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
             <mat-label>Descripción breve</mat-label> <!-- etiqueta (S4) -->
             <!-- Área de texto enlazada a descripcion. (S4) -->
-            <textarea matInput formControlName="descripcion" rows="2" maxlength="200"></textarea> <!-- textarea descripción (S4) -->
-          </mat-form-field> <!-- cierra campo descripción (S4) -->
+            <textarea matInput formControlName="descripcion" rows="2" maxlength="200"></textarea> <!-- textarea descripción (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:110 -->
+          </mat-form-field> <!-- cierra campo descripción (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
 
           <!-- Zona de imagen de perfil. (S4) -->
           <div class="imagen-campo"> <!-- zona imagen (S4) -->
             <!-- Etiqueta de la imagen. (S4) -->
-            <label class="imagen-campo__label" for="imagenPerfilAdmin">Imagen de perfil (opcional)</label> <!-- etiqueta imagen (S4) -->
+            <label class="imagen-campo__label" for="imagenPerfilAdmin">Imagen de perfil (opcional)</label> <!-- etiqueta imagen (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
             <!-- Input de archivo que llama seleccionarArchivo(). (S4) -->
-            <input #imgInput id="imagenPerfilAdmin" type="file" accept="image/*" (change)="seleccionarArchivo($event)" /> <!-- input archivo (S4) -->
+            <input #imgInput id="imagenPerfilAdmin" type="file" accept="image/*" (change)="seleccionarArchivo($event)" /> <!-- input archivo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:137 -->
             <!-- Si hay previsualización, la muestra. (S4) -->
             @if (previsualizacion(); as prev) {
               <!-- Contenedor de la previsualización. (S4) -->
@@ -150,17 +150,17 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
                 <!-- Imagen de previsualización. (S4) -->
                 <img [src]="prev" alt="Previsualización" /> <!-- imagen preview (S4) -->
                 <!-- Botón que llama quitarImagen(). (S4) -->
-                <button mat-button type="button" (click)="quitarImagen(imgInput)">Quitar</button> <!-- botón quitar (S4) -->
+                <button mat-button type="button" (click)="quitarImagen(imgInput)">Quitar</button> <!-- botón quitar (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:161 -->
               </div> <!-- cierra preview (S4) -->
             }
           </div> <!-- cierra zona imagen (S4) -->
 
           <!-- Botón de alta; se deshabilita mientras guardando(). (S4) -->
-          <button mat-flat-button color="primary" type="submit" [disabled]="guardando()"> <!-- botón crear usuario (S4) -->
+          <button mat-flat-button color="primary" type="submit" [disabled]="guardando()"> <!-- botón crear usuario (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:82 -->
             <!-- Spinner o texto según guardando(). (S4) -->
-            @if (guardando()) { <mat-spinner diameter="18" /> } @else { Crear usuario } <!-- spinner o texto (S4) -->
+            @if (guardando()) { <mat-spinner diameter="18" /> } @else { Crear usuario } <!-- spinner o texto (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:82 -->
           </button> <!-- cierra botón (S4) -->
-        </form> <!-- cierra formulario (S4) -->
+        </form> <!-- cierra formulario (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:98 -->
       </mat-card-content> <!-- cierra contenido (S4) -->
     </mat-card> <!-- cierra tarjeta alta (S4) -->
 
@@ -171,7 +171,7 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
         <!-- Título de la tabla. (S4) -->
         <mat-card-title>Usuarios registrados</mat-card-title> <!-- título registrados (S4) -->
         <!-- Cantidad de usuarios. (S4) -->
-        <mat-card-subtitle>{{ usuarios().length }} usuarios</mat-card-subtitle> <!-- cantidad usuarios (S4) -->
+        <mat-card-subtitle>{{ usuarios().length }} usuarios</mat-card-subtitle> <!-- cantidad usuarios (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:78 -->
       </mat-card-header> <!-- cierra cabecera (S4) -->
       <mat-card-content> <!-- abre contenido (S4) -->
         <!-- Mientras carga, muestra un spinner. (S4) -->
@@ -181,7 +181,7 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
           <!-- Contenedor de la tabla. (S4) -->
           <div class="tabla-wrap"> <!-- abre tabla wrap (S4) -->
             <!-- Tabla enlazada a usuarios(). (S4) -->
-            <table mat-table [dataSource]="usuarios()" class="tabla"> <!-- tabla usuarios (S4) -->
+            <table mat-table [dataSource]="usuarios()" class="tabla"> <!-- tabla usuarios (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:78 -->
               <!-- Columna usuario. (S4) -->
               <ng-container matColumnDef="usuario"> <!-- columna usuario (S4) -->
                 <!-- Encabezado de la columna usuario. (S4) -->
@@ -189,11 +189,11 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
                 <!-- Celda usuario; aplica appResaltarEstado. (S4) -->
                 <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda usuario (S4) -->
                   <!-- Enlace al perfil del usuario. (S4) -->
-                  <a class="usuario-cell" [routerLink]="['/perfil', u._id]" [attr.aria-label]="'Ver perfil de ' + u.nombreUsuario"> <!-- enlace perfil (S4) -->
+                  <a class="usuario-cell" [routerLink]="['/perfil', u._id]" [attr.aria-label]="'Ver perfil de ' + u.nombreUsuario"> <!-- enlace perfil (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:103, frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
                     <!-- Si tiene imagen, la muestra. (S4) -->
                     @if (u.imagenPerfil) {
                       <!-- Avatar con imagen y fallback. (S4) -->
-                      <img class="avatar" [src]="urlImagen(u.imagenPerfil)" [alt]="u.nombreUsuario" appImagenFallback /> <!-- avatar imagen (S4) -->
+                      <img class="avatar" [src]="urlImagen(u.imagenPerfil)" [alt]="u.nombreUsuario" appImagenFallback /> <!-- avatar imagen (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:92, frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:103 -->
                     <!-- Si no tiene imagen, usa placeholder. (S4) -->
                     } @else {
                       <!-- Avatar de placeholder con ícono. (S4) -->
@@ -202,28 +202,28 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
                     <!-- Datos del usuario. (S4) -->
                     <div> <!-- datos usuario (S4) -->
                       <!-- Nombre completo. (S4) -->
-                      <strong>{{ u.nombre }} {{ u.apellido }}</strong> <!-- nombre completo (S4) -->
+                      <strong>{{ u.nombre }} {{ u.apellido }}</strong> <!-- nombre completo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:101, frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:100 -->
                       <!-- Alias con @. (S4) -->
-                      <span>&#64;{{ u.nombreUsuario }}</span> <!-- alias (S4) -->
+                      <span>&#64;{{ u.nombreUsuario }}</span> <!-- alias (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:103 -->
                     </div> <!-- cierra datos (S4) -->
                   </a> <!-- cierra enlace (S4) -->
                 </td> <!-- cierra celda usuario (S4) -->
               </ng-container> <!-- cierra columna usuario (S4) -->
 
               <!-- Columna correo. (S4) -->
-              <ng-container matColumnDef="correo"> <!-- columna correo (S4) -->
+              <ng-container matColumnDef="correo"> <!-- columna correo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:102 -->
                 <th mat-header-cell *matHeaderCellDef>Correo</th> <!-- encabezado correo (S4) -->
                 <!-- Celda correo. (S4) -->
-                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false">{{ u.correo }}</td> <!-- celda correo (S4) -->
+                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false">{{ u.correo }}</td> <!-- celda correo (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:102 -->
               </ng-container> <!-- cierra columna correo (S4) -->
 
               <!-- Columna perfil. (S4) -->
-              <ng-container matColumnDef="perfil"> <!-- columna perfil (S4) -->
+              <ng-container matColumnDef="perfil"> <!-- columna perfil (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
                 <th mat-header-cell *matHeaderCellDef>Perfil</th> <!-- encabezado perfil (S4) -->
                 <!-- Celda perfil. (S4) -->
                 <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda perfil (S4) -->
                   <!-- Chip con el perfil. (S4) -->
-                  <mat-chip-set><mat-chip [highlighted]="u.perfil === 'administrador'">{{ u.perfil }}</mat-chip></mat-chip-set> <!-- chip perfil (S4) -->
+                  <mat-chip-set><mat-chip [highlighted]="u.perfil === 'administrador'">{{ u.perfil }}</mat-chip></mat-chip-set> <!-- chip perfil (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:111 -->
                 </td> <!-- cierra celda perfil (S4) -->
               </ng-container> <!-- cierra columna perfil (S4) -->
 
@@ -247,16 +247,16 @@ Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compa
                 <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda acciones (S4) -->
                   <!-- Botón que llama cambiarEstado(). (S4) -->
                   <button mat-stroked-button type="button" [color]="u.activo === false ? 'primary' : 'warn'"
-                    (click)="cambiarEstado(u)"> <!-- cierra etiqueta botón (S4) -->
+                    (click)="cambiarEstado(u)"> <!-- cierra etiqueta botón (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:215 -->
                     {{ u.activo === false ? 'Habilitar' : 'Deshabilitar' }} <!-- texto botón (S4) -->
                   </button> <!-- cierra botón (S4) -->
                 </td> <!-- cierra celda acciones (S4) -->
               </ng-container> <!-- cierra columna acciones (S4) -->
 
               <!-- Fila de encabezado de la tabla. (S4) -->
-              <tr mat-header-row *matHeaderRowDef="columnas"></tr> <!-- fila encabezado (S4) -->
+              <tr mat-header-row *matHeaderRowDef="columnas"></tr> <!-- fila encabezado (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:90 -->
               <!-- Fila de datos de la tabla. (S4) -->
-              <tr mat-row *matRowDef="let row; columns: columnas;"></tr> <!-- fila datos (S4) -->
+              <tr mat-row *matRowDef="let row; columns: columnas;"></tr> <!-- fila datos (S4); extra?do de frontend/src/app/features/dashboard/usuarios/usuarios.component.ts:90 -->
             </table> <!-- cierra tabla (S4) -->
           </div> <!-- cierra tabla wrap (S4) -->
         }

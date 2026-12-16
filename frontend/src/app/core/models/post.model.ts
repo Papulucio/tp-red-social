@@ -15,7 +15,7 @@ import { User } from './user.model';
 
 // Resumen de autor reutilizado en publicaciones y comentarios.
 export type AutorResumen = Pick< // tipo con los datos mínimos del autor
-  User, // toma del tipo User
+  User, // toma del tipo User; extra?do de frontend/src/app/core/models/user.model.ts:13
   '_id' | 'nombre' | 'apellido' | 'nombreUsuario' | 'imagenPerfil' // campos elegidos del usuario
 >; // cierra el Pick
  // cierra el tipo

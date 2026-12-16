@@ -12,7 +12,7 @@ import { AuthService } from '../services/auth.service';
 
 // Guard funcional de invitado; usado en app.routes.ts:19 y :19.
 export const guestGuard: CanActivateFn = () => { // guard que exige no tener sesión (S1)
-  const auth = inject(AuthService); // inyecta AuthService
+  const auth = inject(AuthService); // inyecta AuthService; extra?do de frontend/src/app/core/services/auth.service.ts:46
   const router = inject(Router); // inyecta Router
 
   return auth.cuandoInicializado$.pipe( // espera a que la sesión esté inicializada

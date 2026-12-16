@@ -49,7 +49,7 @@ import { Comentario, Post, PostDocument } from './schemas/post.schema.js';
 const AUTOR_SELECT = 'nombre apellido nombreUsuario imagenPerfil'; // campos del autor que se traen en los populate ((S2))
 const LIMITE_COMENTARIOS = 5; // límite por defecto de comentarios por página
 
-type ComentarioConId = Comentario & { _id: Types.ObjectId }; // tipo de comentario con su _id
+type ComentarioConId = Comentario & { _id: Types.ObjectId }; // tipo de comentario con su _id; extra?do de backend/src/posts/schemas/post.schema.ts:20
 
 // Interfaz de respuesta de comentario; usada como retorno en posts.service.ts:528.
 export interface ComentarioResponse { // interfaz de respuesta de comentario
@@ -64,16 +64,16 @@ export interface ComentarioResponse { // interfaz de respuesta de comentario
 // Clase del servicio de publicaciones; inyectada en posts.controller.ts:55.
 export class PostsService { // clase del servicio de publicaciones
   constructor( // constructor con modelos inyectados
-    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>, // modelo Post
-    @InjectModel(Like.name) private readonly likeModel: Model<LikeDocument>, // modelo Like
-    @InjectModel(Compartido.name) // @InjectModel del modelo Compartido
-    private readonly compartidoModel: Model<CompartidoDocument>, // modelo Compartido
-    private readonly usersService: UsersService, // UsersService para validar destinatarios
+    @InjectModel(Post.name) private readonly postModel: Model<PostDocument>, // modelo Post; extra?do de backend/src/posts/schemas/post.schema.ts:39, backend/src/posts/schemas/post.schema.ts:16
+    @InjectModel(Like.name) private readonly likeModel: Model<LikeDocument>, // modelo Like; extra?do de backend/src/posts/schemas/like.schema.ts:18, backend/src/posts/schemas/like.schema.ts:14
+    @InjectModel(Compartido.name) // @InjectModel del modelo Compartido; extra?do de backend/src/posts/schemas/compartido.schema.ts:18
+    private readonly compartidoModel: Model<CompartidoDocument>, // modelo Compartido; extra?do de backend/src/posts/schemas/compartido.schema.ts:14
+    private readonly usersService: UsersService, // UsersService para validar destinatarios; extra?do de backend/src/users/users.service.ts:53
   ) {} // cierra el constructor
 
   // Método create; llamado desde posts.controller.ts:66.
   async create( // crea una publicación (S2)
-    dto: CreatePostDto, // DTO validado
+    dto: CreatePostDto, // DTO validado; extra?do de backend/src/posts/dto/create-post.dto.ts:12
     userId: string, // id del usuario autor
     file?: Express.Multer.File, // archivo opcional
   ) { // cierra la firma
@@ -89,7 +89,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra create
 
   // Método findAll; llamado desde posts.controller.ts:72.
-  async findAll(query: QueryPostsDto, currentUserId?: string) { // lista publicaciones con filtros y orden (S2)
+  async findAll(query: QueryPostsDto, currentUserId?: string) { // lista publicaciones con filtros y orden; extra?do de backend/src/posts/dto/query-posts.dto.ts:23 (S2)
     const filter = query.userId // filtra por autor si se pidió, si no solo activas
       ? { activo: true, autor: new Types.ObjectId(query.userId) } // condición por autor
       : { activo: true }; // condición solo activas
@@ -98,7 +98,7 @@ export class PostsService { // clase del servicio de publicaciones
     const offset = query.page ? (query.page - 1) * limit : (query.offset ?? 0); // calcula offset desde page u offset
     const total = await this.postModel.countDocuments(filter).exec(); // cuenta el total de coincidencias
 
-    let publicaciones: PostDocument[]; // declara el array de publicaciones
+    let publicaciones: PostDocument[]; // declara el array de publicaciones; extra?do de backend/src/posts/schemas/post.schema.ts:16
 
     if (query.sort === 'likes') { // si ordena por likes
       publicaciones = await this.findOrdenado( // busca usando agregación por cantidad de likes (S2)
@@ -163,7 +163,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra findOne
 
   // Método remove; llamado desde posts.controller.ts:120.
-  async remove(id: string, user: AuthUser) { // elimina lógicamente una publicación (S2)
+  async remove(id: string, user: AuthUser) { // elimina lógicamente una publicación; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9 (S2)
     const post = await this.getActivePost(id); // busca la publicación activa
 
     const esAutor = post.autor.toString() === user.userId; // verifica si es el autor
@@ -182,7 +182,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra remove
 
   // Método like; llamado desde posts.controller.ts:127.
-  async like(id: string, user: AuthUser) { // da me gusta a una publicación (S2)
+  async like(id: string, user: AuthUser) { // da me gusta a una publicación; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9 (S2)
     const post = await this.getActivePost(id); // busca la publicación activa
 
     const yaDio = post.meGusta.some((u) => u.toString() === user.userId); // verifica si ya dio like
@@ -203,7 +203,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra like
 
   // Método unlike; llamado desde posts.controller.ts:134.
-  async unlike(id: string, user: AuthUser) { // quita el me gusta (S2)
+  async unlike(id: string, user: AuthUser) { // quita el me gusta; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9 (S2)
     const post = await this.getActivePost(id); // busca la publicación activa
 
     const indice = post.meGusta.findIndex((u) => u.toString() === user.userId); // busca el índice del usuario en meGusta
@@ -228,7 +228,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra unlike
 
   // Método guardar; llamado desde posts.controller.ts:141.
-  async guardar(id: string, user: AuthUser) { // guarda una publicación (S6)
+  async guardar(id: string, user: AuthUser) { // guarda una publicación; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9 (S6)
     const post = await this.getActivePost(id); // busca la publicación activa
     const yaGuardada = post.guardados.some((u) => u.toString() === user.userId); // verifica si ya estaba guardada
     if (yaGuardada) { // si ya está guardada
@@ -241,7 +241,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra guardar
 
   // Método quitarGuardado; llamado desde posts.controller.ts:148 y :119.
-  async quitarGuardado(id: string, user: AuthUser) { // quita una publicación de guardados (S6)
+  async quitarGuardado(id: string, user: AuthUser) { // quita una publicación de guardados; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9 (S6)
     const post = await this.getActivePost(id); // busca la publicación activa
     const indice = post.guardados.findIndex((u) => u.toString() === user.userId); // busca el índice del usuario en guardados
     if (indice === -1) { // si no estaba guardada
@@ -254,7 +254,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra quitarGuardado
 
   // Método listarGuardadas; llamado desde posts.controller.ts:78.
-  async listarGuardadas(query: QueryPostsDto, user: AuthUser) { // lista las publicaciones guardadas por el usuario (S6)
+  async listarGuardadas(query: QueryPostsDto, user: AuthUser) { // lista las publicaciones guardadas por el usuario; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9, backend/src/posts/dto/query-posts.dto.ts:23 (S6)
     const filter = { // filtro de activas
       activo: true, // condición
       guardados: new Types.ObjectId(user.userId), // guardadas por el usuario
@@ -283,7 +283,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra listarGuardadas
 
   // Método compartir; llamado desde posts.controller.ts:166.
-  async compartir(id: string, user: AuthUser, dto: SharePostDto) { // comparte una publicación con otro usuario (S6)
+  async compartir(id: string, user: AuthUser, dto: SharePostDto) { // comparte una publicación con otro usuario; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9, backend/src/posts/dto/share-post.dto.ts:11 (S6)
     const post = await this.getActivePost(id); // busca la publicación activa
     if (!isValidObjectId(dto.usuarioDestinoId)) { // valida el id del destinatario
       throw new BadRequestException('El usuario destino no es válido'); // lanza error
@@ -292,7 +292,7 @@ export class PostsService { // clase del servicio de publicaciones
       throw new BadRequestException('No podés compartir una publicación con vos mismo'); // lanza error
     } // cierra el if
 
-    const receptor = await this.usersService.findById(dto.usuarioDestinoId); // busca al usuario destinatario
+    const receptor = await this.usersService.findById(dto.usuarioDestinoId); // busca al usuario destinatario; extra?do de backend/src/users/users.service.ts:89
     if (!receptor.activo) { // si el destinatario no está activo
       throw new BadRequestException('El usuario destino no está disponible'); // lanza error
     } // cierra el if
@@ -322,7 +322,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra compartir
 
   // Método listarCompartidosConmigo; llamado desde posts.controller.ts:87.
-  async listarCompartidosConmigo(query: QueryPostsDto, user: AuthUser) { // lista publicaciones compartidas conmigo (S6)
+  async listarCompartidosConmigo(query: QueryPostsDto, user: AuthUser) { // lista publicaciones compartidas conmigo; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9, backend/src/posts/dto/query-posts.dto.ts:23 (S6)
     const filter = { receptor: new Types.ObjectId(user.userId) }; // filtro por receptor
     const limit = query.limit ?? 10; // límite
     const offset = query.page ? (query.page - 1) * limit : (query.offset ?? 0); // offset
@@ -344,7 +344,7 @@ export class PostsService { // clase del servicio de publicaciones
 
     const items = compartidos // mapea los compartidos
       .map((item) => { // por cada item
-        const publicacion = item.publicacion as unknown as PostDocument | null; // toma la publicación poblada
+        const publicacion = item.publicacion as unknown as PostDocument | null; // toma la publicación poblada; extra?do de backend/src/posts/schemas/post.schema.ts:16
         if (!publicacion || (publicacion as unknown as { activo?: boolean }).activo === false) { // si no existe o está inactiva
           return null; // la descarta
         } // cierra el if
@@ -369,7 +369,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra listarCompartidosConmigo
 
   // Método listComments; llamado desde posts.controller.ts:96.
-  async listComments(id: string, query: QueryCommentsDto) { // lista comentarios paginados (S3)
+  async listComments(id: string, query: QueryCommentsDto) { // lista comentarios paginados; extra?do de backend/src/posts/dto/query-comments.dto.ts:13 (S3)
     const post = await this.getActivePost(id); // busca la publicación activa
     await post.populate({ path: 'comentarios.autor', select: AUTOR_SELECT }); // popula autores de comentarios
 
@@ -396,7 +396,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra listComments
 
   // Método addComment; llamado desde posts.controller.ts:177.
-  async addComment(id: string, user: AuthUser, dto: CreateCommentDto) { // agrega un comentario (S3)
+  async addComment(id: string, user: AuthUser, dto: CreateCommentDto) { // agrega un comentario; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9, backend/src/posts/dto/create-comment.dto.ts:11 (S3)
     const post = await this.getActivePost(id); // busca la publicación activa
     const comentarios = post.comentarios as Types.DocumentArray<ComentarioConId>; // toma el array de comentarios tipado
 
@@ -412,7 +412,7 @@ export class PostsService { // clase del servicio de publicaciones
 
     const guardado = comentarios.id(comentario._id.toString()); // recupera el comentario guardado por id
     if (!guardado) { // si no se encontró
-      throw new NotFoundException('Comentario no encontrado'); // lanza 404
+      throw new NotFoundException('Comentario no encontrado'); // lanza 404; extra?do de backend/src/posts/schemas/post.schema.ts:20
     } // cierra el if
     return this.aComentarioResponse(guardado as ComentarioConId); // devuelve el comentario normalizado
   } // cierra addComment
@@ -421,15 +421,15 @@ export class PostsService { // clase del servicio de publicaciones
   async editComment( // edita un comentario (S3)
     pubId: string, // id de la publicación
     commentId: string, // id del comentario
-    dto: UpdateCommentDto, // nuevo texto
-    user: AuthUser, // usuario
+    dto: UpdateCommentDto, // nuevo texto; extra?do de backend/src/posts/dto/update-comment.dto.ts:11
+    user: AuthUser, // usuario; extra?do de backend/src/auth/interfaces/auth-user.interface.ts:9
   ) { // cierra la firma
     const post = await this.getPostPorComentario(pubId, commentId); // busca la publicación que contiene el comentario
     const comentarios = post.comentarios as Types.DocumentArray<ComentarioConId>; // toma el array de comentarios
     const comentario = comentarios.id(commentId); // busca el comentario por id
 
     if (!comentario) { // si no existe
-      throw new NotFoundException('Comentario no encontrado'); // lanza 404
+      throw new NotFoundException('Comentario no encontrado'); // lanza 404; extra?do de backend/src/posts/schemas/post.schema.ts:20
     } // cierra el if
     if (comentario.autor.toString() !== user.userId) { // si no es el autor
       throw new ForbiddenException( // lanza 403
@@ -444,7 +444,7 @@ export class PostsService { // clase del servicio de publicaciones
 
     const actualizado = comentarios.id(commentId); // recupera el comentario actualizado
     if (!actualizado) { // si no existe
-      throw new NotFoundException('Comentario no encontrado'); // lanza 404
+      throw new NotFoundException('Comentario no encontrado'); // lanza 404; extra?do de backend/src/posts/schemas/post.schema.ts:20
     } // cierra el if
     return this.aComentarioResponse(actualizado as ComentarioConId); // devuelve el comentario normalizado
   } // cierra editComment
@@ -456,7 +456,7 @@ export class PostsService { // clase del servicio de publicaciones
     addFields: Record<string, unknown>, // campos agregados
     offset: number, // offset
     limit: number, // límite
-  ): Promise<PostDocument[]> { // cierra la firma
+  ): Promise<PostDocument[]> { // cierra la firma; extra?do de backend/src/posts/schemas/post.schema.ts:16
     const ordenados = (await this.postModel.aggregate([ // agrega con pipeline
       { $match: filter }, // filtra
       { $addFields: addFields }, // agrega campos calculados
@@ -480,11 +480,11 @@ export class PostsService { // clase del servicio de publicaciones
     ); // cierra el mapa
     return ids // devuelve en el orden del aggregate
       .map((id) => porId.get(id.toString())) // mapea ids
-      .filter(Boolean) as PostDocument[]; // filtra nulos
+      .filter(Boolean) as PostDocument[]; // filtra nulos; extra?do de backend/src/posts/schemas/post.schema.ts:16
   } // cierra findOrdenado
 
   // Método privado getActivePost; se usa en este archivo en posts.service.ts:202, posts.service.ts:186, posts.service.ts:207, posts.service.ts:232, posts.service.ts:245, posts.service.ts:287, posts.service.ts:373 y posts.service.ts:400. (S2)
-  private async getActivePost(id: string): Promise<PostDocument> { // obtiene una publicación activa o lanza 404
+  private async getActivePost(id: string): Promise<PostDocument> { // obtiene una publicación activa o lanza 404; extra?do de backend/src/posts/schemas/post.schema.ts:16
     if (!isValidObjectId(id)) { // valida el id
       throw new NotFoundException('Publicación no encontrada'); // lanza 404
     } // cierra el if
@@ -499,9 +499,9 @@ export class PostsService { // clase del servicio de publicaciones
   private async getPostPorComentario( // busca la publicación que contiene un comentario
     pubId: string, // id de la publicación
     commentId: string, // id del comentario
-  ): Promise<PostDocument> { // cierra la firma
+  ): Promise<PostDocument> { // cierra la firma; extra?do de backend/src/posts/schemas/post.schema.ts:16
     if (!isValidObjectId(pubId) || !isValidObjectId(commentId)) { // valida ambos ids
-      throw new NotFoundException('Comentario no encontrado'); // lanza 404
+      throw new NotFoundException('Comentario no encontrado'); // lanza 404; extra?do de backend/src/posts/schemas/post.schema.ts:20
     } // cierra el if
 
     const post = await this.postModel // busca la publicación
@@ -513,7 +513,7 @@ export class PostsService { // clase del servicio de publicaciones
       .exec(); // ejecuta
 
     if (!post) { // si no existe
-      throw new NotFoundException('Comentario no encontrado'); // lanza 404
+      throw new NotFoundException('Comentario no encontrado'); // lanza 404; extra?do de backend/src/posts/schemas/post.schema.ts:20
     } // cierra el if
     return post; // devuelve la publicación
   } // cierra getPostPorComentario
@@ -538,7 +538,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra aComentarioResponse
 
   // Método privado aPostResponse; se usa en este archivo en posts.service.ts:120, posts.service.ts:146, posts.service.ts:281, posts.service.ts:355 y posts.service.ts:524. (S2)
-  private aPostResponse(post: PostDocument | null, currentUserId?: string) { // normaliza una publicación
+  private aPostResponse(post: PostDocument | null, currentUserId?: string) { // normaliza una publicación; extra?do de backend/src/posts/schemas/post.schema.ts:16
     if (!post) { // si no hay publicación
       return null; // devuelve null
     } // cierra el if
@@ -556,7 +556,7 @@ export class PostsService { // clase del servicio de publicaciones
   } // cierra aPostResponse
 
   // Método privado populateOne; se usa en este archivo en posts.service.ts:119, posts.service.ts:153 y posts.service.ts:523. (S2)
-  private populateOne(id: string): Promise<PostDocument | null> { // lee una publicación con populate
+  private populateOne(id: string): Promise<PostDocument | null> { // lee una publicación con populate; extra?do de backend/src/posts/schemas/post.schema.ts:16
     return this.postModel // inicia consulta
       .findById(id) // busca por id
       .populate({ path: 'autor', select: AUTOR_SELECT }) // popula autor

@@ -17,13 +17,13 @@ import { UsersService } from './users.service.js';
 @Module({ // @Module define el módulo Nest
   imports: [ // declara los imports (S1)
     MongooseModule.forFeature([ // registra varios modelos en Mongoose
-      { name: User.name, schema: UserSchema }, // modelo User
-      { name: Post.name, schema: PostSchema }, // modelo Post para traer publicaciones del perfil
-      { name: Visita.name, schema: VisitaSchema }, // modelo Visita
+      { name: User.name, schema: UserSchema }, // modelo User; extra?do de backend/src/users/schemas/user.schema.ts:33, backend/src/users/schemas/user.schema.ts:66
+      { name: Post.name, schema: PostSchema }, // modelo Post para traer publicaciones del perfil; extra?do de backend/src/posts/schemas/post.schema.ts:39, backend/src/posts/schemas/post.schema.ts:72
+      { name: Visita.name, schema: VisitaSchema }, // modelo Visita; extra?do de backend/src/users/schemas/visita.schema.ts:18, backend/src/users/schemas/visita.schema.ts:33
     ]), // cierra el forFeature
   ], // cierra el array de imports
-  controllers: [UsersController], // declara UsersController (S1)
-  providers: [UsersService], // declara UsersService (S1)
-  exports: [UsersService, MongooseModule], // exporta el service y Mongoose para otros módulos (S1)
+  controllers: [UsersController], // declara UsersController; extra?do de backend/src/users/users.controller.ts:46 (S1)
+  providers: [UsersService], // declara UsersService; extra?do de backend/src/users/users.service.ts:53 (S1)
+  exports: [UsersService, MongooseModule], // exporta el service y Mongoose para otros módulos; extra?do de backend/src/users/users.service.ts:53 (S1)
 }) // cierra el decorador Module
 export class UsersModule {} // exporta la clase UsersModule

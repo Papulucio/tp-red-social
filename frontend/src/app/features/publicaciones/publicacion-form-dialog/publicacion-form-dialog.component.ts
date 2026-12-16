@@ -52,9 +52,9 @@ export class PublicacionFormDialogComponent { // clase del diálogo
     MatDialogRef<PublicacionFormDialogComponent>, // tipo de la referencia
   ); // cierra la inyección
   // Servicio de publicaciones inyectado.
-  private readonly postService = inject(PostService); // PostService inyectado
+  private readonly postService = inject(PostService); // PostService inyectado; extra?do de frontend/src/app/core/services/post.service.ts:55
   // Servicio de notificaciones inyectado. ((S2))
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Señal de carga; usada en la plantilla.
   readonly cargando = signal(false); // señal de carga (S2)
@@ -133,11 +133,11 @@ export class PublicacionFormDialogComponent { // clase del diálogo
       formData.append('imagen', this.archivo); // agrega la imagen
     } // cierra el if
 
-    this.postService.crear(formData).subscribe({ // crea la publicación y se suscribe
-      next: (post: Post) => this.dialogRef.close(post), // cierra el diálogo con la publicación
+    this.postService.crear(formData).subscribe({ // crea la publicación y se suscribe; extra?do de frontend/src/app/core/services/post.service.ts:119
+      next: (post: Post) => this.dialogRef.close(post), // cierra el diálogo con la publicación; extra?do de frontend/src/app/core/models/post.model.ts:32
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
-        this.notificacion.error(extraerMensajeError(error)); // muestra el error
+        this.notificacion.error(extraerMensajeError(error)); // muestra el error; extra?do de frontend/src/app/core/utils/error-message.ts:11
       }, // cierra el error
     }); // cierra la suscripción
   } // cierra el método

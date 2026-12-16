@@ -17,9 +17,9 @@ import { Ingreso, IngresoSchema } from './schemas/ingreso.schema.js';
 // Módulo de autenticación; registrado en app.module.ts.
 @Module({ // @Module define el módulo Nest
   imports: [ // declara los imports del módulo (S1)
-    UsersModule, // importa UsersModule para reutilizar UsersService
+    UsersModule, // importa UsersModule para reutilizar UsersService; extra?do de backend/src/users/users.module.ts:29
     MongooseModule.forFeature([ // registra el modelo de Ingreso en Mongoose
-      { name: Ingreso.name, schema: IngresoSchema }, // asocia Ingreso con su schema
+      { name: Ingreso.name, schema: IngresoSchema }, // asocia Ingreso con su schema; extra?do de backend/src/auth/schemas/ingreso.schema.ts:18, backend/src/auth/schemas/ingreso.schema.ts:27
     ]), // cierra el forFeature
     // Configura JwtModule de forma global y asíncrona.
     JwtModule.registerAsync({ // registra JwtModule de forma asíncrona
@@ -33,7 +33,7 @@ import { Ingreso, IngresoSchema } from './schemas/ingreso.schema.js';
       }), // cierra el objeto de opciones
     }), // cierra registerAsync
   ], // cierra el array de imports
-  controllers: [AuthController], // declara AuthController (S1)
-  providers: [AuthService], // declara AuthService como provider (S1)
+  controllers: [AuthController], // declara AuthController; extra?do de backend/src/auth/auth.controller.ts:31 (S1)
+  providers: [AuthService], // declara AuthService como provider; extra?do de backend/src/auth/auth.service.ts:35 (S1)
 }) // cierra el decorador Module
 export class AuthModule {} // exporta la clase AuthModule

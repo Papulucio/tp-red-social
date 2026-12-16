@@ -46,11 +46,11 @@ export class LoginComponent { // clase del componente
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
   // Servicio de autenticación inyectado. ((S1))
-  private readonly auth = inject(AuthService); // AuthService inyectado
+  private readonly auth = inject(AuthService); // AuthService inyectado; extra?do de frontend/src/app/core/services/auth.service.ts:46
   // Router inyectado.
   private readonly router = inject(Router); // Router inyectado
   // Servicio de notificaciones inyectado.
-  private readonly notificacion = inject(NotificationService); // NotificationService inyectado
+  private readonly notificacion = inject(NotificationService); // NotificationService inyectado; extra?do de frontend/src/app/core/services/notification.service.ts:15
 
   // Indica si el envío está en curso; se usa en login.component.html:87,90.
   readonly cargando = signal(false); // señal de carga (S1)
@@ -60,7 +60,7 @@ export class LoginComponent { // clase del componente
   // Formulario reactivo de login.
   readonly form = this.fb.nonNullable.group({ // define el formulario (S1)
     identificador: ['', [Validators.required]], // campo identificador requerido
-    password: ['', [Validators.required, passwordValidator]], // campo password requerido y validado
+    password: ['', [Validators.required, passwordValidator]], // campo password requerido y validado; extra?do de frontend/src/app/core/validators/password.validator.ts:12
   }); // cierra el formulario
 
   // Acceso al control identificador; usado en login.component.html:34,39.
@@ -83,15 +83,15 @@ export class LoginComponent { // clase del componente
     this.cargando.set(true); // activa el estado de carga
     const { identificador, password } = this.form.getRawValue(); // lee los valores del formulario
 
-    this.auth.login(identificador, password).subscribe({ // llama al login y se suscribe
+    this.auth.login(identificador, password).subscribe({ // llama al login y se suscribe; extra?do de frontend/src/app/core/services/auth.service.ts:90
       next: () => { // si responde bien
-        this.notificacion.success('¡Bienvenido de vuelta!'); // muestra notificación de bienvenida
+        this.notificacion.success('¡Bienvenido de vuelta!'); // muestra notificación de bienvenida; extra?do de frontend/src/app/core/services/notification.service.ts:19
         void this.router.navigate(['/publicaciones']); // navega a publicaciones
       }, // cierra el next
       error: (error: unknown) => { // si hay error
         this.cargando.set(false); // quita el estado de carga
         this.notificacion.error( // muestra el error
-          extraerMensajeError(error, 'Credenciales inválidas'), // extrae el mensaje con valor por defecto
+          extraerMensajeError(error, 'Credenciales inválidas'), // extrae el mensaje con valor por defecto; extra?do de frontend/src/app/core/utils/error-message.ts:11
         ); // cierra el mensaje
       }, // cierra el error
     }); // cierra la suscripción

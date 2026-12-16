@@ -61,6 +61,6 @@ export class CreateUserAdminDto { // clase con los campos y validaciones
   @MaxLength(200) // máximo 200 caracteres
   descripcion?: string; // descripción opcional (S4)
 
-  @IsEnum(Perfil, { message: 'El perfil debe ser usuario o administrador' }) // valida que el perfil sea usuario o administrador
-  perfil: Perfil; // perfil del nuevo usuario (S4)
+  @IsEnum(Perfil, { message: 'El perfil debe ser usuario o administrador' }) // valida que el perfil sea usuario o administrador; extra?do de backend/src/users/schemas/user.schema.ts:17
+  perfil: Perfil; // perfil del nuevo usuario; extra?do de backend/src/users/schemas/user.schema.ts:17 (S4)
 } // cierra la clase

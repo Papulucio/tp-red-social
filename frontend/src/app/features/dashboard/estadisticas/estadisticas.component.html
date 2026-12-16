@@ -12,7 +12,7 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
       <!-- Título. (S4) -->
       <h1>Estadísticas</h1> <!-- título (S4) -->
       <!-- Descripción. (S4) -->
-      <p>Ingresos, visitas a tu perfil y me gusta por rango de fechas.</p> <!-- descripción (S4) -->
+      <p>Ingresos, visitas a tu perfil y me gusta por rango de fechas.</p> <!-- descripción (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:135, frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:76 -->
     </div> <!-- cierra el bloque (S4) -->
   </header> <!-- cierra la cabecera (S4) -->
   <!-- Tarjeta de filtros. (S4) -->
@@ -21,18 +21,18 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
     <mat-card-content class="filtros__content"> <!-- contenido de filtros (S4) -->
       <!-- Campo desde. (S4) -->
       <mat-form-field appearance="outline"> <!-- campo desde (S4) -->
-        <mat-label>Desde</mat-label> <!-- etiqueta desde (S4) -->
+        <mat-label>Desde</mat-label> <!-- etiqueta desde (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:143 -->
         <!-- Entrada de fecha de inicio enlazada a fechaInicio(). (S4) -->
-        <input matInput type="date" [ngModel]="fechaInicio()" (ngModelChange)="fechaInicio.set($event)" /> <!-- input desde (S4) -->
+        <input matInput type="date" [ngModel]="fechaInicio()" (ngModelChange)="fechaInicio.set($event)" /> <!-- input desde (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:55 -->
       </mat-form-field> <!-- cierra campo desde (S4) -->
       <!-- Campo hasta. (S4) -->
       <mat-form-field appearance="outline"> <!-- campo hasta (S4) -->
-        <mat-label>Hasta</mat-label> <!-- etiqueta hasta (S4) -->
+        <mat-label>Hasta</mat-label> <!-- etiqueta hasta (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:143 -->
         <!-- Entrada de fecha de fin enlazada a fechaFin(). (S4) -->
-        <input matInput type="date" [ngModel]="fechaFin()" (ngModelChange)="fechaFin.set($event)" /> <!-- input hasta (S4) -->
+        <input matInput type="date" [ngModel]="fechaFin()" (ngModelChange)="fechaFin.set($event)" /> <!-- input hasta (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:57 -->
       </mat-form-field> <!-- cierra campo hasta (S4) -->
       <!-- Botón que llama cargar(). (S4) -->
-      <button mat-flat-button color="primary" type="button" (click)="cargar()" [disabled]="cargando()"> <!-- botón actualizar (S4) -->
+      <button mat-flat-button color="primary" type="button" (click)="cargar()" [disabled]="cargando()"> <!-- botón actualizar (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:53, frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:110 -->
         <mat-icon aria-hidden="true">refresh</mat-icon> <!-- ícono actualizar (S4) -->
         Actualizar <!-- texto actualizar (S4) -->
       </button> <!-- cierra botón (S4) -->
@@ -42,7 +42,7 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
   <!-- Mientras carga, muestra un spinner. (S4) -->
   @if (cargando()) {
     <!-- Estado de carga. (S4) -->
-    <div class="estado"><mat-spinner diameter="44" aria-label="Cargando estadísticas" /></div> <!-- estado de carga (S4) -->
+    <div class="estado"><mat-spinner diameter="44" aria-label="Cargando estadísticas" /></div> <!-- estado de carga (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:143 -->
   } @else {
     <!-- Cuadrícula de gráficos. (S4) -->
     <div class="charts-grid"> <!-- abre cuadrícula (S4) -->
@@ -50,7 +50,7 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
       <mat-card appearance="outlined" class="chart-card"> <!-- tarjeta ingresos (S4) -->
         <mat-card-header> <!-- cabecera gráfico (S4) -->
           <!-- Título del gráfico. (S4) -->
-          <mat-card-title>Ingresos por usuario</mat-card-title> <!-- título (S4) -->
+          <mat-card-title>Ingresos por usuario</mat-card-title> <!-- título (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:72 -->
           <!-- Subtítulo del gráfico. (S4) -->
           <mat-card-subtitle>Cantidad de inicios de sesión en el período</mat-card-subtitle> <!-- subtítulo (S4) -->
         </mat-card-header> <!-- cierra cabecera (S4) -->
@@ -63,15 +63,15 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
               <!-- Si hay datos de ingresos, dibuja el gráfico. (S4) -->
               @if (ingresosData().labels?.length) {
                 <!-- Gráfico de barras de ingresos. (S4) -->
-                <canvas baseChart [type]="'bar'" [data]="ingresosData()" [options]="barOptions"></canvas> <!-- gráfico de barras (S4) -->
+                <canvas baseChart [type]="'bar'" [data]="ingresosData()" [options]="barOptions"></canvas> <!-- gráfico de barras (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:60, frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:67 -->
               } @else {
                 <!-- Mensaje sin datos. (S4) -->
-                <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos (S4) -->
+                <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:162 -->
               }
             <!-- Si no es administrador. (S4) -->
             } @else {
               <!-- Mensaje de acceso restringido. (S4) -->
-              <p class="sin-datos">Disponible para administradores.</p> <!-- solo administradores (S4) -->
+              <p class="sin-datos">Disponible para administradores.</p> <!-- solo administradores (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:162 -->
             }
           </div> <!-- cierra contenedor (S4) -->
         </mat-card-content> <!-- cierra contenido (S4) -->
@@ -81,7 +81,7 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
       <mat-card appearance="outlined" class="chart-card"> <!-- tarjeta visitas (S4) -->
         <mat-card-header> <!-- cabecera gráfico (S4) -->
           <!-- Título del gráfico. (S4) -->
-          <mat-card-title>Visitas a mi perfil</mat-card-title> <!-- título (S4) -->
+          <mat-card-title>Visitas a mi perfil</mat-card-title> <!-- título (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:72 -->
           <!-- Subtítulo del gráfico. (S4) -->
           <mat-card-subtitle>Visitas recibidas de otros usuarios</mat-card-subtitle> <!-- subtítulo (S4) -->
         </mat-card-header> <!-- cierra cabecera (S4) -->
@@ -90,10 +90,10 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
             <!-- Si hay datos de visitas, dibuja el gráfico. (S4) -->
             @if (visitasData().labels?.length) {
               <!-- Gráfico de líneas de visitas. (S4) -->
-              <canvas baseChart [type]="'line'" [data]="visitasData()" [options]="visitasOptions"></canvas> <!-- gráfico de líneas (S4) -->
+              <canvas baseChart [type]="'line'" [data]="visitasData()" [options]="visitasOptions"></canvas> <!-- gráfico de líneas (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:62, frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:81 -->
             } @else {
               <!-- Mensaje sin datos. (S4) -->
-              <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos (S4) -->
+              <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:162 -->
             }
           </div> <!-- cierra contenedor (S4) -->
         </mat-card-content> <!-- cierra contenido (S4) -->
@@ -103,7 +103,7 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
       <mat-card appearance="outlined" class="chart-card chart-card--wide"> <!-- tarjeta me gusta (S4) -->
         <mat-card-header> <!-- cabecera gráfico (S4) -->
           <!-- Título del gráfico. (S4) -->
-          <mat-card-title>Me gusta por día</mat-card-title> <!-- título (S4) -->
+          <mat-card-title>Me gusta por día</mat-card-title> <!-- título (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:72 -->
           <!-- Subtítulo del gráfico. (S4) -->
           <mat-card-subtitle>Evolución diaria de me gusta otorgados</mat-card-subtitle> <!-- subtítulo (S4) -->
         </mat-card-header> <!-- cierra cabecera (S4) -->
@@ -114,15 +114,15 @@ Se comunica con: estadisticas.component.ts, StatsService y ng2-charts (baseChart
               <!-- Si hay datos de me gusta, dibuja el gráfico. (S4) -->
               @if (likesData().labels?.length) {
                 <!-- Gráfico de líneas de me gusta. (S4) -->
-                <canvas baseChart [type]="'line'" [data]="likesData()" [options]="likesOptions"></canvas> <!-- gráfico de líneas (S4) -->
+                <canvas baseChart [type]="'line'" [data]="likesData()" [options]="likesOptions"></canvas> <!-- gráfico de líneas (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:64, frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:93 -->
               } @else {
                 <!-- Mensaje sin datos. (S4) -->
-                <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos (S4) -->
+                <p class="sin-datos">Sin datos en el rango seleccionado.</p> <!-- sin datos (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:162 -->
               }
             <!-- Si no es administrador. (S4) -->
             } @else {
               <!-- Mensaje de acceso restringido. (S4) -->
-              <p class="sin-datos">Disponible para administradores.</p> <!-- solo administradores (S4) -->
+              <p class="sin-datos">Disponible para administradores.</p> <!-- solo administradores (S4); extra?do de frontend/src/app/features/dashboard/estadisticas/estadisticas.component.ts:162 -->
             }
           </div> <!-- cierra contenedor (S4) -->
         </mat-card-content> <!-- cierra contenido (S4) -->

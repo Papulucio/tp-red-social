@@ -19,7 +19,7 @@ Se comunica con: mi-perfil.component.ts y PublicacionCardComponent.
           <!-- Si tiene imagen de perfil, la muestra. (S2) -->
           @if (user.imagenPerfil) {
             <!-- Imagen de perfil. (S2) -->
-            <img [src]="urlImagen(user.imagenPerfil)" [alt]="'Foto de perfil de ' + user.nombreUsuario" /> <!-- imagen de perfil (S2) -->
+            <img [src]="urlImagen(user.imagenPerfil)" [alt]="'Foto de perfil de ' + user.nombreUsuario" /> <!-- imagen de perfil (S2); extra?do de frontend/src/app/features/mi-perfil/mi-perfil.component.ts:63 -->
           <!-- Si no tiene imagen, muestra iniciales. (S2) -->
           } @else {
             <span aria-hidden="true">{{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}</span> <!-- iniciales (S2) -->
@@ -35,7 +35,7 @@ Se comunica con: mi-perfil.component.ts y PublicacionCardComponent.
         </div> <!-- cierra identidad (S2) -->
 
         <!-- Botón que abre el diálogo de edición. (S2) -->
-        <button mat-flat-button color="primary" type="button" (click)="abrirEditar()"> <!-- botón editar perfil (S2) -->
+        <button mat-flat-button color="primary" type="button" (click)="abrirEditar()"> <!-- botón editar perfil (S2); extra?do de frontend/src/app/features/mi-perfil/mi-perfil.component.ts:106 -->
           <mat-icon aria-hidden="true">edit</mat-icon> <!-- ícono editar (S2) -->
           Editar perfil <!-- texto editar (S2) -->
         </button> <!-- cierra botón (S2) -->
@@ -91,13 +91,13 @@ Se comunica con: mi-perfil.component.ts y PublicacionCardComponent.
       <!-- Cabecera de publicaciones. (S2) -->
       <header class="perfil__publicaciones-cabecera"> <!-- cabecera publicaciones (S2) -->
         <mat-icon aria-hidden="true">collections_bookmark</mat-icon> <!-- ícono publicaciones (S2) -->
-        <h2>Mis últimas publicaciones</h2> <!-- título publicaciones (S2) -->
+        <h2>Mis últimas publicaciones</h2> <!-- título publicaciones (S2); extra?do de frontend/src/app/features/mi-perfil/mi-perfil.component.ts:65 -->
       </header> <!-- cierra cabecera (S2) -->
 
       <!-- Mientras carga, muestra un spinner. (S2) -->
       @if (cargando()) {
         <div class="perfil__estado"> <!-- abre estado carga (S2) -->
-          <mat-spinner diameter="40" aria-label="Cargando publicaciones" /> <!-- spinner (S2) -->
+          <mat-spinner diameter="40" aria-label="Cargando publicaciones" /> <!-- spinner (S2); extra?do de frontend/src/app/features/mi-perfil/mi-perfil.component.ts:65 -->
         </div> <!-- cierra estado carga (S2) -->
       <!-- Si no hay publicaciones, muestra el estado vacío. (S2) -->
       } @else if (publicaciones().length === 0) {

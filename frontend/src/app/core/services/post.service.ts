@@ -54,7 +54,7 @@ export interface CommentQuery { // parámetros de consulta de comentarios
 // Clase del servicio de publicaciones; inyectado en los componentes de publicaciones y perfil.
 export class PostService { // clase del servicio de publicaciones
   private readonly http = inject(HttpClient); // cliente HTTP inyectado
-  private readonly apiUrl = `${environment.apiUrl}/publicaciones`; // url base /publicaciones ((S2))
+  private readonly apiUrl = `${environment.apiUrl}/publicaciones`; // url base /publicaciones ((S2)); extra?do de frontend/src/environments/environment.ts:9
 
   // Lista publicaciones; llamado desde publicaciones.component.ts:126 y mi-perfil.component.ts:91.
   listar(query: PostQuery = {}): Observable<PostListResponse> { // lista publicaciones con filtros

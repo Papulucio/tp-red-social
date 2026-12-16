@@ -5,12 +5,12 @@ Vinculación TS: usa cargando(), perfil(), esPropio(), urlImagen(), authService.
 Se comunica con: perfil.component.ts y PublicacionCardComponent.
 -->
 <!-- Sección principal del perfil. (S5) -->
-<section class="app-container perfil"> <!-- contenedor del perfil (S5) -->
+<section class="app-container perfil"> <!-- contenedor del perfil (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:70 -->
   <!-- Mientras carga, muestra un spinner. (S5) -->
   @if (cargando()) {
     <!-- Estado de carga. (S5) -->
     <div class="perfil__estado"> <!-- abre estado carga (S5) -->
-      <mat-spinner diameter="44" aria-label="Cargando perfil" /> <!-- spinner (S5) -->
+      <mat-spinner diameter="44" aria-label="Cargando perfil" /> <!-- spinner (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:70 -->
     </div> <!-- cierra estado carga (S5) -->
   <!-- Si hay perfil, muestra el contenido. (S5) -->
   } @else if (perfil(); as datos) {
@@ -50,9 +50,9 @@ Se comunica con: perfil.component.ts y PublicacionCardComponent.
         <!-- Si es el perfil propio, permite editar. (S5) -->
         @if (esPropio()) {
           <!-- Botón que abre el diálogo de edición. (S5) -->
-          <button mat-flat-button color="primary" type="button" (click)="abrirEditar()"> <!-- botón editar (S5) -->
+          <button mat-flat-button color="primary" type="button" (click)="abrirEditar()"> <!-- botón editar (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:105 -->
             <mat-icon aria-hidden="true">edit</mat-icon> <!-- ícono editar (S5) -->
-            Editar perfil <!-- texto editar (S5) -->
+            Editar perfil <!-- texto editar (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:70 -->
           </button> <!-- cierra botón (S5) -->
         } <!-- cierra condicional propio (S5) -->
       </div> <!-- cierra cuerpo (S5) -->
@@ -92,7 +92,7 @@ Se comunica con: perfil.component.ts y PublicacionCardComponent.
             <mat-chip-set> <!-- conjunto chips (S5) -->
               <!-- Chip resaltado si es administrador. (S5) -->
               <mat-chip [highlighted]="datos.usuario.perfil === 'administrador'">
-                {{ datos.usuario.perfil === 'administrador' ? 'Administrador' : 'Usuario' }} <!-- texto rol (S5) -->
+                {{ datos.usuario.perfil === 'administrador' ? 'Administrador' : 'Usuario' }} <!-- texto rol (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:70 -->
               </mat-chip> <!-- cierra chip (S5) -->
             </mat-chip-set> <!-- cierra chips (S5) -->
           </div> <!-- cierra contenedor (S5) -->
@@ -112,7 +112,7 @@ Se comunica con: perfil.component.ts y PublicacionCardComponent.
       <header class="perfil__publicaciones-cabecera"> <!-- cabecera publicaciones (S5) -->
         <mat-icon aria-hidden="true">collections_bookmark</mat-icon> <!-- ícono publicaciones (S5) -->
         <!-- Título según si es el perfil propio. (S5) -->
-        <h2>{{ esPropio() ? 'Mis últimas publicaciones' : 'Últimas publicaciones' }}</h2> <!-- título publicaciones (S5) -->
+        <h2>{{ esPropio() ? 'Mis últimas publicaciones' : 'Últimas publicaciones' }}</h2> <!-- título publicaciones (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:75, frontend/src/app/features/perfil/perfil.component.ts:136 -->
       </header> <!-- cierra cabecera (S5) -->
 
       <!-- Si no hay publicaciones, muestra el estado vacío. (S5) -->
@@ -120,7 +120,7 @@ Se comunica con: perfil.component.ts y PublicacionCardComponent.
         <!-- Tarjeta de estado vacío. (S5) -->
         <mat-card class="perfil__vacio" appearance="outlined"> <!-- tarjeta vacía (S5) -->
           <mat-icon aria-hidden="true">post_add</mat-icon> <!-- ícono vacío (S5) -->
-          <p>{{ esPropio() ? 'Todavía no publicaste nada. ¡Animate a compartir!' : 'Este usuario todavía no publicó nada.' }}</p> <!-- texto vacío (S5) -->
+          <p>{{ esPropio() ? 'Todavía no publicaste nada. ¡Animate a compartir!' : 'Este usuario todavía no publicó nada.' }}</p> <!-- texto vacío (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:75 -->
         </mat-card> <!-- cierra tarjeta vacía (S5) -->
       <!-- Lista de publicaciones. (S5) -->
       } @else {
@@ -144,7 +144,7 @@ Se comunica con: perfil.component.ts y PublicacionCardComponent.
     <mat-card class="perfil__vacio" appearance="outlined"> <!-- tarjeta error (S5) -->
       <mat-icon aria-hidden="true">person_off</mat-icon> <!-- ícono error (S5) -->
       <!-- Mensaje de error. (S5) -->
-      <p>No se pudo cargar el perfil solicitado.</p> <!-- mensaje error (S5) -->
+      <p>No se pudo cargar el perfil solicitado.</p> <!-- mensaje error (S5); extra?do de frontend/src/app/features/perfil/perfil.component.ts:70 -->
     </mat-card> <!-- cierra tarjeta error (S5) -->
   }
 </section> <!-- cierra sección (S5) -->

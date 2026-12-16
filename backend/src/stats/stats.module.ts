@@ -19,14 +19,14 @@ import { StatsService } from './stats.service.js';
 @Module({ // @Module define el módulo Nest
   imports: [ // declara los imports (S4)
     MongooseModule.forFeature([ // registra los modelos usados por las estadísticas
-      { name: Post.name, schema: PostSchema }, // modelo Post
-      { name: User.name, schema: UserSchema }, // modelo User
-      { name: Ingreso.name, schema: IngresoSchema }, // modelo Ingreso
-      { name: Visita.name, schema: VisitaSchema }, // modelo Visita
-      { name: Like.name, schema: LikeSchema }, // modelo Like
+      { name: Post.name, schema: PostSchema }, // modelo Post; extra?do de backend/src/posts/schemas/post.schema.ts:39, backend/src/posts/schemas/post.schema.ts:72
+      { name: User.name, schema: UserSchema }, // modelo User; extra?do de backend/src/users/schemas/user.schema.ts:33, backend/src/users/schemas/user.schema.ts:66
+      { name: Ingreso.name, schema: IngresoSchema }, // modelo Ingreso; extra?do de backend/src/auth/schemas/ingreso.schema.ts:18, backend/src/auth/schemas/ingreso.schema.ts:27
+      { name: Visita.name, schema: VisitaSchema }, // modelo Visita; extra?do de backend/src/users/schemas/visita.schema.ts:18, backend/src/users/schemas/visita.schema.ts:33
+      { name: Like.name, schema: LikeSchema }, // modelo Like; extra?do de backend/src/posts/schemas/like.schema.ts:18, backend/src/posts/schemas/like.schema.ts:33
     ]), // cierra el forFeature
   ], // cierra el array de imports
-  controllers: [StatsController], // declara StatsController (S4)
-  providers: [StatsService], // declara StatsService (S4)
+  controllers: [StatsController], // declara StatsController; extra?do de backend/src/stats/stats.controller.ts:25 (S4)
+  providers: [StatsService], // declara StatsService; extra?do de backend/src/stats/stats.service.ts:26 (S4)
 }) // cierra el decorador Module
 export class StatsModule {} // exporta la clase StatsModule

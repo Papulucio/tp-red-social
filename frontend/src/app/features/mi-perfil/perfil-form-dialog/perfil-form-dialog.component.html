@@ -10,7 +10,7 @@ Se comunica con: perfil-form-dialog.component.ts y UserService.actualizar.
 <!-- Contenido del diálogo. (S2) -->
 <mat-dialog-content> <!-- abre el contenido (S2) -->
   <!-- Formulario reactivo; envía con enviar(). (S2) -->
-  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-perfil" novalidate> <!-- formulario (S2) -->
+  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-perfil" novalidate> <!-- formulario (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:131, frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
     <!-- Zona de foto de perfil. (S2) -->
     <div class="foto-perfil"> <!-- zona foto (S2) -->
       <!-- Previsualización de la foto. (S2) -->
@@ -18,7 +18,7 @@ Se comunica con: perfil-form-dialog.component.ts y UserService.actualizar.
         <!-- Si hay previsualización, la muestra. (S2) -->
         @if (previsualizacion()) {
           <!-- Imagen de previsualización. (S2) -->
-          <img [src]="previsualizacion()!" alt="Previsualización de la foto de perfil" /> <!-- imagen preview (S2) -->
+          <img [src]="previsualizacion()!" alt="Previsualización de la foto de perfil" /> <!-- imagen preview (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:66 -->
         <!-- Si no hay previsualización, muestra ícono. (S2) -->
         } @else {
           <mat-icon aria-hidden="true">account_circle</mat-icon> <!-- ícono por defecto (S2) -->
@@ -40,56 +40,56 @@ Se comunica con: perfil-form-dialog.component.ts y UserService.actualizar.
     </div> <!-- cierra zona foto (S2) -->
 
     <!-- Cuadrícula de nombre y apellido. (S2) -->
-    <div class="form-perfil__grid"> <!-- abre cuadrícula (S2) -->
+    <div class="form-perfil__grid"> <!-- abre cuadrícula (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
       <!-- Campo nombre. (S2) -->
-      <mat-form-field appearance="outline"> <!-- campo nombre (S2) -->
+      <mat-form-field appearance="outline"> <!-- campo nombre (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
         <mat-label>Nombre</mat-label> <!-- etiqueta (S2) -->
         <!-- Entrada enlazada a nombre. (S2) -->
-        <input matInput formControlName="nombre" /> <!-- input nombre (S2) -->
+        <input matInput formControlName="nombre" /> <!-- input nombre (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:75 -->
         <!-- Error si el nombre es obligatorio. (S2) -->
         @if (nombre.touched && nombre.hasError('required')) {
-          <mat-error>El nombre es obligatorio</mat-error> <!-- error obligatorio (S2) -->
+          <mat-error>El nombre es obligatorio</mat-error> <!-- error obligatorio (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:75, frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:151 -->
         }
-      </mat-form-field> <!-- cierra campo nombre (S2) -->
+      </mat-form-field> <!-- cierra campo nombre (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
 
       <!-- Campo apellido. (S2) -->
-      <mat-form-field appearance="outline"> <!-- campo apellido (S2) -->
+      <mat-form-field appearance="outline"> <!-- campo apellido (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
         <mat-label>Apellido</mat-label> <!-- etiqueta (S2) -->
         <!-- Entrada enlazada a apellido. (S2) -->
-        <input matInput formControlName="apellido" /> <!-- input apellido (S2) -->
+        <input matInput formControlName="apellido" /> <!-- input apellido (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:76 -->
         <!-- Error si el apellido es obligatorio. (S2) -->
         @if (apellido.touched && apellido.hasError('required')) {
-          <mat-error>El apellido es obligatorio</mat-error> <!-- error obligatorio (S2) -->
+          <mat-error>El apellido es obligatorio</mat-error> <!-- error obligatorio (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:76, frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:151 -->
         }
-      </mat-form-field> <!-- cierra campo apellido (S2) -->
+      </mat-form-field> <!-- cierra campo apellido (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
     </div> <!-- cierra cuadrícula (S2) -->
 
     <!-- Campo fecha de nacimiento. (S2) -->
-    <mat-form-field appearance="outline"> <!-- campo fecha (S2) -->
+    <mat-form-field appearance="outline"> <!-- campo fecha (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
       <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta (S2) -->
       <!-- Entrada enlazada a fechaNacimiento. (S2) -->
-      <input matInput type="date" formControlName="fechaNacimiento" /> <!-- input fecha (S2) -->
+      <input matInput type="date" formControlName="fechaNacimiento" /> <!-- input fecha (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:81 -->
       <!-- Error si la fecha es obligatoria. (S2) -->
       @if (fechaNacimiento.touched && fechaNacimiento.hasError('required')) {
-        <mat-error>La fecha de nacimiento es obligatoria</mat-error> <!-- error obligatorio (S2) -->
+        <mat-error>La fecha de nacimiento es obligatoria</mat-error> <!-- error obligatorio (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:151 -->
       }
-    </mat-form-field> <!-- cierra campo fecha (S2) -->
+    </mat-form-field> <!-- cierra campo fecha (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
 
     <!-- Campo descripción. (S2) -->
-    <mat-form-field appearance="outline"> <!-- campo descripción (S2) -->
+    <mat-form-field appearance="outline"> <!-- campo descripción (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
       <mat-label>Descripción</mat-label> <!-- etiqueta (S2) -->
       <!-- Área de texto enlazada a descripcion. (S2) -->
-      <textarea matInput formControlName="descripcion" rows="3" maxlength="200"></textarea> <!-- textarea descripción (S2) -->
+      <textarea matInput formControlName="descripcion" rows="3" maxlength="200"></textarea> <!-- textarea descripción (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:80 -->
       <!-- Contador de caracteres. (S2) -->
-      <mat-hint align="end">{{ descripcion.value?.length || 0 }}/200</mat-hint> <!-- contador (S2) -->
-    </mat-form-field> <!-- cierra campo descripción (S2) -->
-  </form> <!-- cierra formulario (S2) -->
+      <mat-hint align="end">{{ descripcion.value?.length || 0 }}/200</mat-hint> <!-- contador (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:80 -->
+    </mat-form-field> <!-- cierra campo descripción (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
+  </form> <!-- cierra formulario (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:74 -->
 </mat-dialog-content> <!-- cierra contenido (S2) -->
 
 <!-- Acciones del diálogo. (S2) -->
 <mat-dialog-actions align="end"> <!-- acciones (S2) -->
   <!-- Botón cancelar que llama cerrar(). (S2) -->
-  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar (S2) -->
+  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar (S2); extra?do de frontend/src/app/features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts:126 -->
   <!-- Botón guardar que llama enviar(). (S2) -->
   <button
     mat-flat-button
