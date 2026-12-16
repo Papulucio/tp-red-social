@@ -27,7 +27,7 @@ export class JwtAuthGuard implements CanActivate { // implementa CanActivate
   constructor(private readonly jwtService: JwtService) {} // recibe JwtService por inyección de dependencias
 
   // Método que valida el token y carga el usuario en el request.
-  canActivate(context: ExecutionContext): boolean { // recibe el contexto y devuelve si permite el paso
+  canActivate(context: ExecutionContext): boolean { // recibe el contexto y devuelve si permite el paso (S3)
     const request = context.switchToHttp().getRequest<Request>(); // obtiene el request HTTP de Express
     const token = extraerBearer(request.headers.authorization); // extrae el token del header Authorization usando token.util.ts
 

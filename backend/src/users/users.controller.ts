@@ -1,6 +1,6 @@
 /**
  * Archivo: users/users.controller.ts
- * Propósito: expone por HTTP la gestión de usuarios y perfiles: listar, buscar para compartir, crear, habilitar, deshabilitar, ver perfil y actualizar.
+ * Propósito: expone por HTTP la gestión de usuarios y perfiles: listar, buscar para compartir, crear, habilitar, deshabilitar, ver perfil y actualizar. (S1)
  * Miembros y comunicación:
  *  - findAll
  *  - listarParaCompartir
@@ -46,17 +46,17 @@ import { UsersService } from './users.service.js';
 export class UsersController { // clase controlador de usuarios
   constructor(private readonly usersService: UsersService) {} // inyecta UsersService
 
-  @Get() // define la ruta GET /usuarios
+  @Get() // define la ruta GET /usuarios (S4)
   @UseGuards(AdminGuard) // restringe a administradores
   // Endpoint GET /usuarios solo admin; lo llama el frontend en user.service.ts listar.
-  async findAll() { // manejador que lista usuarios
+  async findAll() { // manejador que lista usuarios (S4)
     const users = await this.usersService.findAll(); // pide todos los usuarios al servicio
     return users.map((user) => user.toJSON()); // devuelve los usuarios serializados
   } // cierra el método
 
   @Get('compartir') // define la ruta GET /usuarios/compartir
   // Endpoint GET /usuarios/compartir; lo llama el frontend en user.service.ts:39.
-  async listarParaCompartir( // manejador para elegir destinatario al compartir
+  async listarParaCompartir( // manejador para elegir destinatario al compartir (S6)
     @GetUser() currentUser: AuthUser, // usuario autenticado inyectado por GetUser
     @Query('buscar') buscar?: string, // texto de búsqueda opcional
   ) { // cierra la firma
@@ -67,12 +67,12 @@ export class UsersController { // clase controlador de usuarios
     return users.map((user) => user.toJSON()); // devuelve los usuarios serializados
   } // cierra el método
 
-  @Post() // define la ruta POST /usuarios
+  @Post() // define la ruta POST /usuarios (S4)
   @UseGuards(AdminGuard) // restringe a administradores
   @HttpCode(HttpStatus.CREATED) // responde 201
   @UseInterceptors(FileInterceptor('imagenPerfil', multerOptions)) // interceptor para subir imagenPerfil
   // Endpoint POST /usuarios solo admin; lo llama el frontend en user.service.ts crear.
-  async create( // manejador de creación de usuario
+  async create( // manejador de creación de usuario (S4)
     @Body() dto: CreateUserAdminDto, // recibe el DTO validado
     @UploadedFile() file?: Express.Multer.File, // recibe el archivo opcional
   ) { // cierra la firma
@@ -103,37 +103,37 @@ export class UsersController { // clase controlador de usuarios
     return user.toJSON(); // devuelve el usuario serializado
   } // cierra el método
 
-  @Delete(':id') // define la ruta DELETE /usuarios/:id
+  @Delete(':id') // define la ruta DELETE /usuarios/:id (S4)
   @UseGuards(AdminGuard) // restringe a administradores
   @HttpCode(HttpStatus.OK) // responde 200
   // Endpoint DELETE /usuarios/:id solo admin; lo llama el frontend en user.service.ts deshabilitar.
-  async disable(@Param('id') id: string) { // manejador que deshabilita un usuario
+  async disable(@Param('id') id: string) { // manejador que deshabilita un usuario (S4)
     const user = await this.usersService.setActivo(id, false); // marca al usuario como inactivo
     return user.toJSON(); // devuelve el usuario serializado
   } // cierra el método
 
   @Post(':id/habilitar') // define la ruta POST /usuarios/:id/habilitar
   @UseGuards(AdminGuard) // restringe a administradores
-  @HttpCode(HttpStatus.OK) // responde 200
+  @HttpCode(HttpStatus.OK) // responde 200 (S4)
   // Endpoint POST /usuarios/:id/habilitar solo admin; lo llama el frontend en user.service.ts habilitar.
-  async enable(@Param('id') id: string) { // manejador que habilita un usuario
+  async enable(@Param('id') id: string) { // manejador que habilita un usuario (S4)
     const user = await this.usersService.setActivo(id, true); // marca al usuario como activo
     return user.toJSON(); // devuelve el usuario serializado
   } // cierra el método
 
   @Get(':id') // define la ruta GET /usuarios/:id
   // Endpoint GET /usuarios/:id; lo llama el frontend en user.service.ts obtenerPerfil.
-  async findOne( // manejador que obtiene un perfil
+  async findOne( // manejador que obtiene un perfil (S5)
     @Param('id') id: string, // id del usuario pedido
     @GetUser() currentUser: AuthUser, // usuario autenticado
   ) { // cierra la firma
     return this.usersService.obtenerPerfil(id, currentUser.userId); // delega en obtenerPerfil y registra visita si corresponde
   } // cierra el método
 
-  @Patch(':id') // define la ruta PATCH /usuarios/:id
+  @Patch(':id') // define la ruta PATCH /usuarios/:id (S4)
   @UseInterceptors(FileInterceptor('imagenPerfil', multerOptions)) // interceptor para subir imagenPerfil
   // Endpoint PATCH /usuarios/:id; lo llama el frontend en user.service.ts actualizar.
-  async update( // manejador de actualización
+  async update( // manejador de actualización (S5)
     @Param('id') id: string, // id del usuario a editar
     @Body() dto: UpdateUserDto, // DTO con campos opcionales
     @GetUser() currentUser: AuthUser, // usuario autenticado

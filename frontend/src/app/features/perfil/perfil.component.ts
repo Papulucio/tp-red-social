@@ -1,6 +1,6 @@
 /**
  * Archivo: features/perfil/perfil.component.ts
- * Propósito: muestra el perfil público de un usuario con sus publicaciones y permite editarlo si es propio.
+ * Propósito: muestra el perfil público de un usuario con sus publicaciones y permite editarlo si es propio. (S5)
  * Miembros y comunicación:
  *  - ngOnInit
  *  - esPropio
@@ -33,8 +33,8 @@ import { PublicacionCardComponent } from '../publicaciones/publicacion-card/publ
 import { PerfilFormDialogComponent } from '../mi-perfil/perfil-form-dialog/perfil-form-dialog.component';
 
 @Component({ // decorador de componente
-  selector: 'app-perfil', // selector app-perfil
-  imports: [ // imports
+  selector: 'app-perfil', // selector app-perfil (S5)
+  imports: [ // imports (S5)
     DatePipe, // pipe de fecha
     PublicacionCardComponent, // tarjeta de publicación
     MatCardModule, // módulo de tarjeta
@@ -44,41 +44,41 @@ import { PerfilFormDialogComponent } from '../mi-perfil/perfil-form-dialog/perfi
     MatDividerModule, // módulo de separador
     MatProgressSpinnerModule, // módulo de spinner
   ], // cierra los imports
-  templateUrl: './perfil.component.html', // plantilla externa
-  styleUrl: './perfil.component.css', // estilos externos
+  templateUrl: './perfil.component.html', // plantilla externa (S5)
+  styleUrl: './perfil.component.css', // estilos externos (S5)
 }) // cierra el decorador
 // Clase del componente de perfil; cargado por las rutas /perfil/:id y /mi-perfil.
 export class PerfilComponent implements OnInit { // clase del componente
   // Ruta activa inyectada.
   private readonly route = inject(ActivatedRoute); // ActivatedRoute inyectado
-  // DestroyRef para cancelar suscripciones.
+  // DestroyRef para cancelar suscripciones. ((S5))
   private readonly destroyRef = inject(DestroyRef); // DestroyRef inyectado
   // Servicio de autenticación inyectado.
   private readonly auth = inject(AuthService); // AuthService inyectado
   // Servicio de usuarios inyectado.
   private readonly userService = inject(UserService); // UserService inyectado
-  // Servicio de diálogos inyectado.
+  // Servicio de diálogos inyectado. ((S5))
   private readonly dialog = inject(MatDialog); // MatDialog inyectado
   // Servicio de notificaciones inyectado.
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Servicio de autenticación expuesto a la plantilla.
-  readonly authService = this.auth; // expone AuthService a la plantilla
+  readonly authService = this.auth; // expone AuthService a la plantilla (S5)
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S5)
   // Perfil cargado; usado en la plantilla.
-  readonly perfil = signal<PerfilPublicoResponse | null>(null); // señal con el perfil
+  readonly perfil = signal<PerfilPublicoResponse | null>(null); // señal con el perfil (S5)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S5)
 
   // Indica si el perfil es del usuario actual; usado en la plantilla.
-  readonly esPropio = computed(() => { // indica si el perfil es propio
+  readonly esPropio = computed(() => { // indica si el perfil es propio (S5)
     const actual = this.perfil(); // lee el perfil cargado
     return !!actual && actual.usuario._id === this.auth.currentUser()?._id; // compara el id con el del usuario actual
   }); // cierra el computed
 
   // Carga el perfil según el id de la ruta.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S5)
     this.route.paramMap // escucha los parámetros de la ruta
       .pipe( // encadena operadores
         takeUntilDestroyed(this.destroyRef), // cancela al destruir el componente
@@ -102,7 +102,7 @@ export class PerfilComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Abre el diálogo de edición si es el perfil propio.
-  abrirEditar(): void { // método para editar el perfil
+  abrirEditar(): void { // método para editar el perfil (S5)
     const actual = this.perfil(); // lee el perfil actual
     if (!actual) { // si no hay perfil
       return; // sale del método
@@ -128,12 +128,12 @@ export class PerfilComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Actualiza una publicación de la lista.
-  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada (S5)
     this.perfil.update((valor) => // actualiza el perfil
       valor // si hay perfil
         ? { // abre el objeto
             ...valor, // conserva el perfil
-            publicaciones: valor.publicaciones.map((p) => // mapea las publicaciones
+            publicaciones: valor.publicaciones.map((p) => // mapea las publicaciones (S5)
               p._id === publicacion._id ? publicacion : p, // reemplaza la que coincide
             ), // cierra el map
           } // cierra el objeto
@@ -142,12 +142,12 @@ export class PerfilComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Elimina una publicación de la lista.
-  eliminar(id: string): void { // quita una publicación eliminada
+  eliminar(id: string): void { // quita una publicación eliminada (S5)
     this.perfil.update((valor) => // actualiza el perfil
       valor // si hay perfil
         ? { // abre el objeto
             ...valor, // conserva el perfil
-            publicaciones: valor.publicaciones.filter((p) => p._id !== id), // filtra las publicaciones
+            publicaciones: valor.publicaciones.filter((p) => p._id !== id), // filtra las publicaciones (S5)
           } // cierra el objeto
         : valor, // si no hay perfil lo deja igual
     ); // cierra el update

@@ -1,6 +1,6 @@
 /**
  * Archivo: features/dashboard/estadisticas/estadisticas.component.ts
- * Propósito: muestra gráficos de estadísticas (ingresos, visitas y me gusta) por rango de fechas.
+ * Propósito: muestra gráficos de estadísticas (ingresos, visitas y me gusta) por rango de fechas. (S4)
  * Miembros y comunicación:
  *  - ngOnInit
  *  - cargar
@@ -26,8 +26,8 @@ import { NotificationService } from '../../../core/services/notification.service
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
 @Component({ // decorador de componente
-  selector: 'app-estadisticas', // selector app-estadisticas
-  imports: [ // imports
+  selector: 'app-estadisticas', // selector app-estadisticas (S4)
+  imports: [ // imports (S4)
     FormsModule, // módulo de formularios
     MatButtonModule, // módulo de botón
     MatCardModule, // módulo de tarjeta
@@ -37,34 +37,34 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
     MatProgressSpinnerModule, // módulo de spinner
     BaseChartDirective, // directiva de gráficos
   ], // cierra los imports
-  templateUrl: './estadisticas.component.html', // plantilla externa
-  styleUrl: './estadisticas.component.css', // estilos externos
+  templateUrl: './estadisticas.component.html', // plantilla externa (S4)
+  styleUrl: './estadisticas.component.css', // estilos externos (S4)
 }) // cierra el decorador
 // Clase del componente de estadísticas; cargado por la ruta /dashboard/estadisticas (app.routes.ts:89).
 export class EstadisticasComponent implements OnInit { // clase del componente
   // Servicio de estadísticas inyectado.
   private readonly statsService = inject(StatsService); // StatsService inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. (S4)
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado
+  readonly auth = inject(AuthService); // AuthService inyectado (S4)
 
   // Se?al de carga; usada en estadisticas.component.html:35,43.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S4)
   // Fecha de inicio (hace 30 días); usada en la plantilla.
-  readonly fechaInicio = signal(this.fechaHace(30)); // señal de fecha de inicio
+  readonly fechaInicio = signal(this.fechaHace(30)); // señal de fecha de inicio (S4)
   // Fecha de fin (hoy); usada en la plantilla.
-  readonly fechaFin = signal(this.hoy()); // señal de fecha de fin
+  readonly fechaFin = signal(this.hoy()); // señal de fecha de fin (S4)
 
   // Datos del gráfico de ingresos; usados en la plantilla.
-  readonly ingresosData = signal<ChartData<'bar'>>({ labels: [], datasets: [] }); // señal de datos de ingresos
+  readonly ingresosData = signal<ChartData<'bar'>>({ labels: [], datasets: [] }); // señal de datos de ingresos (S5)
   // Datos del gráfico de visitas; usados en la plantilla.
-  readonly visitasData = signal<ChartData<'line'>>({ labels: [], datasets: [] }); // señal de datos de visitas
+  readonly visitasData = signal<ChartData<'line'>>({ labels: [], datasets: [] }); // señal de datos de visitas (S5)
   // Datos del gráfico de me gusta; usados en la plantilla.
-  readonly likesData = signal<ChartData<'line'>>({ labels: [], datasets: [] }); // señal de datos de me gusta
+  readonly likesData = signal<ChartData<'line'>>({ labels: [], datasets: [] }); // señal de datos de me gusta (S5)
 
   // Opciones del gráfico de barras de ingresos; usadas en la plantilla.
-  readonly barOptions: ChartConfiguration<'bar'>['options'] = { // opciones del gráfico de barras
+  readonly barOptions: ChartConfiguration<'bar'>['options'] = { // opciones del gráfico de barras (S5)
     responsive: true, // responsive
     maintainAspectRatio: false, // sin relación de aspecto fija
     plugins: { // configuración de plugins
@@ -78,7 +78,7 @@ export class EstadisticasComponent implements OnInit { // clase del componente
   }; // cierra las opciones
 
   // Opciones del gráfico de visitas; usadas en la plantilla.
-  readonly visitasOptions: ChartConfiguration<'line'>['options'] = { // opciones del gráfico de visitas
+  readonly visitasOptions: ChartConfiguration<'line'>['options'] = { // opciones del gráfico de visitas (S5)
     responsive: true, // responsive
     maintainAspectRatio: false, // sin relación de aspecto fija
     plugins: { // configuración de plugins
@@ -90,7 +90,7 @@ export class EstadisticasComponent implements OnInit { // clase del componente
   }; // cierra las opciones
 
   // Opciones del gráfico de me gusta; usadas en la plantilla.
-  readonly likesOptions: ChartConfiguration<'line'>['options'] = { // opciones del gráfico de me gusta
+  readonly likesOptions: ChartConfiguration<'line'>['options'] = { // opciones del gráfico de me gusta (S5)
     responsive: true, // responsive
     maintainAspectRatio: false, // sin relación de aspecto fija
     plugins: { // configuración de plugins
@@ -102,12 +102,12 @@ export class EstadisticasComponent implements OnInit { // clase del componente
   }; // cierra las opciones
 
   // Inicializa el componente cargando las estadísticas.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S5)
     this.cargar(); // carga las estadísticas
   } // cierra el hook
 
   // Carga las estadísticas; se invoca desde ngOnInit y desde la plantilla.
-  cargar(): void { // método que carga las estadísticas
+  cargar(): void { // método que carga las estadísticas (S5)
     if (this.fechaInicio() > this.fechaFin()) { // si el rango de fechas es inválido
       this.notificacion.error('La fecha desde no puede ser mayor a la fecha hasta'); // muestra el error
       return; // sale del método
@@ -157,7 +157,7 @@ export class EstadisticasComponent implements OnInit { // clase del componente
     }); // cierra la suscripción
   } // cierra el método
 
-  // Convierte datos de fecha en ChartData; usado en cargar.
+  // Convierte datos de fecha en ChartData; usado en cargar. (S5)
   private datosPorFecha( // arma datos de gráfico por fecha
     datos: { fecha: string; cantidad: number }[], // recibe la lista de datos
     etiqueta: string, // etiqueta de la serie
@@ -178,7 +178,7 @@ export class EstadisticasComponent implements OnInit { // clase del componente
     }; // cierra el objeto
   } // cierra el método
 
-  // Devuelve la fecha de hoy en formato ISO corto.
+  // Devuelve la fecha de hoy en formato ISO corto. (S4)
   private hoy(): string { // fecha de hoy
     return new Date().toISOString().slice(0, 10); // devuelve la fecha en ISO corto
   } // cierra el método

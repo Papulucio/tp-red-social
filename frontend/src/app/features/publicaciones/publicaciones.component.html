@@ -4,101 +4,101 @@ Propósito: feed principal con orden, listado de publicaciones y scroll infinito
 Vinculación TS: usa orden(), total(), cargando(), publicaciones(), cargandoMas(), hasMore(), auth.currentUser(), sentinela; llama abrirCrear(), cambiarOrden(), actualizar(), eliminar().
 Se comunica con: publicaciones.component.ts, PublicacionCardComponent y PublicacionFormDialogComponent.
 -->
-<!-- Sección principal del feed. -->
-<section class="app-container feed"> <!-- contenedor del feed -->
-  <!-- Cabecera con título y botón de nueva publicación. -->
-  <header class="feed__cabecera"> <!-- cabecera -->
-    <div> <!-- bloque de título -->
-      <!-- Título de la sección. -->
-      <h1 class="feed__titulo">Publicaciones</h1> <!-- título -->
-      <!-- Subtítulo descriptivo. -->
-      <p class="feed__subtitulo">Compartí y descubrí lo que publica la comunidad</p> <!-- subtítulo -->
-    </div> <!-- cierra el bloque -->
-    <!-- Botón que abre el diálogo de creación. -->
-    <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón nueva publicación -->
-      <mat-icon aria-hidden="true">add</mat-icon> <!-- ícono agregar -->
-      Nueva publicación <!-- texto nueva publicación -->
-    </button> <!-- cierra el botón -->
-  </header> <!-- cierra la cabecera -->
+<!-- Sección principal del feed. (S2) -->
+<section class="app-container feed"> <!-- contenedor del feed (S2) -->
+  <!-- Cabecera con título y botón de nueva publicación. (S2) -->
+  <header class="feed__cabecera"> <!-- cabecera (S2) -->
+    <div> <!-- bloque de título (S2) -->
+      <!-- Título de la sección. (S2) -->
+      <h1 class="feed__titulo">Publicaciones</h1> <!-- título (S2) -->
+      <!-- Subtítulo descriptivo. (S2) -->
+      <p class="feed__subtitulo">Compartí y descubrí lo que publica la comunidad</p> <!-- subtítulo (S2) -->
+    </div> <!-- cierra el bloque (S2) -->
+    <!-- Botón que abre el diálogo de creación. (S2) -->
+    <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón nueva publicación (S2) -->
+      <mat-icon aria-hidden="true">add</mat-icon> <!-- ícono agregar (S2) -->
+      Nueva publicación <!-- texto nueva publicación (S2) -->
+    </button> <!-- cierra el botón (S2) -->
+  </header> <!-- cierra la cabecera (S2) -->
 
-  <!-- Barra con orden y contador. -->
-  <div class="feed__barra"> <!-- barra de orden -->
-    <!-- Grupo de orden enlazado a orden() y cambiarOrden(). -->
+  <!-- Barra con orden y contador. (S2) -->
+  <div class="feed__barra"> <!-- barra de orden (S2) -->
+    <!-- Grupo de orden enlazado a orden() y cambiarOrden(). (S2) -->
     <mat-button-toggle-group
       [value]="orden()"
       (change)="cambiarOrden($event.value)"
       aria-label="Ordenar publicaciones"
     >
-      <!-- Orden por fecha. -->
-      <mat-button-toggle value="fecha"> <!-- opción recientes -->
-        <mat-icon aria-hidden="true">schedule</mat-icon> <!-- ícono recientes -->
-        Más recientes <!-- texto recientes -->
-      </mat-button-toggle> <!-- cierra opción -->
-      <!-- Orden por me gusta. -->
-      <mat-button-toggle value="likes"> <!-- opción populares -->
-        <mat-icon aria-hidden="true">favorite</mat-icon> <!-- ícono populares -->
-        Más populares <!-- texto populares -->
-      </mat-button-toggle> <!-- cierra opción -->
-      <!-- Orden por guardados. -->
-      <mat-button-toggle value="guardados"> <!-- opción guardadas -->
-        <mat-icon aria-hidden="true">bookmark</mat-icon> <!-- ícono guardadas -->
-        Más guardadas <!-- texto guardadas -->
-      </mat-button-toggle> <!-- cierra opción -->
-      <!-- Orden por compartidos. -->
-      <mat-button-toggle value="compartidos"> <!-- opción compartidas -->
-        <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartidas -->
-        Más compartidas <!-- texto compartidas -->
-      </mat-button-toggle> <!-- cierra opción -->
-    </mat-button-toggle-group> <!-- cierra grupo de orden -->
+      <!-- Orden por fecha. (S2) -->
+      <mat-button-toggle value="fecha"> <!-- opción recientes (S2) -->
+        <mat-icon aria-hidden="true">schedule</mat-icon> <!-- ícono recientes (S2) -->
+        Más recientes <!-- texto recientes (S2) -->
+      </mat-button-toggle> <!-- cierra opción (S2) -->
+      <!-- Orden por me gusta. (S2) -->
+      <mat-button-toggle value="likes"> <!-- opción populares (S2) -->
+        <mat-icon aria-hidden="true">favorite</mat-icon> <!-- ícono populares (S2) -->
+        Más populares <!-- texto populares (S2) -->
+      </mat-button-toggle> <!-- cierra opción (S2) -->
+      <!-- Orden por guardados. (S2) -->
+      <mat-button-toggle value="guardados"> <!-- opción guardadas (S2) -->
+        <mat-icon aria-hidden="true">bookmark</mat-icon> <!-- ícono guardadas (S2) -->
+        Más guardadas <!-- texto guardadas (S2) -->
+      </mat-button-toggle> <!-- cierra opción (S2) -->
+      <!-- Orden por compartidos. (S2) -->
+      <mat-button-toggle value="compartidos"> <!-- opción compartidas (S2) -->
+        <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartidas (S2) -->
+        Más compartidas <!-- texto compartidas (S2) -->
+      </mat-button-toggle> <!-- cierra opción (S2) -->
+    </mat-button-toggle-group> <!-- cierra grupo de orden (S2) -->
 
-    <!-- Contador total de publicaciones. -->
-    <span class="feed__contador">{{ total() }} publicaciones</span> <!-- contador total -->
-  </div> <!-- cierra barra -->
+    <!-- Contador total de publicaciones. (S2) -->
+    <span class="feed__contador">{{ total() }} publicaciones</span> <!-- contador total (S2) -->
+  </div> <!-- cierra barra (S2) -->
 
-  <!-- Mientras carga, muestra un spinner. -->
+  <!-- Mientras carga, muestra un spinner. (S2) -->
   @if (cargando()) {
-    <div class="feed__estado"> <!-- abre estado carga -->
-      <mat-spinner diameter="44" aria-label="Cargando publicaciones" /> <!-- spinner -->
-    </div> <!-- cierra estado carga -->
-  <!-- Si no hay publicaciones, muestra el estado vacío. -->
+    <div class="feed__estado"> <!-- abre estado carga (S2) -->
+      <mat-spinner diameter="44" aria-label="Cargando publicaciones" /> <!-- spinner (S2) -->
+    </div> <!-- cierra estado carga (S2) -->
+  <!-- Si no hay publicaciones, muestra el estado vacío. (S2) -->
   } @else if (publicaciones().length === 0) {
-    <!-- Tarjeta de estado vacío. -->
-    <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía -->
-      <mat-icon aria-hidden="true">forum</mat-icon> <!-- ícono vacío -->
-      <h2>Todavía no hay publicaciones</h2> <!-- título vacío -->
-      <p>Sé el primero en compartir algo con la comunidad.</p> <!-- texto vacío -->
-      <!-- Botón para crear la primera publicación. -->
-      <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón crear -->
-        Crear la primera publicación <!-- texto crear -->
-      </button> <!-- cierra botón -->
-    </mat-card> <!-- cierra tarjeta vacía -->
-  <!-- Si hay publicaciones, muestra la lista. -->
+    <!-- Tarjeta de estado vacío. (S2) -->
+    <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía (S2) -->
+      <mat-icon aria-hidden="true">forum</mat-icon> <!-- ícono vacío (S2) -->
+      <h2>Todavía no hay publicaciones</h2> <!-- título vacío (S2) -->
+      <p>Sé el primero en compartir algo con la comunidad.</p> <!-- texto vacío (S2) -->
+      <!-- Botón para crear la primera publicación. (S2) -->
+      <button mat-flat-button color="primary" type="button" (click)="abrirCrear()"> <!-- botón crear (S2) -->
+        Crear la primera publicación <!-- texto crear (S2) -->
+      </button> <!-- cierra botón (S2) -->
+    </mat-card> <!-- cierra tarjeta vacía (S2) -->
+  <!-- Si hay publicaciones, muestra la lista. (S2) -->
   } @else {
-    <div class="feed__lista"> <!-- abre lista -->
-      <!-- Itera las publicaciones. -->
+    <div class="feed__lista"> <!-- abre lista (S2) -->
+      <!-- Itera las publicaciones. (S2) -->
       @for (publicacion of publicaciones(); track publicacion._id) {
-        <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. -->
+        <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. (S2) -->
         <app-publicacion-card
           [post]="publicacion"
           [currentUser]="auth.currentUser()"
           (actualizado)="actualizar($event)"
           (eliminado)="eliminar($event)"
-        /> <!-- cierra tarjeta -->
+        /> <!-- cierra tarjeta (S2) -->
       }
-    </div> <!-- cierra lista -->
+    </div> <!-- cierra lista (S2) -->
   }
 
   <!-- Elemento centinela para el scroll infinito. -->
   <div #sentinela class="feed__sentinela" aria-hidden="true"></div> <!-- centinela de scroll -->
 
-  <!-- Mientras carga más, muestra un spinner. -->
+  <!-- Mientras carga más, muestra un spinner. (S2) -->
   @if (cargandoMas()) {
-    <div class="feed__mas" role="status" aria-live="polite"> <!-- estado cargando más -->
-      <mat-spinner diameter="32" aria-label="Cargando más publicaciones" /> <!-- spinner -->
-      <span>Cargando más publicaciones…</span> <!-- texto cargando -->
-    </div> <!-- cierra estado -->
-  <!-- Si no hay más páginas, muestra el aviso de fin. -->
+    <div class="feed__mas" role="status" aria-live="polite"> <!-- estado cargando más (S2) -->
+      <mat-spinner diameter="32" aria-label="Cargando más publicaciones" /> <!-- spinner (S2) -->
+      <span>Cargando más publicaciones…</span> <!-- texto cargando (S2) -->
+    </div> <!-- cierra estado (S2) -->
+  <!-- Si no hay más páginas, muestra el aviso de fin. (S2) -->
   } @else if (!cargando() && publicaciones().length > 0 && !hasMore()) {
-    <p class="feed__fin">No hay más publicaciones por cargar.</p> <!-- aviso de fin -->
+    <p class="feed__fin">No hay más publicaciones por cargar.</p> <!-- aviso de fin (S2) -->
   }
-</section> <!-- cierra sección -->
+</section> <!-- cierra sección (S2) -->

@@ -1,6 +1,6 @@
 /**
  * Archivo: auth/auth.module.ts
- * Propósito: módulo Nest que agrupa controller, service, modelo de ingresos y configuración global de JWT.
+ * Propósito: módulo Nest que agrupa controller, service, modelo de ingresos y configuración global de JWT. (S1)
  * Miembros y comunicación:
  *  - AuthModule
  * Se comunica con: users.module.ts, que importa; auth.controller.ts y auth.service.ts, que declara; e ingreso.schema.ts y JwtModule, que registra.
@@ -16,7 +16,7 @@ import { Ingreso, IngresoSchema } from './schemas/ingreso.schema.js';
 
 // Módulo de autenticación; registrado en app.module.ts.
 @Module({ // @Module define el módulo Nest
-  imports: [ // declara los imports del módulo
+  imports: [ // declara los imports del módulo (S1)
     UsersModule, // importa UsersModule para reutilizar UsersService
     MongooseModule.forFeature([ // registra el modelo de Ingreso en Mongoose
       { name: Ingreso.name, schema: IngresoSchema }, // asocia Ingreso con su schema
@@ -33,7 +33,7 @@ import { Ingreso, IngresoSchema } from './schemas/ingreso.schema.js';
       }), // cierra el objeto de opciones
     }), // cierra registerAsync
   ], // cierra el array de imports
-  controllers: [AuthController], // declara AuthController
-  providers: [AuthService], // declara AuthService como provider
+  controllers: [AuthController], // declara AuthController (S1)
+  providers: [AuthService], // declara AuthService como provider (S1)
 }) // cierra el decorador Module
 export class AuthModule {} // exporta la clase AuthModule

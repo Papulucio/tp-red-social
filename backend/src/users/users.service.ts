@@ -1,6 +1,6 @@
 /**
  * Archivo: users/users.service.ts
- * Propósito: acceso a datos y lógica de usuarios: crear, buscar, listar, actualizar, habilitar y armar perfiles.
+ * Propósito: acceso a datos y lógica de usuarios: crear, buscar, listar, actualizar, habilitar y armar perfiles. (S1)
  * Miembros y comunicación:
  *  - CreateUserData
  *  - UpdateUserData
@@ -23,29 +23,29 @@ import { Post, PostDocument } from '../posts/schemas/post.schema.js';
 import { Visita, VisitaDocument } from './schemas/visita.schema.js';
 import { Perfil, User, UserDocument } from './schemas/user.schema.js';
 
-const AUTOR_SELECT = 'nombre apellido nombreUsuario imagenPerfil'; // constante con los campos de autor a mostrar en los populate
+const AUTOR_SELECT = 'nombre apellido nombreUsuario imagenPerfil'; // constante con los campos de autor a mostrar en los populate ((S1))
 
 // Interfaz de datos para crear usuario; usada en users.service.ts:61.
 export interface CreateUserData { // interfaz de datos para crear usuario
-  nombre: string; // nombre
-  apellido: string; // apellido
-  correo: string; // correo
-  nombreUsuario: string; // nombre de usuario
-  password: string; // contraseña hasheada
-  fechaNacimiento: Date; // fecha de nacimiento
-  descripcion?: string; // descripción opcional
-  imagenPerfil?: string; // imagen de perfil opcional
-  perfil?: Perfil; // perfil opcional
-  activo?: boolean; // estado activo opcional
+  nombre: string; // nombre (S1)
+  apellido: string; // apellido (S1)
+  correo: string; // correo (S1)
+  nombreUsuario: string; // nombre de usuario (S1)
+  password: string; // contraseña hasheada (S1)
+  fechaNacimiento: Date; // fecha de nacimiento (S1)
+  descripcion?: string; // descripción opcional (S1)
+  imagenPerfil?: string; // imagen de perfil opcional (S1)
+  perfil?: Perfil; // perfil opcional (S1)
+  activo?: boolean; // estado activo opcional (S1)
 } // cierra la interfaz
 
 // Interfaz de datos para actualizar usuario; usada en users.service.ts:161.
 export interface UpdateUserData { // interfaz de datos para actualizar usuario
-  nombre?: string; // nombre opcional
-  apellido?: string; // apellido opcional
-  descripcion?: string; // descripción opcional
-  fechaNacimiento?: Date; // fecha de nacimiento opcional
-  imagenPerfil?: string; // imagen de perfil opcional
+  nombre?: string; // nombre opcional (S1)
+  apellido?: string; // apellido opcional (S1)
+  descripcion?: string; // descripción opcional (S1)
+  fechaNacimiento?: Date; // fecha de nacimiento opcional (S1)
+  imagenPerfil?: string; // imagen de perfil opcional (S1)
 } // cierra la interfaz
 
 @Injectable() // @Injectable registra el servicio
@@ -58,23 +58,23 @@ export class UsersService { // clase del servicio de usuarios
   ) {} // cierra el constructor
 
   // Método create; llamado en users.controller.ts:90 y auth.service.ts:57.
-  async create(data: CreateUserData): Promise<UserDocument> { // crea un usuario en la base
+  async create(data: CreateUserData): Promise<UserDocument> { // crea un usuario en la base (S4)
     const user = new this.userModel(data); // instancia un documento nuevo
     return user.save(); // lo guarda y lo devuelve
   } // cierra create
 
   // Método findByCorreo; llamado en users.controller.ts:81 y auth.service.ts:47.
-  findByCorreo(correo: string): Promise<UserDocument | null> { // busca un usuario por correo
+  findByCorreo(correo: string): Promise<UserDocument | null> { // busca un usuario por correo (S1)
     return this.userModel.findOne({ correo: correo.toLowerCase() }).exec(); // consulta por correo normalizado
   } // cierra findByCorreo
 
   // Método findByNombreUsuario; llamado en users.controller.ts:85 y auth.service.ts:51.
-  findByNombreUsuario(nombreUsuario: string): Promise<UserDocument | null> { // busca un usuario por nombre de usuario
+  findByNombreUsuario(nombreUsuario: string): Promise<UserDocument | null> { // busca un usuario por nombre de usuario (S1)
     return this.userModel.findOne({ nombreUsuario }).exec(); // consulta por nombreUsuario
   } // cierra findByNombreUsuario
 
   // Método findByIdentifier; llamado en auth.service.ts:76.
-  findByIdentifier(identifier: string): Promise<UserDocument | null> { // busca por correo o nombre de usuario
+  findByIdentifier(identifier: string): Promise<UserDocument | null> { // busca por correo o nombre de usuario (S1)
     return this.userModel // inicia la consulta
       .findOne({ // condición OR
         $or: [ // array de condiciones
@@ -86,7 +86,7 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra findByIdentifier
 
   // Método findById; llamado en users.service.ts:102, :125 y :131 y en posts.service.ts:295.
-  async findById(id: string): Promise<UserDocument> { // busca por id validando el formato
+  async findById(id: string): Promise<UserDocument> { // busca por id validando el formato (S5)
     if (!isValidObjectId(id)) { // si el id no es válido
       throw new NotFoundException('Usuario no encontrado'); // lanza 404
     } // cierra el if
@@ -98,7 +98,7 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra findById
 
   // Método obtenerPerfil; llamado en users.controller.ts:130.
-  async obtenerPerfil(id: string, currentUserId: string) { // arma el perfil público y registra la visita
+  async obtenerPerfil(id: string, currentUserId: string) { // arma el perfil público y registra la visita (S5)
     const user = await this.findById(id); // busca al usuario
 
     if (currentUserId !== id) { // si el que mira no es el dueño del perfil
@@ -121,12 +121,12 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra obtenerPerfil
 
   // Método findAll; llamado en users.controller.ts:53.
-  async findAll(): Promise<UserDocument[]> { // lista todos los usuarios
+  async findAll(): Promise<UserDocument[]> { // lista todos los usuarios (S4)
     return this.userModel.find().sort({ createdAt: -1 }).exec(); // consulta ordenada por fecha de creación
   } // cierra findAll
 
   // Método listarParaCompartir; llamado en users.controller.ts:63.
-  async listarParaCompartir(currentUserId: string, texto = ''): Promise<UserDocument[]> { // lista usuarios para elegir destinatario al compartir
+  async listarParaCompartir(currentUserId: string, texto = ''): Promise<UserDocument[]> { // lista usuarios para elegir destinatario al compartir (S6)
     const filtro: Record<string, unknown> = { // arma el filtro base
       activo: true, // solo usuarios activos
       _id: { $ne: new Types.ObjectId(currentUserId) }, // excluye al usuario actual
@@ -151,14 +151,14 @@ export class UsersService { // clase del servicio de usuarios
   } // cierra listarParaCompartir
 
   // Método setActivo; llamado en users.controller.ts:111 y :100.
-  async setActivo(id: string, activo: boolean): Promise<UserDocument> { // activa o desactiva una cuenta
+  async setActivo(id: string, activo: boolean): Promise<UserDocument> { // activa o desactiva una cuenta (S4)
     const user = await this.findById(id); // busca al usuario
     user.activo = activo; // asigna el nuevo estado
     return user.save(); // guarda y devuelve
   } // cierra setActivo
 
   // Método update; llamado en users.controller.ts:148.
-  async update(id: string, data: UpdateUserData): Promise<UserDocument> { // actualiza los campos enviados
+  async update(id: string, data: UpdateUserData): Promise<UserDocument> { // actualiza los campos enviados (S5)
     const user = await this.findById(id); // busca al usuario
     if (data.nombre !== undefined) user.nombre = data.nombre; // actualiza nombre si vino
     if (data.apellido !== undefined) user.apellido = data.apellido; // actualiza apellido si vino

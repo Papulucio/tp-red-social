@@ -1,6 +1,6 @@
 /**
  * Archivo: main.ts
- * Propósito: punto de entrada del backend; crea la app Nest, habilita CORS, activa la validación global y escucha en un puerto.
+ * Propósito: punto de entrada del backend; crea la app Nest, habilita CORS, activa la validación global y escucha en un puerto. (S1)
  * Miembros y comunicación:
  *  - bootstrap
  * Se comunica con: app.module.ts, que arranca toda la aplicación, y usa ValidationPipe de Nest.
@@ -9,7 +9,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 
-// Función de arranque de la aplicación.
+// Función de arranque de la aplicación. ((S1))
 async function bootstrap() { // define la función principal de arranque
   const app = await NestFactory.create(AppModule); // crea la instancia de Nest con AppModule
 

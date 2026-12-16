@@ -1,6 +1,6 @@
 /**
  * Archivo: features/publicaciones/publicacion-form-dialog/publicacion-form-dialog.component.ts
- * Propósito: diálogo para crear una publicación con título, mensaje e imagen opcional.
+ * Propósito: diálogo para crear una publicación con título, mensaje e imagen opcional. (S2)
  * Miembros y comunicación:
  *  - titulo
  *  - seleccionarArchivo
@@ -30,8 +30,8 @@ import { PostService } from '../../../core/services/post.service';
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
 @Component({ // decorador de componente
-  selector: 'app-publicacion-form-dialog', // selector app-publicacion-form-dialog
-  imports: [ // imports
+  selector: 'app-publicacion-form-dialog', // selector app-publicacion-form-dialog (S2)
+  imports: [ // imports (S2)
     ReactiveFormsModule, // formularios reactivos
     MatDialogModule, // módulo de diálogo
     MatFormFieldModule, // módulo de campo de formulario
@@ -40,32 +40,32 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
     MatIconModule, // módulo de ícono
     MatProgressSpinnerModule, // módulo de spinner
   ], // cierra los imports
-  templateUrl: './publicacion-form-dialog.component.html', // plantilla externa
-  styleUrl: './publicacion-form-dialog.component.css', // estilos externos
+  templateUrl: './publicacion-form-dialog.component.html', // plantilla externa (S2)
+  styleUrl: './publicacion-form-dialog.component.css', // estilos externos (S2)
 }) // cierra el decorador
 // Clase del diálogo de creación; abierto desde publicaciones.component.ts:188.
 export class PublicacionFormDialogComponent { // clase del diálogo
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
-  // Referencia al diálogo inyectada.
+  // Referencia al diálogo inyectada. ((S2))
   private readonly dialogRef = inject( // referencia del diálogo inyectada
     MatDialogRef<PublicacionFormDialogComponent>, // tipo de la referencia
   ); // cierra la inyección
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. ((S2))
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(false); // señal de carga
+  readonly cargando = signal(false); // señal de carga (S2)
   // Vista previa de la imagen; usada en la plantilla.
-  readonly previsualizacion = signal<string | null>(null); // señal de vista previa
+  readonly previsualizacion = signal<string | null>(null); // señal de vista previa (S2)
 
   // Archivo de imagen seleccionado.
   private archivo: File | null = null; // archivo seleccionado
 
   // Formulario de la publicación.
-  readonly form = this.fb.nonNullable.group({ // define el formulario
+  readonly form = this.fb.nonNullable.group({ // define el formulario (S2)
     titulo: ['', [Validators.required, Validators.maxLength(120)]], // título requerido con máximo
     mensaje: ['', [Validators.required, Validators.maxLength(2000)]], // mensaje requerido con máximo
   }); // cierra el formulario
@@ -74,12 +74,12 @@ export class PublicacionFormDialogComponent { // clase del diálogo
   get titulo() { // getter titulo
     return this.form.controls.titulo; // devuelve el control
   } // cierra el getter
-  get mensaje() { // getter mensaje
+  get mensaje() { // getter mensaje ((S2))
     return this.form.controls.mensaje; // devuelve el control
   } // cierra el getter
 
   // Procesa el archivo de imagen; se invoca desde la plantilla.
-  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo (S2)
     const input = event.target as HTMLInputElement; // lee el input del evento
     const file = input.files?.[0] ?? null; // toma el primer archivo
 
@@ -105,19 +105,19 @@ export class PublicacionFormDialogComponent { // clase del diálogo
   } // cierra el método
 
   // Quita la imagen; se invoca desde la plantilla.
-  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen
+  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen (S2)
     this.archivo = null; // limpia el archivo
     this.previsualizacion.set(null); // limpia la vista previa
     input.value = ''; // limpia el input
   } // cierra el método
 
   // Cierra el diálogo; se invoca desde la plantilla.
-  cerrar(): void { // método para cerrar el diálogo
+  cerrar(): void { // método para cerrar el diálogo (S2)
     this.dialogRef.close(); // cierra sin resultado
   } // cierra el método
 
   // Crea la publicación; se invoca desde el submit de la plantilla.
-  enviar(): void { // método para crear la publicación
+  enviar(): void { // método para crear la publicación (S2)
     if (this.form.invalid) { // si el formulario es inválido
       this.form.markAllAsTouched(); // marca los campos como tocados
       return; // sale del método

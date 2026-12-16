@@ -4,66 +4,66 @@ Propósito: formulario de inicio de sesión con validaciones y alternar contrase
 Vinculación TS: usa form, identificador, password, ocultarPassword(), cargando(); llama enviar().
 Se comunica con: login.component.ts y AuthService.login.
 -->
-<!-- Contenedor de la página de login. -->
-<div class="auth-page"> <!-- página de login -->
-  <!-- Tarjeta del formulario. -->
-  <mat-card class="auth-card" appearance="outlined"> <!-- tarjeta del formulario -->
-    <!-- Cabecera de la tarjeta. -->
-    <mat-card-header class="auth-card__header"> <!-- cabecera -->
-      <!-- Logo de la app. -->
-      <div class="auth-card__logo" aria-hidden="true"> <!-- logo -->
-        <mat-icon>hub</mat-icon> <!-- ícono de la app -->
-      </div> <!-- cierra logo -->
-      <!-- Título de la tarjeta. -->
-      <mat-card-title>Iniciar sesión</mat-card-title> <!-- título -->
-      <!-- Subtítulo descriptivo. -->
-      <mat-card-subtitle>Ingresá a tu cuenta de Red Social</mat-card-subtitle> <!-- subtítulo -->
-    </mat-card-header> <!-- cierra cabecera -->
+<!-- Contenedor de la página de login. (S1) -->
+<div class="auth-page"> <!-- página de login (S1) -->
+  <!-- Tarjeta del formulario. (S1) -->
+  <mat-card class="auth-card" appearance="outlined"> <!-- tarjeta del formulario (S1) -->
+    <!-- Cabecera de la tarjeta. (S1) -->
+    <mat-card-header class="auth-card__header"> <!-- cabecera (S1) -->
+      <!-- Logo de la app. (S1) -->
+      <div class="auth-card__logo" aria-hidden="true"> <!-- logo (S1) -->
+        <mat-icon>hub</mat-icon> <!-- ícono de la app (S1) -->
+      </div> <!-- cierra logo (S1) -->
+      <!-- Título de la tarjeta. (S1) -->
+      <mat-card-title>Iniciar sesión</mat-card-title> <!-- título (S1) -->
+      <!-- Subtítulo descriptivo. (S1) -->
+      <mat-card-subtitle>Ingresá a tu cuenta de Red Social</mat-card-subtitle> <!-- subtítulo (S1) -->
+    </mat-card-header> <!-- cierra cabecera (S1) -->
 
-    <!-- Contenido con el formulario. -->
-    <mat-card-content> <!-- abre contenido -->
-      <!-- Formulario reactivo; envía con enviar(). -->
-      <form [formGroup]="form" (ngSubmit)="enviar()" class="auth-form" novalidate> <!-- formulario -->
-        <!-- Campo identificador. -->
-        <mat-form-field appearance="outline"> <!-- campo identificador -->
-          <mat-label>Correo o nombre de usuario</mat-label> <!-- etiqueta -->
-          <mat-icon matPrefix aria-hidden="true">person</mat-icon> <!-- ícono -->
-          <!-- Entrada enlazada al control identificador. -->
+    <!-- Contenido con el formulario. (S1) -->
+    <mat-card-content> <!-- abre contenido (S1) -->
+      <!-- Formulario reactivo; envía con enviar(). (S1) -->
+      <form [formGroup]="form" (ngSubmit)="enviar()" class="auth-form" novalidate> <!-- formulario (S1) -->
+        <!-- Campo identificador. (S1) -->
+        <mat-form-field appearance="outline"> <!-- campo identificador (S1) -->
+          <mat-label>Correo o nombre de usuario</mat-label> <!-- etiqueta (S1) -->
+          <mat-icon matPrefix aria-hidden="true">person</mat-icon> <!-- ícono (S1) -->
+          <!-- Entrada enlazada al control identificador. (S1) -->
           <input
             matInput
             formControlName="identificador"
             autocomplete="username"
             placeholder="ejemplo@correo.com"
-          /> <!-- cierra input -->
-          <!-- Error si el identificador es obligatorio. -->
+          /> <!-- cierra input (S1) -->
+          <!-- Error si el identificador es obligatorio. (S1) -->
           @if (identificador.touched && identificador.hasError('required')) {
-            <mat-error>Este campo es obligatorio</mat-error> <!-- error obligatorio -->
+            <mat-error>Este campo es obligatorio</mat-error> <!-- error obligatorio (S1) -->
           }
-        </mat-form-field> <!-- cierra campo -->
+        </mat-form-field> <!-- cierra campo (S1) -->
 
-        <!-- Campo contraseña. -->
-        <mat-form-field appearance="outline"> <!-- campo contraseña -->
-          <mat-label>Contraseña</mat-label> <!-- etiqueta -->
-          <mat-icon matPrefix aria-hidden="true">lock</mat-icon> <!-- ícono -->
-          <!-- Entrada enlazada a password; alterna el tipo según ocultarPassword(). -->
+        <!-- Campo contraseña. (S1) -->
+        <mat-form-field appearance="outline"> <!-- campo contraseña (S1) -->
+          <mat-label>Contraseña</mat-label> <!-- etiqueta (S1) -->
+          <mat-icon matPrefix aria-hidden="true">lock</mat-icon> <!-- ícono (S1) -->
+          <!-- Entrada enlazada a password; alterna el tipo según ocultarPassword(). (S1) -->
           <input
             matInput
             formControlName="password"
             [type]="ocultarPassword() ? 'password' : 'text'"
             autocomplete="current-password"
-          /> <!-- cierra input -->
-          <!-- Botón para mostrar u ocultar la contraseña. -->
+          /> <!-- cierra input (S1) -->
+          <!-- Botón para mostrar u ocultar la contraseña. (S1) -->
           <button
             mat-icon-button
             matSuffix
             type="button"
             (click)="ocultarPassword.set(!ocultarPassword())"
             [attr.aria-label]="ocultarPassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
-          > <!-- cierra botón visibilidad -->
-            <!-- Ícono de visibilidad. -->
-            <mat-icon aria-hidden="true">{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad -->
-          </button> <!-- cierra botón -->
-          <!-- Errores de validación de la contraseña. -->
+          > <!-- cierra botón visibilidad (S1) -->
+            <!-- Ícono de visibilidad. (S1) -->
+            <mat-icon aria-hidden="true">{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S1) -->
+          </button> <!-- cierra botón (S1) -->
+          <!-- Errores de validación de la contraseña. (S1) -->
           @if (password.touched && password.hasError('required')) {
             <mat-error>La contraseña es obligatoria</mat-error>
           }
@@ -76,9 +76,9 @@ Se comunica con: login.component.ts y AuthService.login.
           @if (password.touched && password.hasError('numero')) {
             <mat-error>Debe incluir al menos 1 número</mat-error>
           }
-        </mat-form-field> <!-- cierra campo contraseña -->
+        </mat-form-field> <!-- cierra campo contraseña (S1) -->
 
-        <!-- Botón de envío. -->
+        <!-- Botón de envío. (S1) -->
         <button
           mat-flat-button
           color="primary"
@@ -86,20 +86,20 @@ Se comunica con: login.component.ts y AuthService.login.
           class="auth-form__submit"
           [disabled]="cargando()"
         >
-          <!-- Spinner o texto según cargando(). -->
+          <!-- Spinner o texto según cargando(). (S1) -->
           @if (cargando()) {
             <mat-spinner diameter="20" aria-label="Iniciando sesión" />
           } @else {
             Ingresar
           }
-        </button> <!-- cierra botón enviar -->
-      </form> <!-- cierra formulario -->
-    </mat-card-content> <!-- cierra contenido -->
+        </button> <!-- cierra botón enviar (S1) -->
+      </form> <!-- cierra formulario (S1) -->
+    </mat-card-content> <!-- cierra contenido (S1) -->
 
-    <!-- Pie de la tarjeta con enlace a registro. -->
-    <mat-card-footer class="auth-card__footer"> <!-- pie de tarjeta -->
-      <span>¿No tenés cuenta?</span> <!-- texto sin cuenta -->
-      <a mat-button color="primary" routerLink="/registro">Registrate</a> <!-- enlace registro -->
-    </mat-card-footer> <!-- cierra pie -->
-  </mat-card> <!-- cierra tarjeta -->
-</div> <!-- cierra página -->
+    <!-- Pie de la tarjeta con enlace a registro. (S1) -->
+    <mat-card-footer class="auth-card__footer"> <!-- pie de tarjeta (S1) -->
+      <span>¿No tenés cuenta?</span> <!-- texto sin cuenta (S1) -->
+      <a mat-button color="primary" routerLink="/registro">Registrate</a> <!-- enlace registro (S1) -->
+    </mat-card-footer> <!-- cierra pie (S1) -->
+  </mat-card> <!-- cierra tarjeta (S1) -->
+</div> <!-- cierra página (S1) -->

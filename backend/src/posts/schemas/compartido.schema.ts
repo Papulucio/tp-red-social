@@ -1,6 +1,6 @@
 /**
  * Archivo: posts/schemas/compartido.schema.ts
- * Propósito: define la colección de compartidos de publicaciones entre usuarios.
+ * Propósito: define la colección de compartidos de publicaciones entre usuarios. (S6)
  * Miembros y comunicación:
  *  - Compartido
  *  - CompartidoDocument
@@ -16,17 +16,17 @@ export type CompartidoDocument = HydratedDocument<Compartido>; // alias del docu
 @Schema({ timestamps: true }) // schema con timestamps automáticos
 // Clase del schema Compartido; usada en posts.service.ts:45.
 export class Compartido { // clase que representa un compartido
-  @Prop({ type: Types.ObjectId, ref: 'Post', required: true }) // referencia a la publicación compartida
-  publicacion: Types.ObjectId; // id de la publicación
+  @Prop({ type: Types.ObjectId, ref: 'Post', required: true }) // referencia a la publicación compartida ((S6))
+  publicacion: Types.ObjectId; // id de la publicación (S6)
 
   @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // referencia al usuario que comparte
-  emisor: Types.ObjectId; // id del emisor
+  emisor: Types.ObjectId; // id del emisor (S6)
 
   @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // referencia al usuario que recibe
-  receptor: Types.ObjectId; // id del receptor
+  receptor: Types.ObjectId; // id del receptor (S6)
 
-  createdAt?: Date; // fecha automática de creación
-  updatedAt?: Date; // fecha automática de actualización
+  createdAt?: Date; // fecha automática de creación (S6)
+  updatedAt?: Date; // fecha automática de actualización (S6)
 } // cierra la clase
 
 // Schema generado; registrado en posts.module.ts:23.

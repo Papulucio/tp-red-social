@@ -4,81 +4,81 @@ Propósito: diálogo para buscar y elegir un usuario con quien compartir una pub
 Vinculación TS: usa data.titulo, busqueda(), cargando(), usuarios(), seleccionadoId(), enviandoId(); llama buscar(), seleccionar(), compartir(), cerrar(), urlImagen(), nombre().
 Se comunica con: compartir-dialog.component.ts y es abierto desde PublicacionCardComponent.
 -->
-<!-- Título del diálogo. -->
-<h2 mat-dialog-title>Compartir publicación</h2> <!-- título -->
-<!-- Contenido del diálogo. -->
-<mat-dialog-content class="compartir"> <!-- abre el contenido -->
-  <!-- Subtítulo con el título de la publicación (data.titulo). -->
-  <p class="compartir__sub">Elegí un usuario para compartir <strong>{{ data.titulo }}</strong>.</p> <!-- subtítulo -->
+<!-- Título del diálogo. (S6) -->
+<h2 mat-dialog-title>Compartir publicación</h2> <!-- título (S6) -->
+<!-- Contenido del diálogo. (S6) -->
+<mat-dialog-content class="compartir"> <!-- abre el contenido (S6) -->
+  <!-- Subtítulo con el título de la publicación (data.titulo). (S6) -->
+  <p class="compartir__sub">Elegí un usuario para compartir <strong>{{ data.titulo }}</strong>.</p> <!-- subtítulo (S6) -->
 
-  <!-- Buscador de usuarios. -->
-  <div class="compartir__busqueda"> <!-- abre el buscador -->
-    <!-- Campo de búsqueda. -->
-    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compartir__campo"> <!-- abre el campo -->
-      <mat-label>Buscar usuario</mat-label> <!-- etiqueta del campo -->
-      <!-- Entrada enlazada a busqueda(); busca al presionar Enter. -->
+  <!-- Buscador de usuarios. (S6) -->
+  <div class="compartir__busqueda"> <!-- abre el buscador (S6) -->
+    <!-- Campo de búsqueda. (S6) -->
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compartir__campo"> <!-- abre el campo (S6) -->
+      <mat-label>Buscar usuario</mat-label> <!-- etiqueta del campo (S6) -->
+      <!-- Entrada enlazada a busqueda(); busca al presionar Enter. (S6) -->
       <input
         matInput
         [ngModel]="busqueda()"
         (ngModelChange)="busqueda.set($event)"
         (keyup.enter)="buscar()"
         placeholder="Nombre o usuario"
-      /> <!-- cierra el input -->
-      <!-- Ícono de lupa. -->
-      <mat-icon matPrefix aria-hidden="true">search</mat-icon> <!-- ícono de búsqueda -->
-    </mat-form-field> <!-- cierra el campo -->
-    <!-- Botón que llama buscar(). -->
-    <button mat-stroked-button type="button" (click)="buscar()" [disabled]="cargando()">Buscar</button> <!-- botón buscar -->
-  </div> <!-- cierra el buscador -->
+      /> <!-- cierra el input (S6) -->
+      <!-- Ícono de lupa. (S6) -->
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon> <!-- ícono de búsqueda (S6) -->
+    </mat-form-field> <!-- cierra el campo (S6) -->
+    <!-- Botón que llama buscar(). (S6) -->
+    <button mat-stroked-button type="button" (click)="buscar()" [disabled]="cargando()">Buscar</button> <!-- botón buscar (S6) -->
+  </div> <!-- cierra el buscador (S6) -->
 
-  <!-- Mientras carga, muestra un spinner. -->
+  <!-- Mientras carga, muestra un spinner. (S6) -->
   @if (cargando()) {
-    <div class="compartir__estado"><mat-spinner diameter="32" /></div> <!-- estado de carga -->
-  <!-- Si no hay usuarios, muestra un mensaje. -->
+    <div class="compartir__estado"><mat-spinner diameter="32" /></div> <!-- estado de carga (S6) -->
+  <!-- Si no hay usuarios, muestra un mensaje. (S6) -->
   } @else if (usuarios().length === 0) {
-    <p class="compartir__vacio">No se encontraron usuarios disponibles.</p> <!-- mensaje vacío -->
-  <!-- Si hay usuarios, muestra la lista seleccionable. -->
+    <p class="compartir__vacio">No se encontraron usuarios disponibles.</p> <!-- mensaje vacío (S6) -->
+  <!-- Si hay usuarios, muestra la lista seleccionable. (S6) -->
   } @else {
-    <mat-selection-list [multiple]="false" aria-label="Usuarios disponibles"> <!-- lista seleccionable -->
-      <!-- Itera los usuarios disponibles. -->
+    <mat-selection-list [multiple]="false" aria-label="Usuarios disponibles"> <!-- lista seleccionable (S6) -->
+      <!-- Itera los usuarios disponibles. (S6) -->
       @for (usuario of usuarios(); track usuario._id) {
-        <!-- Opción de usuario; marca seleccionado y llama seleccionar(). -->
+        <!-- Opción de usuario; marca seleccionado y llama seleccionar(). (S6) -->
         <mat-list-option
           [selected]="seleccionadoId() === usuario._id"
           (click)="seleccionar(usuario._id)"
-        > <!-- cierra la opción de usuario -->
-          <!-- Contenedor del usuario. -->
-          <div class="compartir__usuario"> <!-- abre los datos del usuario -->
-            <!-- Si tiene imagen de perfil, la muestra. -->
+        > <!-- cierra la opción de usuario (S6) -->
+          <!-- Contenedor del usuario. (S6) -->
+          <div class="compartir__usuario"> <!-- abre los datos del usuario (S6) -->
+            <!-- Si tiene imagen de perfil, la muestra. (S6) -->
             @if (usuario.imagenPerfil) {
-              <!-- Avatar con la imagen del usuario. -->
-              <img class="compartir__avatar" [src]="urlImagen(usuario.imagenPerfil)" [alt]="'Foto de ' + usuario.nombreUsuario" /> <!-- avatar con imagen -->
+              <!-- Avatar con la imagen del usuario. (S6) -->
+              <img class="compartir__avatar" [src]="urlImagen(usuario.imagenPerfil)" [alt]="'Foto de ' + usuario.nombreUsuario" /> <!-- avatar con imagen (S6) -->
             } @else {
-              <!-- Si no tiene imagen, muestra iniciales. -->
-              <div class="compartir__avatar compartir__avatar--placeholder" aria-hidden="true"> <!-- avatar con iniciales -->
-                {{ usuario.nombre.charAt(0) }}{{ usuario.apellido.charAt(0) }} <!-- iniciales del usuario -->
-              </div> <!-- cierra el avatar -->
-            } <!-- cierra el condicional de imagen -->
-            <!-- Datos del usuario. -->
-            <div class="compartir__datos"> <!-- abre los datos -->
-              <!-- Nombre completo. -->
-              <span class="compartir__nombre">{{ nombre(usuario) }}</span> <!-- nombre -->
-              <!-- Alias precedido por @. -->
-              <span class="compartir__alias">@{{ usuario.nombreUsuario }}</span> <!-- alias -->
-            </div> <!-- cierra los datos -->
-          </div> <!-- cierra el contenedor del usuario -->
-        </mat-list-option> <!-- cierra la opción -->
+              <!-- Si no tiene imagen, muestra iniciales. (S6) -->
+              <div class="compartir__avatar compartir__avatar--placeholder" aria-hidden="true"> <!-- avatar con iniciales (S6) -->
+                {{ usuario.nombre.charAt(0) }}{{ usuario.apellido.charAt(0) }} <!-- iniciales del usuario (S6) -->
+              </div> <!-- cierra el avatar (S6) -->
+            } <!-- cierra el condicional de imagen (S6) -->
+            <!-- Datos del usuario. (S6) -->
+            <div class="compartir__datos"> <!-- abre los datos (S6) -->
+              <!-- Nombre completo. (S6) -->
+              <span class="compartir__nombre">{{ nombre(usuario) }}</span> <!-- nombre (S6) -->
+              <!-- Alias precedido por @. (S6) -->
+              <span class="compartir__alias">@{{ usuario.nombreUsuario }}</span> <!-- alias (S6) -->
+            </div> <!-- cierra los datos (S6) -->
+          </div> <!-- cierra el contenedor del usuario (S6) -->
+        </mat-list-option> <!-- cierra la opción (S6) -->
       }
-    </mat-selection-list> <!-- cierra la lista -->
+    </mat-selection-list> <!-- cierra la lista (S6) -->
   }
-</mat-dialog-content> <!-- cierra el contenido -->
-<!-- Acciones del diálogo alineadas al final. -->
-<mat-dialog-actions align="end"> <!-- acciones -->
-  <!-- Botón cancelar que llama cerrar(). -->
-  <button mat-button type="button" (click)="cerrar()" [disabled]="!!enviandoId()">Cancelar</button> <!-- botón cancelar -->
-  <!-- Botón compartir que llama compartir(). -->
-  <button mat-flat-button color="primary" type="button" (click)="compartir()" [disabled]="!seleccionadoId() || !!enviandoId()"> <!-- botón compartir -->
-    <!-- Spinner o texto según enviandoId(). -->
-    @if (enviandoId()) { <mat-spinner diameter="18" /> } @else { Compartir } <!-- spinner o texto -->
-  </button> <!-- cierra el botón compartir -->
-</mat-dialog-actions> <!-- cierra las acciones -->
+</mat-dialog-content> <!-- cierra el contenido (S6) -->
+<!-- Acciones del diálogo alineadas al final. (S6) -->
+<mat-dialog-actions align="end"> <!-- acciones (S6) -->
+  <!-- Botón cancelar que llama cerrar(). (S6) -->
+  <button mat-button type="button" (click)="cerrar()" [disabled]="!!enviandoId()">Cancelar</button> <!-- botón cancelar (S6) -->
+  <!-- Botón compartir que llama compartir(). (S6) -->
+  <button mat-flat-button color="primary" type="button" (click)="compartir()" [disabled]="!seleccionadoId() || !!enviandoId()"> <!-- botón compartir (S6) -->
+    <!-- Spinner o texto según enviandoId(). (S6) -->
+    @if (enviandoId()) { <mat-spinner diameter="18" /> } @else { Compartir } <!-- spinner o texto (S6) -->
+  </button> <!-- cierra el botón compartir (S6) -->
+</mat-dialog-actions> <!-- cierra las acciones (S6) -->

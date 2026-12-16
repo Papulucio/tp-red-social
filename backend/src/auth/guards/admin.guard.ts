@@ -19,7 +19,7 @@ import { Perfil } from '../../users/schemas/user.schema.js';
 // Clase guard; usada en users.controller.ts:50, 54, 89 y 97, y en stats.controller.ts:29, 21, 27 y 33.
 export class AdminGuard implements CanActivate { // implementa CanActivate para autorizar rutas
   // Método que decide si la request puede continuar; Nest lo invoca en las rutas protegidas.
-  canActivate(context: ExecutionContext): boolean { // recibe el contexto de ejecución y devuelve si permite el paso
+  canActivate(context: ExecutionContext): boolean { // recibe el contexto de ejecución y devuelve si permite el paso (S4)
     const request = context.switchToHttp().getRequest<Request & { user?: AuthUser }>(); // obtiene el request tipado con un posible user
     const user = request.user; // lee el usuario adjuntado por JwtAuthGuard
 

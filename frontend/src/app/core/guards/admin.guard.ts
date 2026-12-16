@@ -1,6 +1,6 @@
 /**
  * Archivo: core/guards/admin.guard.ts
- * Propósito: permite el acceso solo a usuarios autenticados con perfil administrador.
+ * Propósito: permite el acceso solo a usuarios autenticados con perfil administrador. (S4)
  * Miembros y comunicación:
  *  - adminGuard
  * Se comunica con: app.routes.ts:83 (dashboard/usuarios) y con AuthService para leer el usuario actual.
@@ -10,7 +10,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
-// Guard funcional de administrador; usado en app.routes.ts:83.
+// Guard funcional de administrador; usado en app.routes.ts:83. ((S4))
 export const adminGuard: CanActivateFn = () => { // guard que exige perfil administrador
   const auth = inject(AuthService); // inyecta AuthService
   const router = inject(Router); // inyecta Router

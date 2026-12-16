@@ -16,17 +16,17 @@ export type LikeDocument = HydratedDocument<Like>; // alias del documento hidrat
 @Schema({ timestamps: true }) // schema con timestamps automáticos
 // Clase del schema Like; usada en posts.service.ts:46 y stats.service.ts:18.
 export class Like { // clase que representa un like
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // referencia al usuario que dio like
-  usuario: Types.ObjectId; // id del usuario
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // referencia al usuario que dio like ((S2))
+  usuario: Types.ObjectId; // id del usuario (S2)
 
   @Prop({ type: Types.ObjectId, ref: 'Post', required: true }) // referencia a la publicación
-  publicacion: Types.ObjectId; // id de la publicación
+  publicacion: Types.ObjectId; // id de la publicación (S2)
 
   @Prop({ default: true }) // valor por defecto activo
-  activo: boolean; // indica si el like sigue vigente
+  activo: boolean; // indica si el like sigue vigente (S2)
 
-  createdAt?: Date; // fecha automática de creación
-  updatedAt?: Date; // fecha automática de actualización
+  createdAt?: Date; // fecha automática de creación (S2)
+  updatedAt?: Date; // fecha automática de actualización (S2)
 } // cierra la clase
 
 // Schema generado; registrado en posts.module.ts:22 y stats.module.ts:26.

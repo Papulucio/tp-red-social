@@ -1,6 +1,6 @@
 /**
  * Archivo: features/dashboard/usuarios/usuarios.component.ts
- * Propósito: panel de administración para listar, crear y habilitar o deshabilitar usuarios.
+ * Propósito: panel de administración para listar, crear y habilitar o deshabilitar usuarios. (S4)
  * Miembros y comunicación:
  *  - ngOnInit
  *  - cargar
@@ -42,8 +42,8 @@ import { ImagenFallbackDirective } from '../../../shared/directives/imagen-fallb
 import { urlImagen } from '../../../core/utils/asset-url';
 
 @Component({ // decorador de componente
-  selector: 'app-usuarios', // selector app-usuarios
-  imports: [ // imports
+  selector: 'app-usuarios', // selector app-usuarios (S4)
+  imports: [ // imports (S4)
     ReactiveFormsModule, // formularios reactivos
     MatButtonModule, // módulo de botón
     MatCardModule, // módulo de tarjeta
@@ -60,14 +60,14 @@ import { urlImagen } from '../../../core/utils/asset-url';
     ResaltarEstadoDirective, // directiva de resaltado
     ImagenFallbackDirective, // directiva de imagen fallback
   ], // cierra los imports
-  templateUrl: './usuarios.component.html', // plantilla externa
-  styleUrl: './usuarios.component.css', // estilos externos
+  templateUrl: './usuarios.component.html', // plantilla externa (S4)
+  styleUrl: './usuarios.component.css', // estilos externos (S4)
 }) // cierra el decorador
 // Clase del componente de usuarios; cargado por la ruta /dashboard/usuarios (app.routes.ts:81).
 export class UsuariosComponent implements OnInit { // clase del componente
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
-  // Servicio de usuarios inyectado.
+  // Servicio de usuarios inyectado. ((S4))
   private readonly userService = inject(UserService); // UserService inyectado
   // Servicio de notificaciones inyectado.
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
@@ -75,27 +75,27 @@ export class UsuariosComponent implements OnInit { // clase del componente
   private readonly confirmService = inject(ConfirmService); // ConfirmService inyectado
 
   // Lista de usuarios; usada en la plantilla.
-  readonly usuarios = signal<User[]>([]); // señal con los usuarios
+  readonly usuarios = signal<User[]>([]); // señal con los usuarios (S4)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S4)
   // Señal de guardado; usada en la plantilla.
-  readonly guardando = signal(false); // señal de guardado
+  readonly guardando = signal(false); // señal de guardado (S4)
   // Oculta la contraseña; usada en la plantilla.
-  readonly ocultarPassword = signal(true); // oculta la contraseña
+  readonly ocultarPassword = signal(true); // oculta la contraseña (S4)
   // Oculta la repetición; usada en la plantilla.
-  readonly ocultarRepetir = signal(true); // oculta la repetición
+  readonly ocultarRepetir = signal(true); // oculta la repetición (S4)
   // Vista previa de la imagen; usada en la plantilla.
-  readonly previsualizacion = signal<string | null>(null); // vista previa de la imagen
+  readonly previsualizacion = signal<string | null>(null); // vista previa de la imagen (S4)
   // Columnas de la tabla; usadas en la plantilla.
-  readonly columnas = ['usuario', 'correo', 'perfil', 'estado', 'acciones']; // columnas de la tabla
+  readonly columnas = ['usuario', 'correo', 'perfil', 'estado', 'acciones']; // columnas de la tabla (S4)
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S4)
 
   // Archivo de imagen seleccionado.
   private archivo: File | null = null; // archivo seleccionado
 
   // Formulario de alta de usuario.
-  readonly form = this.fb.nonNullable.group( // define el formulario
+  readonly form = this.fb.nonNullable.group( // define el formulario (S4)
     { // abre el grupo
       nombre: ['', [Validators.required, Validators.maxLength(60)]], // nombre requerido con máximo
       apellido: ['', [Validators.required, Validators.maxLength(60)]], // apellido requerido con máximo
@@ -114,12 +114,12 @@ export class UsuariosComponent implements OnInit { // clase del componente
   ); // cierra el formulario
 
   // Inicializa cargando los usuarios.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S4)
     this.cargar(); // carga los usuarios
   } // cierra el hook
 
   // Carga la lista de usuarios; se invoca desde ngOnInit y la plantilla.
-  cargar(): void { // método que carga la lista
+  cargar(): void { // método que carga la lista (S4)
     this.cargando.set(true); // activa el estado de carga
     this.userService.listar().subscribe({ // pide la lista y se suscribe
       next: (usuarios) => { // al responder
@@ -134,7 +134,7 @@ export class UsuariosComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Procesa el archivo de imagen; se invoca desde la plantilla.
-  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo (S4)
     const input = event.target as HTMLInputElement; // lee el input del evento
     const file = input.files?.[0] ?? null; // toma el primer archivo
     if (file && !file.type.startsWith('image/')) { // si no es una imagen
@@ -158,14 +158,14 @@ export class UsuariosComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Quita la imagen seleccionada; se invoca desde la plantilla.
-  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen
+  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen (S4)
     this.archivo = null; // limpia el archivo
     this.previsualizacion.set(null); // limpia la vista previa
     input.value = ''; // limpia el input
   } // cierra el método
 
   // Crea un usuario; se invoca desde la plantilla.
-  crearUsuario(): void { // método que crea un usuario
+  crearUsuario(): void { // método que crea un usuario (S4)
     if (this.form.invalid) { // si el formulario es inválido
       this.form.markAllAsTouched(); // marca los campos como tocados
       this.notificacion.error('Revisá los datos del formulario'); // muestra error de formulario
@@ -212,7 +212,7 @@ export class UsuariosComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Habilita o deshabilita un usuario; se invoca desde la plantilla.
-  cambiarEstado(usuario: User): void { // método que cambia el estado del usuario
+  cambiarEstado(usuario: User): void { // método que cambia el estado del usuario (S4)
     const activo = usuario.activo !== false; // determina si está activo
     const accion = activo ? 'deshabilitar' : 'habilitar'; // define la acción
     this.confirmService // usa el servicio de confirmación

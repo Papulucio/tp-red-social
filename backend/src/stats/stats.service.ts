@@ -1,6 +1,6 @@
 /**
  * Archivo: stats/stats.service.ts
- * Propósito: calcula estadísticas con agregaciones de Mongo: publicaciones, comentarios, ingresos, visitas y me gusta por rango de fechas.
+ * Propósito: calcula estadísticas con agregaciones de Mongo: publicaciones, comentarios, ingresos, visitas y me gusta por rango de fechas. (S4)
  * Miembros y comunicación:
  *  - publicacionesPorUsuario
  *  - comentariosPorPeriodo
@@ -35,7 +35,7 @@ export class StatsService { // clase del servicio de estadísticas
   ) {} // cierra el constructor
 
   // Método publicacionesPorUsuario; llamado desde stats.controller.ts:32.
-  async publicacionesPorUsuario(query: StatsQueryDto) { // cuenta publicaciones por usuario en el rango
+  async publicacionesPorUsuario(query: StatsQueryDto) { // cuenta publicaciones por usuario en el rango (S4)
     const { desde, hasta } = this.rango(query); // obtiene el rango de fechas validado
 
     return this.postModel.aggregate([ // agrega sobre publicaciones
@@ -85,7 +85,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método comentariosPorPeriodo; llamado desde stats.controller.ts:39.
-  async comentariosPorPeriodo(query: StatsQueryDto) { // cuenta comentarios por día en el rango
+  async comentariosPorPeriodo(query: StatsQueryDto) { // cuenta comentarios por día en el rango (S4)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.postModel.aggregate([ // agrega sobre publicaciones
@@ -115,7 +115,7 @@ export class StatsService { // clase del servicio de estadísticas
   }
 
   // Método comentariosPorPublicacion; llamado desde stats.controller.ts:46.
-  async comentariosPorPublicacion(query: StatsQueryDto) { // cuenta comentarios por publicación en el rango
+  async comentariosPorPublicacion(query: StatsQueryDto) { // cuenta comentarios por publicación en el rango (S4)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.postModel.aggregate([ // agrega sobre publicaciones
@@ -135,7 +135,7 @@ export class StatsService { // clase del servicio de estadísticas
       { // etapa de proyección
         $project: { // proyecta
           _id: 0, // oculta _id
-          publicacionId: '$_id', // id de la publicación
+          publicacionId: '$_id', // id de la publicación (S4)
           titulo: 1, // título
           cantidad: 1, // cantidad
         }, // cierra el project
@@ -145,7 +145,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método ingresosPorUsuario; llamado desde stats.controller.ts:53.
-  async ingresosPorUsuario(query: StatsQueryDto) { // cuenta ingresos por usuario en el rango
+  async ingresosPorUsuario(query: StatsQueryDto) { // cuenta ingresos por usuario en el rango (S5)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.ingresoModel.aggregate([ // agrega sobre ingresos
@@ -186,7 +186,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método visitasMiPerfil; llamado desde stats.controller.ts:62.
-  async visitasMiPerfil(query: StatsQueryDto, userId: string) { // cuenta visitas al perfil del usuario por día
+  async visitasMiPerfil(query: StatsQueryDto, userId: string) { // cuenta visitas al perfil del usuario por día (S5)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
     const id = new Types.ObjectId(userId); // convierte el id a ObjectId
 
@@ -212,7 +212,7 @@ export class StatsService { // clase del servicio de estadísticas
   } // cierra el método
 
   // Método meGustaPorDia; llamado desde stats.controller.ts:69.
-  async meGustaPorDia(query: StatsQueryDto) { // cuenta me gusta por día en el rango
+  async meGustaPorDia(query: StatsQueryDto) { // cuenta me gusta por día en el rango (S5)
     const { desde, hasta } = this.rango(query); // obtiene el rango validado
 
     return this.likeModel.aggregate([ // agrega sobre likes
@@ -230,7 +230,7 @@ export class StatsService { // clase del servicio de estadísticas
     ]); // ordena por fecha
   } // cierra el aggregate
  // cierra el método
-  // Método privado rango; se usa en este archivo en stats.service.ts:54, stats.service.ts:89, stats.service.ts:119, stats.service.ts:149, stats.service.ts:190 y stats.service.ts:216.
+  // Método privado rango; se usa en este archivo en stats.service.ts:54, stats.service.ts:89, stats.service.ts:119, stats.service.ts:149, stats.service.ts:190 y stats.service.ts:216. ((S4))
   private rango(query: StatsQueryDto): { desde: Date; hasta: Date } { // convierte y valida el rango de fechas
     const desde = new Date(query.fechaInicio); // fecha de inicio como Date
     const hasta = new Date(query.fechaFin); // fecha de fin como Date

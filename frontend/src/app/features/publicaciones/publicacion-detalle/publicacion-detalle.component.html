@@ -4,26 +4,26 @@ Propósito: vista de detalle de una publicación con comentarios, edición y pag
 Vinculación TS: usa cargando(), post(), total(), auth.currentUser(), auth.isLoggedIn(), comentarios(), nuevoComentario(), enviando(), puedeEditar(), editandoId(), textoEdicion(), guardandoEdicion(), hasMore(), cargandoMas(); llama volver(), actualizarPost(), enviarComentario(), empezarEdicion(), guardarEdicion(), cancelarEdicion(), cargarMas(), idComentarista(), nombreAutor(), usuarioAutor().
 Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (post, currentUser, actualizado, eliminado).
 -->
-<!-- Si está cargando, muestra un spinner. -->
+<!-- Si está cargando, muestra un spinner. (S3) -->
 @if (cargando()) {
-  <!-- Contenedor de carga. -->
-  <div class="detalle__cargando" role="status" aria-live="polite"> <!-- contenedor de carga -->
-    <!-- Spinner de carga. -->
-    <mat-spinner diameter="44" aria-label="Cargando publicación" /> <!-- spinner -->
-  </div> <!-- cierra carga -->
-<!-- Si hay publicación, la muestra. -->
+  <!-- Contenedor de carga. (S3) -->
+  <div class="detalle__cargando" role="status" aria-live="polite"> <!-- contenedor de carga (S3) -->
+    <!-- Spinner de carga. (S3) -->
+    <mat-spinner diameter="44" aria-label="Cargando publicación" /> <!-- spinner (S3) -->
+  </div> <!-- cierra carga (S3) -->
+<!-- Si hay publicación, la muestra. (S3) -->
 } @else if (post(); as publicacion) {
-  <!-- Sección de detalle. -->
-  <section class="detalle"> <!-- sección detalle -->
-    <!-- Botón que llama volver(). -->
-    <button mat-button type="button" class="detalle__volver" (click)="volver()"> <!-- botón volver -->
-      <!-- Ícono de volver. -->
-      <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver -->
-      <!-- Texto volver. -->
-      Volver a publicaciones <!-- texto volver -->
-    </button> <!-- cierra botón volver -->
+  <!-- Sección de detalle. (S3) -->
+  <section class="detalle"> <!-- sección detalle (S3) -->
+    <!-- Botón que llama volver(). (S3) -->
+    <button mat-button type="button" class="detalle__volver" (click)="volver()"> <!-- botón volver (S3) -->
+      <!-- Ícono de volver. (S3) -->
+      <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver (S3) -->
+      <!-- Texto volver. (S3) -->
+      Volver a publicaciones <!-- texto volver (S3) -->
+    </button> <!-- cierra botón volver (S3) -->
 
-    <!-- Tarjeta de la publicación en modo detalle. -->
+    <!-- Tarjeta de la publicación en modo detalle. (S3) -->
     <app-publicacion-card
       [post]="publicacion"
       [currentUser]="auth.currentUser()"
@@ -32,29 +32,29 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
       [comentariosCount]="total()"
       (actualizado)="actualizarPost($event)"
       (eliminado)="volver()"
-    /> <!-- cierra tarjeta publicación -->
+    /> <!-- cierra tarjeta publicación (S3) -->
 
-    <!-- Tarjeta de comentarios. -->
-    <mat-card class="comentarios" appearance="outlined"> <!-- tarjeta comentarios -->
-      <!-- Cabecera de comentarios. -->
-      <mat-card-header> <!-- cabecera -->
-        <!-- Título comentarios. -->
-        <mat-card-title>Comentarios</mat-card-title> <!-- título -->
-        <!-- Subtítulo con el total. -->
-        <mat-card-subtitle>{{ total() }} comentarios</mat-card-subtitle> <!-- subtítulo total -->
-      </mat-card-header> <!-- cierra cabecera -->
+    <!-- Tarjeta de comentarios. (S3) -->
+    <mat-card class="comentarios" appearance="outlined"> <!-- tarjeta comentarios (S3) -->
+      <!-- Cabecera de comentarios. (S3) -->
+      <mat-card-header> <!-- cabecera (S3) -->
+        <!-- Título comentarios. (S3) -->
+        <mat-card-title>Comentarios</mat-card-title> <!-- título (S3) -->
+        <!-- Subtítulo con el total. (S3) -->
+        <mat-card-subtitle>{{ total() }} comentarios</mat-card-subtitle> <!-- subtítulo total (S3) -->
+      </mat-card-header> <!-- cierra cabecera (S3) -->
 
-      <!-- Contenido de comentarios. -->
-      <mat-card-content> <!-- contenido -->
-        <!-- Si el usuario está logueado, permite comentar. -->
+      <!-- Contenido de comentarios. (S3) -->
+      <mat-card-content> <!-- contenido (S3) -->
+        <!-- Si el usuario está logueado, permite comentar. (S3) -->
         @if (auth.isLoggedIn()) {
-          <!-- Formulario para comentar. -->
-          <div class="comentarios__form"> <!-- formulario comentario -->
-            <!-- Campo de texto del comentario. -->
-            <mat-form-field appearance="outline" subscriptSizing="dynamic"> <!-- campo comentario -->
-              <!-- Etiqueta del campo. -->
-              <mat-label>Escribí un comentario</mat-label> <!-- etiqueta -->
-              <!-- Área de texto enlazada a nuevoComentario(). -->
+          <!-- Formulario para comentar. (S3) -->
+          <div class="comentarios__form"> <!-- formulario comentario (S3) -->
+            <!-- Campo de texto del comentario. (S3) -->
+            <mat-form-field appearance="outline" subscriptSizing="dynamic"> <!-- campo comentario (S3) -->
+              <!-- Etiqueta del campo. (S3) -->
+              <mat-label>Escribí un comentario</mat-label> <!-- etiqueta (S3) -->
+              <!-- Área de texto enlazada a nuevoComentario(). (S3) -->
               <textarea
                 matInput
                 rows="2"
@@ -62,158 +62,158 @@ Se comunica con: publicacion-detalle.component.ts y PublicacionCardComponent (po
                 [ngModel]="nuevoComentario()"
                 (ngModelChange)="nuevoComentario.set($event)"
                 (keyup.enter)="enviarComentario()"
-              ></textarea> <!-- cierra textarea -->
-            </mat-form-field> <!-- cierra campo -->
-            <!-- Botón que llama enviarComentario(). -->
+              ></textarea> <!-- cierra textarea (S3) -->
+            </mat-form-field> <!-- cierra campo (S3) -->
+            <!-- Botón que llama enviarComentario(). (S3) -->
             <button
               mat-flat-button
               color="primary"
               type="button"
               [disabled]="enviando() || !nuevoComentario().trim()"
               (click)="enviarComentario()"
-            > <!-- cierra botón enviar -->
-              <!-- Si está enviando, muestra un spinner. -->
+            > <!-- cierra botón enviar (S3) -->
+              <!-- Si está enviando, muestra un spinner. (S3) -->
               @if (enviando()) {
-                <!-- Spinner de envío. -->
-                <mat-spinner diameter="18" aria-label="Enviando comentario" /> <!-- spinner -->
-              <!-- Si no, muestra el texto. -->
+                <!-- Spinner de envío. (S3) -->
+                <mat-spinner diameter="18" aria-label="Enviando comentario" /> <!-- spinner (S3) -->
+              <!-- Si no, muestra el texto. (S3) -->
               } @else {
-                <!-- Texto enviar. -->
-                Enviar <!-- texto enviar -->
+                <!-- Texto enviar. (S3) -->
+                Enviar <!-- texto enviar (S3) -->
               }
-            </button> <!-- cierra botón enviar -->
-          </div> <!-- cierra formulario -->
-          <!-- Separador. -->
-          <mat-divider /> <!-- separador -->
+            </button> <!-- cierra botón enviar (S3) -->
+          </div> <!-- cierra formulario (S3) -->
+          <!-- Separador. (S3) -->
+          <mat-divider /> <!-- separador (S3) -->
         }
 
-        <!-- Si hay comentarios, muestra la lista. -->
+        <!-- Si hay comentarios, muestra la lista. (S3) -->
         @if (comentarios().length > 0) {
-          <!-- Lista de comentarios. -->
-          <ul class="comentarios__lista"> <!-- lista comentarios -->
-            <!-- Itera los comentarios. -->
-            @for (comentario of comentarios(); track comentario._id || $index) { <!-- itera comentarios -->
-              <!-- Comentario individual. -->
-              <li class="comentarios__item"> <!-- item comentario -->
-                <!-- Cabecera del comentario. -->
-                <div class="comentarios__cabecera"> <!-- cabecera comentario -->
-                  <!-- Enlace al perfil del comentarista. -->
+          <!-- Lista de comentarios. (S3) -->
+          <ul class="comentarios__lista"> <!-- lista comentarios (S3) -->
+            <!-- Itera los comentarios. (S3) -->
+            @for (comentario of comentarios(); track comentario._id || $index) { <!-- itera comentarios (S3) -->
+              <!-- Comentario individual. (S3) -->
+              <li class="comentarios__item"> <!-- item comentario (S3) -->
+                <!-- Cabecera del comentario. (S3) -->
+                <div class="comentarios__cabecera"> <!-- cabecera comentario (S3) -->
+                  <!-- Enlace al perfil del comentarista. (S3) -->
                   <a
                     [routerLink]="['/perfil', idComentarista(comentario)]"
                     [attr.aria-label]="'Ver perfil de ' + nombreAutor(comentario)"
                     >{{ nombreAutor(comentario) }}</a
-                  > <!-- cierra enlace perfil -->
-                  <!-- Nombre de usuario del comentarista. -->
-                  <span>{{ usuarioAutor(comentario) }}</span> <!-- usuario comentarista -->
-                  <!-- Fecha del comentario. -->
-                  <span class="comentarios__fecha"> <!-- fecha comentario -->
-                    {{ comentario.fecha | date: 'short' }} <!-- valor fecha -->
-                  </span> <!-- cierra fecha -->
-                  <!-- Si fue modificado, lo indica. -->
+                  > <!-- cierra enlace perfil (S3) -->
+                  <!-- Nombre de usuario del comentarista. (S3) -->
+                  <span>{{ usuarioAutor(comentario) }}</span> <!-- usuario comentarista (S3) -->
+                  <!-- Fecha del comentario. (S3) -->
+                  <span class="comentarios__fecha"> <!-- fecha comentario (S3) -->
+                    {{ comentario.fecha | date: 'short' }} <!-- valor fecha (S3) -->
+                  </span> <!-- cierra fecha (S3) -->
+                  <!-- Si fue modificado, lo indica. (S3) -->
                   @if (comentario.modificado) {
-                    <!-- Etiqueta editado. -->
-                    <span class="comentarios__editado">Editado</span> <!-- etiqueta editado -->
+                    <!-- Etiqueta editado. (S3) -->
+                    <span class="comentarios__editado">Editado</span> <!-- etiqueta editado (S3) -->
                   }
-                  <!-- Si puede editar y no está editando, muestra el botón. -->
+                  <!-- Si puede editar y no está editando, muestra el botón. (S3) -->
                   @if (puedeEditar(comentario) && editandoId() !== comentario._id) {
-                    <!-- Botón que llama empezarEdicion(). -->
+                    <!-- Botón que llama empezarEdicion(). (S3) -->
                     <button
                       mat-button
                       type="button"
                       class="comentarios__editar"
                       (click)="empezarEdicion(comentario)"
-                    > <!-- cierra botón editar -->
-                      <!-- Ícono de editar. -->
-                      <mat-icon aria-hidden="true">edit</mat-icon> <!-- ícono editar -->
-                      <!-- Texto editar. -->
-                      Editar <!-- texto editar -->
-                    </button> <!-- cierra botón editar -->
+                    > <!-- cierra botón editar (S3) -->
+                      <!-- Ícono de editar. (S3) -->
+                      <mat-icon aria-hidden="true">edit</mat-icon> <!-- ícono editar (S3) -->
+                      <!-- Texto editar. (S3) -->
+                      Editar <!-- texto editar (S3) -->
+                    </button> <!-- cierra botón editar (S3) -->
                   }
-                </div> <!-- cierra cabecera comentario -->
+                </div> <!-- cierra cabecera comentario (S3) -->
 
-                <!-- Si está editando este comentario, muestra el editor. -->
+                <!-- Si está editando este comentario, muestra el editor. (S3) -->
                 @if (editandoId() === comentario._id) {
-                  <!-- Editor del comentario. -->
-                  <div class="comentarios__editor"> <!-- editor comentario -->
-                    <!-- Campo de edición. -->
-                    <mat-form-field appearance="outline" subscriptSizing="dynamic"> <!-- campo edición -->
-                      <!-- Etiqueta editar. -->
-                      <mat-label>Editar comentario</mat-label> <!-- etiqueta editar -->
-                      <!-- Área de texto enlazada a textoEdicion(). -->
+                  <!-- Editor del comentario. (S3) -->
+                  <div class="comentarios__editor"> <!-- editor comentario (S3) -->
+                    <!-- Campo de edición. (S3) -->
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic"> <!-- campo edición (S3) -->
+                      <!-- Etiqueta editar. (S3) -->
+                      <mat-label>Editar comentario</mat-label> <!-- etiqueta editar (S3) -->
+                      <!-- Área de texto enlazada a textoEdicion(). (S3) -->
                       <textarea
                         matInput
                         rows="2"
                         maxlength="500"
                         [ngModel]="textoEdicion()"
                         (ngModelChange)="textoEdicion.set($event)"
-                      ></textarea> <!-- cierra textarea edición -->
-                    </mat-form-field> <!-- cierra campo edición -->
-                    <!-- Botón que llama guardarEdicion(). -->
+                      ></textarea> <!-- cierra textarea edición (S3) -->
+                    </mat-form-field> <!-- cierra campo edición (S3) -->
+                    <!-- Botón que llama guardarEdicion(). (S3) -->
                     <button
                       mat-flat-button
                       color="primary"
                       type="button"
                       [disabled]="guardandoEdicion() || !textoEdicion().trim()"
                       (click)="guardarEdicion(comentario)"
-                    > <!-- cierra botón guardar -->
-                      <!-- Texto guardar. -->
-                      Guardar <!-- texto guardar -->
-                    </button> <!-- cierra botón guardar -->
-                    <!-- Botón que llama cancelarEdicion(). -->
+                    > <!-- cierra botón guardar (S3) -->
+                      <!-- Texto guardar. (S3) -->
+                      Guardar <!-- texto guardar (S3) -->
+                    </button> <!-- cierra botón guardar (S3) -->
+                    <!-- Botón que llama cancelarEdicion(). (S3) -->
                     <button
                       mat-button
                       type="button"
                       [disabled]="guardandoEdicion()"
                       (click)="cancelarEdicion()"
-                    > <!-- cierra botón cancelar -->
-                      <!-- Texto cancelar. -->
-                      Cancelar <!-- texto cancelar -->
-                    </button> <!-- cierra botón cancelar -->
-                  </div> <!-- cierra editor -->
-                <!-- Si no está editando, muestra el texto. -->
+                    > <!-- cierra botón cancelar (S3) -->
+                      <!-- Texto cancelar. (S3) -->
+                      Cancelar <!-- texto cancelar (S3) -->
+                    </button> <!-- cierra botón cancelar (S3) -->
+                  </div> <!-- cierra editor (S3) -->
+                <!-- Si no está editando, muestra el texto. (S3) -->
                 } @else {
-                  <!-- Texto del comentario. -->
-                  <p class="comentarios__texto">{{ comentario.texto }}</p> <!-- texto comentario -->
+                  <!-- Texto del comentario. (S3) -->
+                  <p class="comentarios__texto">{{ comentario.texto }}</p> <!-- texto comentario (S3) -->
                 }
-              </li> <!-- cierra item -->
+              </li> <!-- cierra item (S3) -->
             }
-          </ul> <!-- cierra lista -->
+          </ul> <!-- cierra lista (S3) -->
 
-          <!-- Si hay más comentarios, permite cargar más. -->
+          <!-- Si hay más comentarios, permite cargar más. (S3) -->
           @if (hasMore()) {
-            <!-- Contenedor de cargar más. -->
-            <div class="comentarios__mas"> <!-- contenedor cargar más -->
-              <!-- Botón que llama cargarMas(). -->
+            <!-- Contenedor de cargar más. (S3) -->
+            <div class="comentarios__mas"> <!-- contenedor cargar más (S3) -->
+              <!-- Botón que llama cargarMas(). (S3) -->
               <button
                 mat-stroked-button
                 type="button"
                 [disabled]="cargandoMas()"
                 (click)="cargarMas()"
-              > <!-- cierra botón cargar más -->
-                <!-- Si está cargando más, muestra un spinner. -->
+              > <!-- cierra botón cargar más (S3) -->
+                <!-- Si está cargando más, muestra un spinner. (S3) -->
                 @if (cargandoMas()) {
-                  <!-- Spinner de cargar más. -->
-                  <mat-spinner diameter="18" aria-label="Cargando más comentarios" /> <!-- spinner -->
-                <!-- Si no, muestra el texto. -->
+                  <!-- Spinner de cargar más. (S3) -->
+                  <mat-spinner diameter="18" aria-label="Cargando más comentarios" /> <!-- spinner (S3) -->
+                <!-- Si no, muestra el texto. (S3) -->
                 } @else {
-                  <!-- Texto cargar más. -->
-                  Cargar más <!-- texto cargar más -->
+                  <!-- Texto cargar más. (S3) -->
+                  Cargar más <!-- texto cargar más (S3) -->
                 }
-              </button> <!-- cierra botón cargar más -->
-            </div> <!-- cierra contenedor -->
+              </button> <!-- cierra botón cargar más (S3) -->
+            </div> <!-- cierra contenedor (S3) -->
           }
-        <!-- Si no hay comentarios, muestra el estado vacío. -->
+        <!-- Si no hay comentarios, muestra el estado vacío. (S3) -->
         } @else {
-          <!-- Mensaje sin comentarios. -->
-          <p class="comentarios__vacio"> <!-- mensaje vacío -->
+          <!-- Mensaje sin comentarios. (S3) -->
+          <p class="comentarios__vacio"> <!-- mensaje vacío (S3) -->
             Todavía no hay comentarios. ¡Sé el primero!
-          </p> <!-- cierra mensaje vacío -->
+          </p> <!-- cierra mensaje vacío (S3) -->
         }
-      </mat-card-content> <!-- cierra contenido -->
-    </mat-card> <!-- cierra tarjeta comentarios -->
-  </section> <!-- cierra sección -->
-<!-- Si no se pudo cargar, muestra el error. -->
+      </mat-card-content> <!-- cierra contenido (S3) -->
+    </mat-card> <!-- cierra tarjeta comentarios (S3) -->
+  </section> <!-- cierra sección (S3) -->
+<!-- Si no se pudo cargar, muestra el error. (S3) -->
 } @else {
-  <!-- Mensaje de error. -->
-  <p class="detalle__error">No se pudo cargar la publicación.</p> <!-- mensaje error -->
+  <!-- Mensaje de error. (S3) -->
+  <p class="detalle__error">No se pudo cargar la publicación.</p> <!-- mensaje error (S3) -->
 }

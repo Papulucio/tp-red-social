@@ -1,6 +1,6 @@
 /**
  * Archivo: features/publicaciones/compartir-dialog/compartir-dialog.component.ts
- * Propósito: diálogo para buscar un usuario y compartirle una publicación.
+ * Propósito: diálogo para buscar un usuario y compartirle una publicación. (S6)
  * Miembros y comunicación:
  *  - CompartirDialogData
  *  - buscar
@@ -28,13 +28,13 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 
 // Datos que recibe el diálogo.
 export interface CompartirDialogData { // datos del diálogo de compartir
-  postId: string; // id de la publicación
-  titulo: string; // título de la publicación
+  postId: string; // id de la publicación (S6)
+  titulo: string; // título de la publicación (S6)
 } // cierra la interfaz
 
 @Component({ // decorador de componente
-  selector: 'app-compartir-dialog', // selector app-compartir-dialog
-  imports: [ // imports
+  selector: 'app-compartir-dialog', // selector app-compartir-dialog (S6)
+  imports: [ // imports (S6)
     FormsModule, // módulo de formularios
     MatDialogModule, // módulo de diálogo
     MatButtonModule, // módulo de botón
@@ -44,34 +44,34 @@ export interface CompartirDialogData { // datos del diálogo de compartir
     MatListModule, // módulo de lista
     MatProgressSpinnerModule, // módulo de spinner
   ], // cierra los imports
-  templateUrl: './compartir-dialog.component.html', // plantilla externa
-  styleUrl: './compartir-dialog.component.css', // estilos externos
+  templateUrl: './compartir-dialog.component.html', // plantilla externa (S6)
+  styleUrl: './compartir-dialog.component.css', // estilos externos (S6)
 }) // cierra el decorador
 // Clase del diálogo de compartir; abierto desde publicacion-card.component.ts:236.
 export class CompartirDialogComponent { // clase del diálogo
   // Datos recibidos por el diálogo.
-  readonly data = inject<CompartirDialogData>(MAT_DIALOG_DATA); // datos inyectados
+  readonly data = inject<CompartirDialogData>(MAT_DIALOG_DATA); // datos inyectados (S6)
   // Referencia al diálogo inyectada.
   private readonly dialogRef = inject(MatDialogRef<CompartirDialogComponent>); // referencia del diálogo inyectada
   // Servicio de usuarios inyectado.
   private readonly userService = inject(UserService); // UserService inyectado
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. ((S6))
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S6)
   // Texto de búsqueda; usado en la plantilla.
-  readonly busqueda = signal(''); // señal de búsqueda
+  readonly busqueda = signal(''); // señal de búsqueda (S6)
   // Usuarios candidatos; usados en la plantilla.
-  readonly usuarios = signal<AutorResumen[]>([]); // señal de usuarios
+  readonly usuarios = signal<AutorResumen[]>([]); // señal de usuarios (S6)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S6)
   // Id del usuario al que se envía; usado en la plantilla.
-  readonly enviandoId = signal<string | null>(null); // señal de envío en curso
+  readonly enviandoId = signal<string | null>(null); // señal de envío en curso (S6)
   // Id del usuario seleccionado; usado en la plantilla.
-  readonly seleccionadoId = signal<string | null>(null); // señal de usuario seleccionado
+  readonly seleccionadoId = signal<string | null>(null); // señal de usuario seleccionado (S6)
 
   // Constructor que dispara la primera búsqueda.
   constructor() { // constructor
@@ -79,7 +79,7 @@ export class CompartirDialogComponent { // clase del diálogo
   } // cierra el constructor
 
   // Busca usuarios para compartir; se invoca desde el constructor y la plantilla.
-  buscar(): void { // busca usuarios para compartir
+  buscar(): void { // busca usuarios para compartir (S6)
     this.cargando.set(true); // activa el estado de carga
     this.userService.listarParaCompartir(this.busqueda()).subscribe({ // pide usuarios y se suscribe
       next: (usuarios) => { // al responder
@@ -94,17 +94,17 @@ export class CompartirDialogComponent { // clase del diálogo
   } // cierra el método
 
   // Devuelve el nombre del usuario; usado en la plantilla.
-  nombre(usuario: AutorResumen): string { // devuelve el nombre del usuario
+  nombre(usuario: AutorResumen): string { // devuelve el nombre del usuario (S6)
     return `${usuario.nombre} ${usuario.apellido}`.trim() || usuario.nombreUsuario; // arma nombre y apellido
   } // cierra el método
 
   // Selecciona un usuario; se invoca desde la plantilla.
-  seleccionar(id: string): void { // selecciona un usuario
+  seleccionar(id: string): void { // selecciona un usuario (S6)
     this.seleccionadoId.set(id); // guarda el id seleccionado
   } // cierra el método
 
   // Comparte la publicación; se invoca desde la plantilla.
-  compartir(): void { // comparte la publicación
+  compartir(): void { // comparte la publicación (S6)
     const usuarioDestinoId = this.seleccionadoId(); // lee el usuario seleccionado
     if (!usuarioDestinoId || this.enviandoId()) return; // si no hay seleccionado o ya envía, sale
     this.enviandoId.set(usuarioDestinoId); // marca el envío en curso
@@ -121,7 +121,7 @@ export class CompartirDialogComponent { // clase del diálogo
   } // cierra el método
 
   // Cierra el diálogo sin compartir; se invoca desde la plantilla.
-  cerrar(): void { // cierra el diálogo sin compartir
+  cerrar(): void { // cierra el diálogo sin compartir (S6)
     this.dialogRef.close(false); // cierra con false
   } // cierra el método
 } // cierra la clase

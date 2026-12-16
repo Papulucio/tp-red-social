@@ -1,6 +1,6 @@
 /**
  * Archivo: app.controller.ts
- * Propósito: controlador raíz con un endpoint de saludo para verificar que la API responde.
+ * Propósito: controlador raíz con un endpoint de saludo para verificar que la API responde. (S1)
  * Miembros y comunicación:
  *  - getHello
  * Se comunica con: app.service.ts, que provee el texto, y app.module.ts, que lo declara.
@@ -13,9 +13,9 @@ import { AppService } from './app.service.js';
 export class AppController { // clase controlador de la app
   constructor(private readonly appService: AppService) {} // inyecta AppService
 
-  @Get() // define la ruta GET /
+  @Get() // define la ruta GET / ((S1))
   // Método de saludo; atiende GET /.
-  getHello(): string { // manejador que devuelve un saludo
+  getHello(): string { // manejador que devuelve un saludo (S1)
     return this.appService.getHello(); // delega en AppService.getHello
   } // cierra el método
 } // cierra la clase

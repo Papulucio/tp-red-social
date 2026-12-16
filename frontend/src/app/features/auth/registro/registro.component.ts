@@ -1,6 +1,6 @@
 /**
  * Archivo: features/auth/registro/registro.component.ts
- * Propósito: pantalla de registro con formulario, validaciones y carga opcional de foto de perfil.
+ * Propósito: pantalla de registro con formulario, validaciones y carga opcional de foto de perfil. (S1)
  * Miembros y comunicación:
  *  - nombre
  *  - apellido
@@ -38,8 +38,8 @@ import {
 } from '../../../core/validators/password.validator';
 
 @Component({ // decorador de componente
-  selector: 'app-registro', // selector app-registro
-  imports: [ // imports
+  selector: 'app-registro', // selector app-registro (S1)
+  imports: [ // imports (S1)
     ReactiveFormsModule, // formularios reactivos
     MatCardModule, // módulo de tarjeta
     MatFormFieldModule, // módulo de campo de formulario
@@ -50,14 +50,14 @@ import {
     MatTooltipModule, // módulo de tooltip
     RouterLink, // enlace de router
   ], // cierra los imports
-  templateUrl: './registro.component.html', // plantilla externa
-  styleUrl: './registro.component.css', // estilos externos
+  templateUrl: './registro.component.html', // plantilla externa (S1)
+  styleUrl: './registro.component.css', // estilos externos (S1)
 }) // cierra el decorador
 // Clase del componente de registro; cargado por la ruta /registro (app.routes.ts:25).
 export class RegistroComponent { // clase del componente
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
-  // Servicio de autenticación inyectado.
+  // Servicio de autenticación inyectado. ((S1))
   private readonly auth = inject(AuthService); // AuthService inyectado
   // Router inyectado.
   private readonly router = inject(Router); // Router inyectado
@@ -65,19 +65,19 @@ export class RegistroComponent { // clase del componente
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Se?al de carga; usada en registro.component.html:227,229,230.
-  readonly cargando = signal(false); // señal de carga
+  readonly cargando = signal(false); // señal de carga (S1)
   // Oculta la contrase?a; usada en registro.component.html:130,142,146.
-  readonly ocultarPassword = signal(true); // oculta la contraseña
+  readonly ocultarPassword = signal(true); // oculta la contraseña (S1)
   // Oculta la repetici?n; usada en registro.component.html:166,178,182.
-  readonly ocultarRepetir = signal(true); // oculta la repetición
+  readonly ocultarRepetir = signal(true); // oculta la repetición (S1)
   // Vista previa de la imagen; usada en registro.component.html:32,34,57.
-  readonly previsualizacion = signal<string | null>(null); // vista previa de la imagen
+  readonly previsualizacion = signal<string | null>(null); // vista previa de la imagen (S1)
 
   // Archivo de imagen seleccionado.
   private archivo: File | null = null; // archivo seleccionado
 
   // Formulario reactivo de registro.
-  readonly form = this.fb.nonNullable.group( // define el formulario
+  readonly form = this.fb.nonNullable.group( // define el formulario (S1)
     { // abre el grupo
       nombre: ['', [Validators.required, Validators.maxLength(60)]], // nombre requerido con máximo
       apellido: ['', [Validators.required, Validators.maxLength(60)]], // apellido requerido con máximo
@@ -97,14 +97,14 @@ export class RegistroComponent { // clase del componente
     { validators: passwordsCoinciden }, // validador de coincidencia
   ); // cierra el formulario
 
-  // Getters de los controles; usados en registro.component.html:74-204 (campos del formulario).
+  // Getters de los controles; usados en registro.component.html:74-204 (campos del formulario). ((S1))
   get nombre() { // getter nombre
     return this.form.controls.nombre; // devuelve el control
   } // cierra el getter
   get apellido() { // getter apellido
     return this.form.controls.apellido; // devuelve el control
   } // cierra el getter
-  get correo() { // getter correo
+  get correo() { // getter correo ((S1))
     return this.form.controls.correo; // devuelve el control
   } // cierra el getter
   get nombreUsuario() { // getter nombreUsuario
@@ -113,7 +113,7 @@ export class RegistroComponent { // clase del componente
   get password() { // getter password
     return this.form.controls.password; // devuelve el control
   } // cierra el getter
-  get repetirPassword() { // getter repetirPassword
+  get repetirPassword() { // getter repetirPassword ((S1))
     return this.form.controls.repetirPassword; // devuelve el control
   } // cierra el getter
   get fechaNacimiento() { // getter fechaNacimiento
@@ -124,7 +124,7 @@ export class RegistroComponent { // clase del componente
   } // cierra el getter
 
   // Procesa el archivo de imagen; se invoca desde el input file de registro.component.html:54.
-  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo (S1)
     const input = event.target as HTMLInputElement; // lee el input del evento
     const file = input.files?.[0] ?? null; // toma el primer archivo
 
@@ -150,14 +150,14 @@ export class RegistroComponent { // clase del componente
   } // cierra el método
 
   // Quita la imagen seleccionada; se invoca desde registro.component.html:59.
-  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen
+  quitarImagen(input: HTMLInputElement): void { // método para quitar la imagen (S1)
     this.archivo = null; // limpia el archivo
     this.previsualizacion.set(null); // limpia la vista previa
     input.value = ''; // limpia el input
   } // cierra el método
 
   // Envía el formulario; se invoca desde el submit de registro.component.html:26.
-  enviar(): void { // método para enviar el registro
+  enviar(): void { // método para enviar el registro (S1)
     if (this.form.invalid) { // si el formulario es inválido
       this.form.markAllAsTouched(); // marca los campos como tocados
       this.notificacion.error('Revisá los datos del formulario'); // muestra error de formulario

@@ -1,6 +1,6 @@
 /**
  * Archivo: features/publicaciones/compartidas/compartidas.component.ts
- * Propósito: lista las publicaciones que otros usuarios compartieron conmigo.
+ * Propósito: lista las publicaciones que otros usuarios compartieron conmigo. (S6)
  * Miembros y comunicación:
  *  - ngOnInit
  *  - cargar
@@ -25,40 +25,40 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.component';
 
 @Component({ // decorador de componente
-  selector: 'app-compartidas', // selector app-compartidas
-  imports: [DatePipe, PublicacionCardComponent, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink], // imports de la plantilla
-  templateUrl: './compartidas.component.html', // plantilla externa
-  styleUrl: './compartidas.component.css', // estilos externos
+  selector: 'app-compartidas', // selector app-compartidas (S6)
+  imports: [DatePipe, PublicacionCardComponent, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink], // imports de la plantilla (S6)
+  templateUrl: './compartidas.component.html', // plantilla externa (S6)
+  styleUrl: './compartidas.component.css', // estilos externos (S6)
 }) // cierra el decorador
 // Clase del componente de compartidas; cargado por la ruta /compartidas (app.routes.ts:49).
 export class CompartidasComponent implements OnInit { // clase del componente
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. ((S6))
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado
+  readonly auth = inject(AuthService); // AuthService inyectado (S6)
 
   // Lista de compartidos; usada en la plantilla.
-  readonly items = signal<CompartidoItem[]>([]); // señal con los compartidos
+  readonly items = signal<CompartidoItem[]>([]); // señal con los compartidos (S6)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S6)
   // Señal de carga de más; usada en la plantilla.
-  readonly cargandoMas = signal(false); // señal de carga de más
+  readonly cargandoMas = signal(false); // señal de carga de más (S6)
   // Indica si hay más; usado en la plantilla.
-  readonly hasMore = signal(false); // señal de hay más
+  readonly hasMore = signal(false); // señal de hay más (S6)
   // Desplazamiento actual.
-  readonly offset = signal(0); // señal del offset
+  readonly offset = signal(0); // señal del offset (S6)
   // Límite por página.
-  readonly limite = 10; // límite fijo
+  readonly limite = 10; // límite fijo (S6)
 
   // Inicializa cargando las compartidas.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S6)
     this.cargar(); // carga las compartidas
   } // cierra el hook
 
   // Carga compartidas; se invoca desde ngOnInit y la plantilla.
-  cargar(mas = false): void { // método que carga compartidas
+  cargar(mas = false): void { // método que carga compartidas (S6)
     if (mas) { // si carga más
       if (this.cargandoMas() || !this.hasMore()) return; // si ya carga o no hay más, sale
       this.cargandoMas.set(true); // activa la carga de más
@@ -83,25 +83,25 @@ export class CompartidasComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Devuelve el nombre del emisor; usado en la plantilla.
-  nombreEmisor(emisor: AutorResumen | string): string { // devuelve el nombre del emisor
+  nombreEmisor(emisor: AutorResumen | string): string { // devuelve el nombre del emisor (S6)
     if (typeof emisor === 'string') return 'Un usuario'; // si es un id, devuelve genérico
     return `${emisor.nombre} ${emisor.apellido}`.trim() || emisor.nombreUsuario; // si no, arma nombre y apellido
   } // cierra el método
 
   // Devuelve el usuario del emisor; usado en la plantilla.
-  usuarioEmisor(emisor: AutorResumen | string): string { // devuelve el usuario del emisor
+  usuarioEmisor(emisor: AutorResumen | string): string { // devuelve el usuario del emisor (S6)
     return typeof emisor === 'string' ? '' : `@${emisor.nombreUsuario}`; // vacío si es id, o el @usuario
   } // cierra el método
 
   // Actualiza la publicación de un compartido.
-  actualizar(post: Post): void { // actualiza la publicación de un compartido
+  actualizar(post: Post): void { // actualiza la publicación de un compartido (S6)
     this.items.update((lista) => // actualiza la lista
       lista.map((item) => item.publicacion._id === post._id ? { ...item, publicacion: post } : item), // reemplaza la publicación por id
     ); // cierra el update
   } // cierra el método
 
   // Elimina un compartido de la lista.
-  eliminar(id: string): void { // quita un compartido eliminado
+  eliminar(id: string): void { // quita un compartido eliminado (S6)
     this.items.update((lista) => lista.filter((item) => item.publicacion._id !== id)); // filtra por id de publicación
   } // cierra el método
 } // cierra la clase

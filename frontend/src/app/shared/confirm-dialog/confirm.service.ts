@@ -1,6 +1,6 @@
 /**
  * Archivo: shared/confirm-dialog/confirm.service.ts
- * Propósito: abre un diálogo de confirmación y devuelve un observable con la decisión.
+ * Propósito: abre un diálogo de confirmación y devuelve un observable con la decisión. (S4)
  * Miembros y comunicación:
  *  - abrir
  * Se comunica con: ConfirmDialogComponent y con publicacion-card.component.ts:279, usuarios.component.ts:217 y session-expiry.service.ts:30.
@@ -16,10 +16,10 @@ import {
 @Injectable({ providedIn: 'root' }) // @Injectable del servicio como singleton
 // Clase del servicio de confirmación; inyectado en los componentes que confirman acciones.
 export class ConfirmService { // clase del servicio de confirmación
-  private readonly dialog = inject(MatDialog); // MatDialog inyectado
+  private readonly dialog = inject(MatDialog); // MatDialog inyectado ((S4))
 
   // Abre el diálogo y devuelve true o false; llamado desde publicacion-card.component.ts:279, usuarios.component.ts:217 y session-expiry.service.ts:30.
-  abrir(data: ConfirmDialogData): Observable<boolean> { // abre el diálogo de confirmación
+  abrir(data: ConfirmDialogData): Observable<boolean> { // abre el diálogo de confirmación (S4)
     return this.dialog // abre el diálogo
       .open(ConfirmDialogComponent, { // usa ConfirmDialogComponent
         data, // pasa los datos

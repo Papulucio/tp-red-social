@@ -1,6 +1,6 @@
 /**
  * Archivo: core/services/post.service.ts
- * Propósito: encapsula todas las llamadas HTTP al recurso de publicaciones y comentarios del backend.
+ * Propósito: encapsula todas las llamadas HTTP al recurso de publicaciones y comentarios del backend. (S2)
  * Miembros y comunicación:
  *  - PostQuery
  *  - CommentQuery
@@ -37,24 +37,24 @@ import {
 
 // Parámetros de listado de publicaciones.
 export interface PostQuery { // parámetros de consulta de publicaciones
-  sort?: 'fecha' | 'likes' | 'guardados' | 'compartidos'; // orden de los resultados
-  userId?: string; // filtra por usuario
-  page?: number; // número de página
-  offset?: number; // desplazamiento
-  limit?: number; // límite de resultados
+  sort?: 'fecha' | 'likes' | 'guardados' | 'compartidos'; // orden de los resultados (S2)
+  userId?: string; // filtra por usuario (S2)
+  page?: number; // número de página (S2)
+  offset?: number; // desplazamiento (S2)
+  limit?: number; // límite de resultados (S2)
 } // cierra la interfaz
 
 // Parámetros de listado de comentarios.
 export interface CommentQuery { // parámetros de consulta de comentarios
-  offset?: number; // desplazamiento
-  limit?: number; // límite de resultados
+  offset?: number; // desplazamiento (S2)
+  limit?: number; // límite de resultados (S2)
 } // cierra la interfaz
 
 @Injectable({ providedIn: 'root' }) // @Injectable del servicio como singleton
 // Clase del servicio de publicaciones; inyectado en los componentes de publicaciones y perfil.
 export class PostService { // clase del servicio de publicaciones
   private readonly http = inject(HttpClient); // cliente HTTP inyectado
-  private readonly apiUrl = `${environment.apiUrl}/publicaciones`; // url base /publicaciones
+  private readonly apiUrl = `${environment.apiUrl}/publicaciones`; // url base /publicaciones ((S2))
 
   // Lista publicaciones; llamado desde publicaciones.component.ts:126 y mi-perfil.component.ts:91.
   listar(query: PostQuery = {}): Observable<PostListResponse> { // lista publicaciones con filtros
@@ -77,7 +77,7 @@ export class PostService { // clase del servicio de publicaciones
     return this.http.get<PostListResponse>(this.apiUrl, { params }); // GET al recurso con los parámetros
   } // cierra el método
 
-  // Lista publicaciones guardadas; llamado desde guardadas.component.ts:65.
+  // Lista publicaciones guardadas; llamado desde guardadas.component.ts:65. (S6)
   listarGuardadas(query: PostQuery = {}): Observable<PostListResponse> { // lista publicaciones guardadas
     let params = new HttpParams(); // inicia los parámetros
     if (query.page !== undefined) params = params.set('page', query.page); // agrega la página si existe
@@ -86,7 +86,7 @@ export class PostService { // clase del servicio de publicaciones
     return this.http.get<PostListResponse>(`${this.apiUrl}/guardadas`, { params }); // GET a /guardadas
   } // cierra el método
 
-  // Lista publicaciones compartidas conmigo; llamado desde compartidas.component.ts:68.
+  // Lista publicaciones compartidas conmigo; llamado desde compartidas.component.ts:68. (S6)
   listarCompartidasConmigo(query: PostQuery = {}): Observable<CompartidosResponse> { // lista compartidas conmigo
     let params = new HttpParams(); // inicia los parámetros
     if (query.page !== undefined) params = params.set('page', query.page); // agrega la página si existe
@@ -96,7 +96,7 @@ export class PostService { // clase del servicio de publicaciones
   } // cierra el método
 
   // Obtiene una publicación; llamado desde publicacion-detalle.component.ts:107 y post.service.ts:173.
-  obtener(id: string): Observable<Post> { // obtiene una publicación por id
+  obtener(id: string): Observable<Post> { // obtiene una publicación por id (S3)
     return this.http.get<Post>(`${this.apiUrl}/${id}`).pipe( // GET y manejo de error
       catchError((error: HttpErrorResponse) => { // captura el error HTTP
         if (error.status === 404) { // si es 404
@@ -116,43 +116,43 @@ export class PostService { // clase del servicio de publicaciones
   } // cierra el método
 
   // Crea una publicación; llamado desde publicacion-form-dialog.component.ts:136.
-  crear(formData: FormData): Observable<Post> { // crea una publicación
+  crear(formData: FormData): Observable<Post> { // crea una publicación (S2)
     return this.http.post<Post>(this.apiUrl, formData); // POST con FormData
   } // cierra el método
 
   // Elimina una publicación; llamado desde publicacion-card.component.ts:291.
-  eliminar(id: string): Observable<{ message: string }> { // elimina una publicación
+  eliminar(id: string): Observable<{ message: string }> { // elimina una publicación (S2)
     return this.http.delete<{ message: string }>(`${this.apiUrl}/${id}`); // DELETE por id
   } // cierra el método
 
   // Da me gusta; llamado desde publicacion-card.component.ts:198.
-  darLike(id: string): Observable<Post> { // da me gusta
+  darLike(id: string): Observable<Post> { // da me gusta (S2)
     return this.http.post<Post>(`${this.apiUrl}/${id}/like`, {}); // POST a /like
   } // cierra el método
 
   // Quita el me gusta; llamado desde publicacion-card.component.ts:197.
-  quitarLike(id: string): Observable<Post> { // quita el me gusta
+  quitarLike(id: string): Observable<Post> { // quita el me gusta (S2)
     return this.http.delete<Post>(`${this.apiUrl}/${id}/like`); // DELETE a /like
   } // cierra el método
 
   // Guarda una publicación; llamado desde publicacion-card.component.ts:220.
-  guardar(id: string): Observable<Post> { // guarda una publicación
+  guardar(id: string): Observable<Post> { // guarda una publicación (S6)
     return this.http.post<Post>(`${this.apiUrl}/${id}/guardar`, {}); // POST a /guardar
   } // cierra el método
 
   // Quita el guardado; llamado desde publicacion-card.component.ts:219.
-  quitarGuardado(id: string): Observable<Post> { // quita el guardado
+  quitarGuardado(id: string): Observable<Post> { // quita el guardado (S6)
     return this.http.delete<Post>(`${this.apiUrl}/${id}/guardar`); // DELETE a /guardar
   } // cierra el método
 
   // Comparte una publicación; llamado desde compartir-dialog.component.ts:111.
-  compartir(id: string, usuarioDestinoId: string): Observable<{ message: string }> { // comparte una publicación
+  compartir(id: string, usuarioDestinoId: string): Observable<{ message: string }> { // comparte una publicación (S6)
     return this.http.post<{ message: string }>(`${this.apiUrl}/${id}/compartir`, { // POST a /compartir
       usuarioDestinoId, // id del usuario destino
     }); // cierra el objeto
   } // cierra el método
 
-  // Lista comentarios; llamado desde publicacion-detalle.component.ts:108 y :138.
+  // Lista comentarios; llamado desde publicacion-detalle.component.ts:108 y :138. (S3)
   listarComentarios( // lista comentarios de una publicación
     id: string, // id de la publicación
     query: CommentQuery = {}, // parámetros de consulta
@@ -180,7 +180,7 @@ export class PostService { // clase del servicio de publicaciones
   } // cierra el método
 
   // Agrega un comentario; llamado desde publicacion-card.component.ts:258 y publicacion-detalle.component.ts:208.
-  comentar(id: string, texto: string): Observable<Comentario> { // agrega un comentario
+  comentar(id: string, texto: string): Observable<Comentario> { // agrega un comentario (S3)
     return this.http // realiza la petición HTTP
       .post<Comentario | Post>(`${this.apiUrl}/${id}/comentarios`, { texto }) // POST con el texto
       .pipe( // encadena operadores
@@ -192,7 +192,7 @@ export class PostService { // clase del servicio de publicaciones
       ); // cierra el pipe
   } // cierra el método
 
-  // Edita un comentario; llamado desde publicacion-detalle.component.ts:252.
+  // Edita un comentario; llamado desde publicacion-detalle.component.ts:252. (S3)
   editarComentario( // edita un comentario
     pubId: string, // id de la publicación
     commentId: string, // id del comentario
@@ -206,7 +206,7 @@ export class PostService { // clase del servicio de publicaciones
       .pipe(map((res) => this.normalizarComentario(res))); // normaliza la respuesta
   } // cierra el método
 
-  // Obtiene el último comentario de una publicación; llamado en post.service.ts:190.
+  // Obtiene el último comentario de una publicación; llamado en post.service.ts:190. (S3)
   private ultimoComentario(post: Post): Comentario { // obtiene el último comentario del post
     const ordenados = [...post.comentarios].sort( // ordena por fecha descendente
       (a, b) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime(), // compara por fecha
@@ -218,7 +218,7 @@ export class PostService { // clase del servicio de publicaciones
     return this.normalizarComentario(comentario); // lo normaliza y devuelve
   } // cierra el método
 
-  // Construye comentarios paginados desde una publicación; llamado en post.service.ts:174.
+  // Construye comentarios paginados desde una publicación; llamado en post.service.ts:174. (S3)
   private comentariosDesdePost( // construye comentarios paginados
     post: Post, // publicación de origen
     query: CommentQuery, // parámetros de consulta
@@ -243,7 +243,7 @@ export class PostService { // clase del servicio de publicaciones
     }; // cierra el objeto
   } // cierra el método
 
-  // Normaliza un comentario parcial; llamado en post.service.ts:189, :164, :175 y :191.
+  // Normaliza un comentario parcial; llamado en post.service.ts:189, :164, :175 y :191. (S3)
   private normalizarComentario(comentario: Partial<Comentario>): Comentario { // normaliza un comentario parcial
     return { // arma el comentario completo
       _id: comentario._id ?? '', // id o vacío

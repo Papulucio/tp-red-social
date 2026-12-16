@@ -31,7 +31,7 @@ export class SessionService { // clase del servicio de sesión
   readonly expirado$ = this.expirado.asObservable(); // expone la expiración como observable
 
   // Arranca el temporizador de advertencia; llamado en auth.service.ts:159 y :157.
-  start(): void { // inicia el temporizador de advertencia
+  start(): void { // inicia el temporizador de advertencia (S3)
     this.clear(); // limpia temporizadores previos
     this.timerAdvertencia = setTimeout(() => { // programa la advertencia
       this.timerAdvertencia = null; // limpia la referencia
@@ -40,7 +40,7 @@ export class SessionService { // clase del servicio de sesión
   } // cierra el método
 
   // Programa la expiración final; llamado en session-expiry.service.ts:39 y :34.
-  programarExpiracionFinal(): void { // programa la expiración final
+  programarExpiracionFinal(): void { // programa la expiración final (S3)
     this.limpiarAdvertencia(); // cancela la advertencia
     this.limpiarExpiracion(); // cancela expiración previa
     this.timerExpiracion = setTimeout(() => { // programa la expiración
@@ -50,7 +50,7 @@ export class SessionService { // clase del servicio de sesión
   } // cierra el método
 
   // Limpia los temporizadores; llamado en auth.service.ts:166.
-  clear(): void { // limpia todos los temporizadores
+  clear(): void { // limpia todos los temporizadores (S3)
     this.limpiarAdvertencia(); // cancela la advertencia
     this.limpiarExpiracion(); // cancela la expiración
   } // cierra el método

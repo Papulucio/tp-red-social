@@ -4,263 +4,263 @@ Propósito: administración de usuarios con alta, listado en tabla y cambio de e
 Vinculación TS: usa form, guardando(), previsualizacion(), usuarios(), cargando(), columnas, ocultarPassword(), ocultarRepetir(), urlImagen(); llama crearUsuario(), seleccionarArchivo(), quitarImagen(), cambiarEstado(); directivas appResaltarEstado y appImagenFallback, pipe estadoUsuario.
 Se comunica con: usuarios.component.ts, UserService y las directivas/pipes compartidos.
 -->
-<!-- Sección principal del panel. -->
-<section class="app-container dashboard"> <!-- contenedor del panel -->
-  <!-- Cabecera del panel. -->
-  <header class="dashboard__header"> <!-- cabecera -->
-    <div> <!-- bloque de título -->
-      <!-- Título. -->
-      <h1>Administración de usuarios</h1> <!-- título -->
-      <!-- Descripción. -->
-      <p>Gestioná cuentas, perfiles y estado de acceso.</p> <!-- descripción -->
-    </div> <!-- cierra el bloque -->
-  </header> <!-- cierra la cabecera -->
+<!-- Sección principal del panel. (S4) -->
+<section class="app-container dashboard"> <!-- contenedor del panel (S4) -->
+  <!-- Cabecera del panel. (S4) -->
+  <header class="dashboard__header"> <!-- cabecera (S4) -->
+    <div> <!-- bloque de título (S4) -->
+      <!-- Título. (S4) -->
+      <h1>Administración de usuarios</h1> <!-- título (S4) -->
+      <!-- Descripción. (S4) -->
+      <p>Gestioná cuentas, perfiles y estado de acceso.</p> <!-- descripción (S4) -->
+    </div> <!-- cierra el bloque (S4) -->
+  </header> <!-- cierra la cabecera (S4) -->
 
-  <!-- Cuadrícula de paneles. -->
-  <div class="dashboard__grid"> <!-- abre cuadrícula -->
-    <!-- Tarjeta de alta de usuario. -->
-    <mat-card appearance="outlined" class="panel"> <!-- tarjeta alta -->
-      <!-- Cabecera de la tarjeta. -->
-      <mat-card-header> <!-- cabecera tarjeta -->
-        <!-- Título crear usuario. -->
-        <mat-card-title>Crear usuario</mat-card-title> <!-- título crear -->
-        <!-- Subtítulo del alta. -->
-        <mat-card-subtitle>Alta con perfil usuario o administrador</mat-card-subtitle> <!-- subtítulo crear -->
-      </mat-card-header> <!-- cierra cabecera -->
-      <!-- Contenido del alta. -->
-      <mat-card-content> <!-- abre contenido -->
-        <!-- Formulario reactivo; envía con crearUsuario(). -->
-        <form [formGroup]="form" (ngSubmit)="crearUsuario()" class="form" novalidate> <!-- formulario alta -->
-          <!-- Fila nombre y apellido. -->
-          <div class="form__row"> <!-- fila nombre/apellido -->
-            <!-- Campo nombre. -->
-            <mat-form-field appearance="outline"> <!-- campo nombre -->
-              <mat-label>Nombre</mat-label> <!-- etiqueta -->
-              <!-- Entrada enlazada a nombre. -->
-              <input matInput formControlName="nombre" /> <!-- input nombre -->
-              <!-- Error si el nombre es inválido. -->
+  <!-- Cuadrícula de paneles. (S4) -->
+  <div class="dashboard__grid"> <!-- abre cuadrícula (S4) -->
+    <!-- Tarjeta de alta de usuario. (S4) -->
+    <mat-card appearance="outlined" class="panel"> <!-- tarjeta alta (S4) -->
+      <!-- Cabecera de la tarjeta. (S4) -->
+      <mat-card-header> <!-- cabecera tarjeta (S4) -->
+        <!-- Título crear usuario. (S4) -->
+        <mat-card-title>Crear usuario</mat-card-title> <!-- título crear (S4) -->
+        <!-- Subtítulo del alta. (S4) -->
+        <mat-card-subtitle>Alta con perfil usuario o administrador</mat-card-subtitle> <!-- subtítulo crear (S4) -->
+      </mat-card-header> <!-- cierra cabecera (S4) -->
+      <!-- Contenido del alta. (S4) -->
+      <mat-card-content> <!-- abre contenido (S4) -->
+        <!-- Formulario reactivo; envía con crearUsuario(). (S4) -->
+        <form [formGroup]="form" (ngSubmit)="crearUsuario()" class="form" novalidate> <!-- formulario alta (S4) -->
+          <!-- Fila nombre y apellido. (S4) -->
+          <div class="form__row"> <!-- fila nombre/apellido (S4) -->
+            <!-- Campo nombre. (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo nombre (S4) -->
+              <mat-label>Nombre</mat-label> <!-- etiqueta (S4) -->
+              <!-- Entrada enlazada a nombre. (S4) -->
+              <input matInput formControlName="nombre" /> <!-- input nombre (S4) -->
+              <!-- Error si el nombre es inválido. (S4) -->
               @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
-                <mat-error>Nombre requerido</mat-error> <!-- error nombre -->
+                <mat-error>Nombre requerido</mat-error> <!-- error nombre (S4) -->
               }
-            </mat-form-field> <!-- cierra campo nombre -->
-            <!-- Campo apellido. -->
-            <mat-form-field appearance="outline"> <!-- campo apellido -->
-              <mat-label>Apellido</mat-label> <!-- etiqueta -->
-              <!-- Entrada enlazada a apellido. -->
-              <input matInput formControlName="apellido" /> <!-- input apellido -->
-              <!-- Error si el apellido es inválido. -->
+            </mat-form-field> <!-- cierra campo nombre (S4) -->
+            <!-- Campo apellido. (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo apellido (S4) -->
+              <mat-label>Apellido</mat-label> <!-- etiqueta (S4) -->
+              <!-- Entrada enlazada a apellido. (S4) -->
+              <input matInput formControlName="apellido" /> <!-- input apellido (S4) -->
+              <!-- Error si el apellido es inválido. (S4) -->
               @if (form.controls.apellido.touched && form.controls.apellido.invalid) {
-                <mat-error>Apellido requerido</mat-error> <!-- error apellido -->
+                <mat-error>Apellido requerido</mat-error> <!-- error apellido (S4) -->
               }
-            </mat-form-field> <!-- cierra campo apellido -->
-          </div> <!-- cierra fila -->
+            </mat-form-field> <!-- cierra campo apellido (S4) -->
+          </div> <!-- cierra fila (S4) -->
 
-          <!-- Campo correo. -->
-          <mat-form-field appearance="outline"> <!-- campo correo -->
-            <mat-label>Correo</mat-label> <!-- etiqueta -->
-            <!-- Entrada enlazada a correo. -->
-            <input matInput formControlName="correo" type="email" /> <!-- input correo -->
-            <!-- Error si el correo es inválido. -->
+          <!-- Campo correo. (S4) -->
+          <mat-form-field appearance="outline"> <!-- campo correo (S4) -->
+            <mat-label>Correo</mat-label> <!-- etiqueta (S4) -->
+            <!-- Entrada enlazada a correo. (S4) -->
+            <input matInput formControlName="correo" type="email" /> <!-- input correo (S4) -->
+            <!-- Error si el correo es inválido. (S4) -->
             @if (form.controls.correo.touched && form.controls.correo.invalid) {
-              <mat-error>Correo inválido</mat-error> <!-- error correo -->
+              <mat-error>Correo inválido</mat-error> <!-- error correo (S4) -->
             }
-          </mat-form-field> <!-- cierra campo correo -->
+          </mat-form-field> <!-- cierra campo correo (S4) -->
 
-          <!-- Campo nombre de usuario. -->
-          <mat-form-field appearance="outline"> <!-- campo usuario -->
-            <mat-label>Nombre de usuario</mat-label> <!-- etiqueta -->
-            <!-- Entrada enlazada a nombreUsuario. -->
-            <input matInput formControlName="nombreUsuario" /> <!-- input usuario -->
-            <!-- Error si el nombre de usuario es inválido. -->
+          <!-- Campo nombre de usuario. (S4) -->
+          <mat-form-field appearance="outline"> <!-- campo usuario (S4) -->
+            <mat-label>Nombre de usuario</mat-label> <!-- etiqueta (S4) -->
+            <!-- Entrada enlazada a nombreUsuario. (S4) -->
+            <input matInput formControlName="nombreUsuario" /> <!-- input usuario (S4) -->
+            <!-- Error si el nombre de usuario es inválido. (S4) -->
             @if (form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid) {
-              <mat-error>3-20 caracteres: letras, números, _ o .</mat-error> <!-- error usuario -->
+              <mat-error>3-20 caracteres: letras, números, _ o .</mat-error> <!-- error usuario (S4) -->
             }
-          </mat-form-field> <!-- cierra campo usuario -->
+          </mat-form-field> <!-- cierra campo usuario (S4) -->
 
-          <!-- Fila de contraseñas. -->
-          <div class="form__row"> <!-- fila contraseñas -->
-            <!-- Campo contraseña. -->
-            <mat-form-field appearance="outline"> <!-- campo contraseña -->
-              <mat-label>Contraseña</mat-label> <!-- etiqueta -->
-              <!-- Entrada enlazada a password. -->
-              <input matInput formControlName="password" [type]="ocultarPassword() ? 'password' : 'text'" /> <!-- input contraseña -->
-              <!-- Botón que alterna ocultarPassword(). -->
-              <button mat-icon-button matSuffix type="button" (click)="ocultarPassword.set(!ocultarPassword())"> <!-- botón visibilidad -->
-                <mat-icon>{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad -->
-              </button> <!-- cierra botón -->
-              <!-- Error de contraseña. -->
+          <!-- Fila de contraseñas. (S4) -->
+          <div class="form__row"> <!-- fila contraseñas (S4) -->
+            <!-- Campo contraseña. (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo contraseña (S4) -->
+              <mat-label>Contraseña</mat-label> <!-- etiqueta (S4) -->
+              <!-- Entrada enlazada a password. (S4) -->
+              <input matInput formControlName="password" [type]="ocultarPassword() ? 'password' : 'text'" /> <!-- input contraseña (S4) -->
+              <!-- Botón que alterna ocultarPassword(). (S4) -->
+              <button mat-icon-button matSuffix type="button" (click)="ocultarPassword.set(!ocultarPassword())"> <!-- botón visibilidad (S4) -->
+                <mat-icon>{{ ocultarPassword() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S4) -->
+              </button> <!-- cierra botón (S4) -->
+              <!-- Error de contraseña. (S4) -->
               @if (form.controls.password.touched && form.controls.password.invalid) {
-                <mat-error>8+ caracteres, 1 mayúscula y 1 número</mat-error> <!-- error contraseña -->
+                <mat-error>8+ caracteres, 1 mayúscula y 1 número</mat-error> <!-- error contraseña (S4) -->
               }
-            </mat-form-field> <!-- cierra campo contraseña -->
-            <!-- Campo repetir contraseña. -->
-            <mat-form-field appearance="outline"> <!-- campo repetir -->
-              <mat-label>Repetir contraseña</mat-label> <!-- etiqueta -->
-              <!-- Entrada enlazada a repetirPassword. -->
-              <input matInput formControlName="repetirPassword" [type]="ocultarRepetir() ? 'password' : 'text'" /> <!-- input repetir -->
-              <!-- Botón que alterna ocultarRepetir(). -->
-              <button mat-icon-button matSuffix type="button" (click)="ocultarRepetir.set(!ocultarRepetir())"> <!-- botón visibilidad repetir -->
-                <mat-icon>{{ ocultarRepetir() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad -->
-              </button> <!-- cierra botón -->
-              <!-- Error si las contraseñas no coinciden. -->
+            </mat-form-field> <!-- cierra campo contraseña (S4) -->
+            <!-- Campo repetir contraseña. (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo repetir (S4) -->
+              <mat-label>Repetir contraseña</mat-label> <!-- etiqueta (S4) -->
+              <!-- Entrada enlazada a repetirPassword. (S4) -->
+              <input matInput formControlName="repetirPassword" [type]="ocultarRepetir() ? 'password' : 'text'" /> <!-- input repetir (S4) -->
+              <!-- Botón que alterna ocultarRepetir(). (S4) -->
+              <button mat-icon-button matSuffix type="button" (click)="ocultarRepetir.set(!ocultarRepetir())"> <!-- botón visibilidad repetir (S4) -->
+                <mat-icon>{{ ocultarRepetir() ? 'visibility_off' : 'visibility' }}</mat-icon> <!-- ícono visibilidad (S4) -->
+              </button> <!-- cierra botón (S4) -->
+              <!-- Error si las contraseñas no coinciden. (S4) -->
               @if (form.touched && form.hasError('passwordsNoCoinciden')) {
-                <mat-error>Las contraseñas no coinciden</mat-error> <!-- error no coinciden -->
+                <mat-error>Las contraseñas no coinciden</mat-error> <!-- error no coinciden (S4) -->
               }
-            </mat-form-field> <!-- cierra campo repetir -->
-          </div> <!-- cierra fila -->
+            </mat-form-field> <!-- cierra campo repetir (S4) -->
+          </div> <!-- cierra fila (S4) -->
 
-          <!-- Fila fecha y perfil. -->
-          <div class="form__row"> <!-- fila fecha/perfil -->
-            <!-- Campo fecha de nacimiento. -->
-            <mat-form-field appearance="outline"> <!-- campo fecha -->
-              <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta -->
-              <!-- Entrada enlazada a fechaNacimiento. -->
-              <input matInput formControlName="fechaNacimiento" type="date" /> <!-- input fecha -->
-            </mat-form-field> <!-- cierra campo fecha -->
-            <!-- Grupo de selección de perfil. -->
-            <div class="perfil-radio"> <!-- grupo radio perfil -->
-              <label class="perfil-radio__label">Perfil</label> <!-- etiqueta perfil -->
-              <!-- Grupo de radios enlazado a perfil. -->
-              <mat-radio-group formControlName="perfil" aria-label="Perfil del usuario"> <!-- radio group perfil -->
-                <!-- Opción usuario. -->
-                <mat-radio-button value="usuario">Usuario</mat-radio-button> <!-- opción usuario -->
-                <!-- Opción administrador. -->
-                <mat-radio-button value="administrador">Administrador</mat-radio-button> <!-- opción administrador -->
-              </mat-radio-group> <!-- cierra radio group -->
-            </div> <!-- cierra grupo radio -->
-          </div> <!-- cierra fila -->
+          <!-- Fila fecha y perfil. (S4) -->
+          <div class="form__row"> <!-- fila fecha/perfil (S4) -->
+            <!-- Campo fecha de nacimiento. (S4) -->
+            <mat-form-field appearance="outline"> <!-- campo fecha (S4) -->
+              <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta (S4) -->
+              <!-- Entrada enlazada a fechaNacimiento. (S4) -->
+              <input matInput formControlName="fechaNacimiento" type="date" /> <!-- input fecha (S4) -->
+            </mat-form-field> <!-- cierra campo fecha (S4) -->
+            <!-- Grupo de selección de perfil. (S4) -->
+            <div class="perfil-radio"> <!-- grupo radio perfil (S4) -->
+              <label class="perfil-radio__label">Perfil</label> <!-- etiqueta perfil (S4) -->
+              <!-- Grupo de radios enlazado a perfil. (S4) -->
+              <mat-radio-group formControlName="perfil" aria-label="Perfil del usuario"> <!-- radio group perfil (S4) -->
+                <!-- Opción usuario. (S4) -->
+                <mat-radio-button value="usuario">Usuario</mat-radio-button> <!-- opción usuario (S4) -->
+                <!-- Opción administrador. (S4) -->
+                <mat-radio-button value="administrador">Administrador</mat-radio-button> <!-- opción administrador (S4) -->
+              </mat-radio-group> <!-- cierra radio group (S4) -->
+            </div> <!-- cierra grupo radio (S4) -->
+          </div> <!-- cierra fila (S4) -->
 
-          <!-- Campo descripción. -->
-          <mat-form-field appearance="outline"> <!-- campo descripción -->
-            <mat-label>Descripción breve</mat-label> <!-- etiqueta -->
-            <!-- Área de texto enlazada a descripcion. -->
-            <textarea matInput formControlName="descripcion" rows="2" maxlength="200"></textarea> <!-- textarea descripción -->
-          </mat-form-field> <!-- cierra campo descripción -->
+          <!-- Campo descripción. (S4) -->
+          <mat-form-field appearance="outline"> <!-- campo descripción (S4) -->
+            <mat-label>Descripción breve</mat-label> <!-- etiqueta (S4) -->
+            <!-- Área de texto enlazada a descripcion. (S4) -->
+            <textarea matInput formControlName="descripcion" rows="2" maxlength="200"></textarea> <!-- textarea descripción (S4) -->
+          </mat-form-field> <!-- cierra campo descripción (S4) -->
 
-          <!-- Zona de imagen de perfil. -->
-          <div class="imagen-campo"> <!-- zona imagen -->
-            <!-- Etiqueta de la imagen. -->
-            <label class="imagen-campo__label" for="imagenPerfilAdmin">Imagen de perfil (opcional)</label> <!-- etiqueta imagen -->
-            <!-- Input de archivo que llama seleccionarArchivo(). -->
-            <input #imgInput id="imagenPerfilAdmin" type="file" accept="image/*" (change)="seleccionarArchivo($event)" /> <!-- input archivo -->
-            <!-- Si hay previsualización, la muestra. -->
+          <!-- Zona de imagen de perfil. (S4) -->
+          <div class="imagen-campo"> <!-- zona imagen (S4) -->
+            <!-- Etiqueta de la imagen. (S4) -->
+            <label class="imagen-campo__label" for="imagenPerfilAdmin">Imagen de perfil (opcional)</label> <!-- etiqueta imagen (S4) -->
+            <!-- Input de archivo que llama seleccionarArchivo(). (S4) -->
+            <input #imgInput id="imagenPerfilAdmin" type="file" accept="image/*" (change)="seleccionarArchivo($event)" /> <!-- input archivo (S4) -->
+            <!-- Si hay previsualización, la muestra. (S4) -->
             @if (previsualizacion(); as prev) {
-              <!-- Contenedor de la previsualización. -->
-              <div class="imagen-campo__preview"> <!-- contenedor preview -->
-                <!-- Imagen de previsualización. -->
-                <img [src]="prev" alt="Previsualización" /> <!-- imagen preview -->
-                <!-- Botón que llama quitarImagen(). -->
-                <button mat-button type="button" (click)="quitarImagen(imgInput)">Quitar</button> <!-- botón quitar -->
-              </div> <!-- cierra preview -->
+              <!-- Contenedor de la previsualización. (S4) -->
+              <div class="imagen-campo__preview"> <!-- contenedor preview (S4) -->
+                <!-- Imagen de previsualización. (S4) -->
+                <img [src]="prev" alt="Previsualización" /> <!-- imagen preview (S4) -->
+                <!-- Botón que llama quitarImagen(). (S4) -->
+                <button mat-button type="button" (click)="quitarImagen(imgInput)">Quitar</button> <!-- botón quitar (S4) -->
+              </div> <!-- cierra preview (S4) -->
             }
-          </div> <!-- cierra zona imagen -->
+          </div> <!-- cierra zona imagen (S4) -->
 
-          <!-- Botón de alta; se deshabilita mientras guardando(). -->
-          <button mat-flat-button color="primary" type="submit" [disabled]="guardando()"> <!-- botón crear usuario -->
-            <!-- Spinner o texto según guardando(). -->
-            @if (guardando()) { <mat-spinner diameter="18" /> } @else { Crear usuario } <!-- spinner o texto -->
-          </button> <!-- cierra botón -->
-        </form> <!-- cierra formulario -->
-      </mat-card-content> <!-- cierra contenido -->
-    </mat-card> <!-- cierra tarjeta alta -->
+          <!-- Botón de alta; se deshabilita mientras guardando(). (S4) -->
+          <button mat-flat-button color="primary" type="submit" [disabled]="guardando()"> <!-- botón crear usuario (S4) -->
+            <!-- Spinner o texto según guardando(). (S4) -->
+            @if (guardando()) { <mat-spinner diameter="18" /> } @else { Crear usuario } <!-- spinner o texto (S4) -->
+          </button> <!-- cierra botón (S4) -->
+        </form> <!-- cierra formulario (S4) -->
+      </mat-card-content> <!-- cierra contenido (S4) -->
+    </mat-card> <!-- cierra tarjeta alta (S4) -->
 
-    <!-- Tarjeta de usuarios registrados. -->
-    <mat-card appearance="outlined" class="panel"> <!-- tarjeta usuarios -->
-      <!-- Cabecera de la tarjeta. -->
-      <mat-card-header> <!-- cabecera tarjeta -->
-        <!-- Título de la tabla. -->
-        <mat-card-title>Usuarios registrados</mat-card-title> <!-- título registrados -->
-        <!-- Cantidad de usuarios. -->
-        <mat-card-subtitle>{{ usuarios().length }} usuarios</mat-card-subtitle> <!-- cantidad usuarios -->
-      </mat-card-header> <!-- cierra cabecera -->
-      <mat-card-content> <!-- abre contenido -->
-        <!-- Mientras carga, muestra un spinner. -->
+    <!-- Tarjeta de usuarios registrados. (S4) -->
+    <mat-card appearance="outlined" class="panel"> <!-- tarjeta usuarios (S4) -->
+      <!-- Cabecera de la tarjeta. (S4) -->
+      <mat-card-header> <!-- cabecera tarjeta (S4) -->
+        <!-- Título de la tabla. (S4) -->
+        <mat-card-title>Usuarios registrados</mat-card-title> <!-- título registrados (S4) -->
+        <!-- Cantidad de usuarios. (S4) -->
+        <mat-card-subtitle>{{ usuarios().length }} usuarios</mat-card-subtitle> <!-- cantidad usuarios (S4) -->
+      </mat-card-header> <!-- cierra cabecera (S4) -->
+      <mat-card-content> <!-- abre contenido (S4) -->
+        <!-- Mientras carga, muestra un spinner. (S4) -->
         @if (cargando()) {
-          <div class="estado"><mat-spinner diameter="40" /></div> <!-- estado de carga -->
+          <div class="estado"><mat-spinner diameter="40" /></div> <!-- estado de carga (S4) -->
         } @else {
-          <!-- Contenedor de la tabla. -->
-          <div class="tabla-wrap"> <!-- abre tabla wrap -->
-            <!-- Tabla enlazada a usuarios(). -->
-            <table mat-table [dataSource]="usuarios()" class="tabla"> <!-- tabla usuarios -->
-              <!-- Columna usuario. -->
-              <ng-container matColumnDef="usuario"> <!-- columna usuario -->
-                <!-- Encabezado de la columna usuario. -->
-                <th mat-header-cell *matHeaderCellDef>Usuario</th> <!-- encabezado usuario -->
-                <!-- Celda usuario; aplica appResaltarEstado. -->
-                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda usuario -->
-                  <!-- Enlace al perfil del usuario. -->
-                  <a class="usuario-cell" [routerLink]="['/perfil', u._id]" [attr.aria-label]="'Ver perfil de ' + u.nombreUsuario"> <!-- enlace perfil -->
-                    <!-- Si tiene imagen, la muestra. -->
+          <!-- Contenedor de la tabla. (S4) -->
+          <div class="tabla-wrap"> <!-- abre tabla wrap (S4) -->
+            <!-- Tabla enlazada a usuarios(). (S4) -->
+            <table mat-table [dataSource]="usuarios()" class="tabla"> <!-- tabla usuarios (S4) -->
+              <!-- Columna usuario. (S4) -->
+              <ng-container matColumnDef="usuario"> <!-- columna usuario (S4) -->
+                <!-- Encabezado de la columna usuario. (S4) -->
+                <th mat-header-cell *matHeaderCellDef>Usuario</th> <!-- encabezado usuario (S4) -->
+                <!-- Celda usuario; aplica appResaltarEstado. (S4) -->
+                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda usuario (S4) -->
+                  <!-- Enlace al perfil del usuario. (S4) -->
+                  <a class="usuario-cell" [routerLink]="['/perfil', u._id]" [attr.aria-label]="'Ver perfil de ' + u.nombreUsuario"> <!-- enlace perfil (S4) -->
+                    <!-- Si tiene imagen, la muestra. (S4) -->
                     @if (u.imagenPerfil) {
-                      <!-- Avatar con imagen y fallback. -->
-                      <img class="avatar" [src]="urlImagen(u.imagenPerfil)" [alt]="u.nombreUsuario" appImagenFallback /> <!-- avatar imagen -->
-                    <!-- Si no tiene imagen, usa placeholder. -->
+                      <!-- Avatar con imagen y fallback. (S4) -->
+                      <img class="avatar" [src]="urlImagen(u.imagenPerfil)" [alt]="u.nombreUsuario" appImagenFallback /> <!-- avatar imagen (S4) -->
+                    <!-- Si no tiene imagen, usa placeholder. (S4) -->
                     } @else {
-                      <!-- Avatar de placeholder con ícono. -->
-                      <div class="avatar avatar--placeholder"><mat-icon>person</mat-icon></div> <!-- avatar placeholder -->
+                      <!-- Avatar de placeholder con ícono. (S4) -->
+                      <div class="avatar avatar--placeholder"><mat-icon>person</mat-icon></div> <!-- avatar placeholder (S4) -->
                     }
-                    <!-- Datos del usuario. -->
-                    <div> <!-- datos usuario -->
-                      <!-- Nombre completo. -->
-                      <strong>{{ u.nombre }} {{ u.apellido }}</strong> <!-- nombre completo -->
-                      <!-- Alias con @. -->
-                      <span>&#64;{{ u.nombreUsuario }}</span> <!-- alias -->
-                    </div> <!-- cierra datos -->
-                  </a> <!-- cierra enlace -->
-                </td> <!-- cierra celda usuario -->
-              </ng-container> <!-- cierra columna usuario -->
+                    <!-- Datos del usuario. (S4) -->
+                    <div> <!-- datos usuario (S4) -->
+                      <!-- Nombre completo. (S4) -->
+                      <strong>{{ u.nombre }} {{ u.apellido }}</strong> <!-- nombre completo (S4) -->
+                      <!-- Alias con @. (S4) -->
+                      <span>&#64;{{ u.nombreUsuario }}</span> <!-- alias (S4) -->
+                    </div> <!-- cierra datos (S4) -->
+                  </a> <!-- cierra enlace (S4) -->
+                </td> <!-- cierra celda usuario (S4) -->
+              </ng-container> <!-- cierra columna usuario (S4) -->
 
-              <!-- Columna correo. -->
-              <ng-container matColumnDef="correo"> <!-- columna correo -->
-                <th mat-header-cell *matHeaderCellDef>Correo</th> <!-- encabezado correo -->
-                <!-- Celda correo. -->
-                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false">{{ u.correo }}</td> <!-- celda correo -->
-              </ng-container> <!-- cierra columna correo -->
+              <!-- Columna correo. (S4) -->
+              <ng-container matColumnDef="correo"> <!-- columna correo (S4) -->
+                <th mat-header-cell *matHeaderCellDef>Correo</th> <!-- encabezado correo (S4) -->
+                <!-- Celda correo. (S4) -->
+                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false">{{ u.correo }}</td> <!-- celda correo (S4) -->
+              </ng-container> <!-- cierra columna correo (S4) -->
 
-              <!-- Columna perfil. -->
-              <ng-container matColumnDef="perfil"> <!-- columna perfil -->
-                <th mat-header-cell *matHeaderCellDef>Perfil</th> <!-- encabezado perfil -->
-                <!-- Celda perfil. -->
-                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda perfil -->
-                  <!-- Chip con el perfil. -->
-                  <mat-chip-set><mat-chip [highlighted]="u.perfil === 'administrador'">{{ u.perfil }}</mat-chip></mat-chip-set> <!-- chip perfil -->
-                </td> <!-- cierra celda perfil -->
-              </ng-container> <!-- cierra columna perfil -->
+              <!-- Columna perfil. (S4) -->
+              <ng-container matColumnDef="perfil"> <!-- columna perfil (S4) -->
+                <th mat-header-cell *matHeaderCellDef>Perfil</th> <!-- encabezado perfil (S4) -->
+                <!-- Celda perfil. (S4) -->
+                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda perfil (S4) -->
+                  <!-- Chip con el perfil. (S4) -->
+                  <mat-chip-set><mat-chip [highlighted]="u.perfil === 'administrador'">{{ u.perfil }}</mat-chip></mat-chip-set> <!-- chip perfil (S4) -->
+                </td> <!-- cierra celda perfil (S4) -->
+              </ng-container> <!-- cierra columna perfil (S4) -->
 
-              <!-- Columna estado. -->
-              <ng-container matColumnDef="estado"> <!-- columna estado -->
-                <th mat-header-cell *matHeaderCellDef>Estado</th> <!-- encabezado estado -->
-                <!-- Celda estado. -->
-                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda estado -->
-                  <!-- Badge de estado. -->
-                  <span class="estado-badge" [class.estado-badge--inactivo]="u.activo === false"> <!-- badge estado -->
-                    <!-- Texto de estado con pipe estadoUsuario. -->
-                    {{ u.activo | estadoUsuario }} <!-- texto estado -->
-                  </span> <!-- cierra badge -->
-                </td> <!-- cierra celda estado -->
-              </ng-container> <!-- cierra columna estado -->
+              <!-- Columna estado. (S4) -->
+              <ng-container matColumnDef="estado"> <!-- columna estado (S4) -->
+                <th mat-header-cell *matHeaderCellDef>Estado</th> <!-- encabezado estado (S4) -->
+                <!-- Celda estado. (S4) -->
+                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda estado (S4) -->
+                  <!-- Badge de estado. (S4) -->
+                  <span class="estado-badge" [class.estado-badge--inactivo]="u.activo === false"> <!-- badge estado (S4) -->
+                    <!-- Texto de estado con pipe estadoUsuario. (S4) -->
+                    {{ u.activo | estadoUsuario }} <!-- texto estado (S4) -->
+                  </span> <!-- cierra badge (S4) -->
+                </td> <!-- cierra celda estado (S4) -->
+              </ng-container> <!-- cierra columna estado (S4) -->
 
-              <!-- Columna acciones. -->
-              <ng-container matColumnDef="acciones"> <!-- columna acciones -->
-                <th mat-header-cell *matHeaderCellDef>Acciones</th> <!-- encabezado acciones -->
-                <!-- Celda acciones. -->
-                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda acciones -->
-                  <!-- Botón que llama cambiarEstado(). -->
+              <!-- Columna acciones. (S4) -->
+              <ng-container matColumnDef="acciones"> <!-- columna acciones (S4) -->
+                <th mat-header-cell *matHeaderCellDef>Acciones</th> <!-- encabezado acciones (S4) -->
+                <!-- Celda acciones. (S4) -->
+                <td mat-cell *matCellDef="let u" [appResaltarEstado]="u.activo !== false"> <!-- celda acciones (S4) -->
+                  <!-- Botón que llama cambiarEstado(). (S4) -->
                   <button mat-stroked-button type="button" [color]="u.activo === false ? 'primary' : 'warn'"
-                    (click)="cambiarEstado(u)"> <!-- cierra etiqueta botón -->
-                    {{ u.activo === false ? 'Habilitar' : 'Deshabilitar' }} <!-- texto botón -->
-                  </button> <!-- cierra botón -->
-                </td> <!-- cierra celda acciones -->
-              </ng-container> <!-- cierra columna acciones -->
+                    (click)="cambiarEstado(u)"> <!-- cierra etiqueta botón (S4) -->
+                    {{ u.activo === false ? 'Habilitar' : 'Deshabilitar' }} <!-- texto botón (S4) -->
+                  </button> <!-- cierra botón (S4) -->
+                </td> <!-- cierra celda acciones (S4) -->
+              </ng-container> <!-- cierra columna acciones (S4) -->
 
-              <!-- Fila de encabezado de la tabla. -->
-              <tr mat-header-row *matHeaderRowDef="columnas"></tr> <!-- fila encabezado -->
-              <!-- Fila de datos de la tabla. -->
-              <tr mat-row *matRowDef="let row; columns: columnas;"></tr> <!-- fila datos -->
-            </table> <!-- cierra tabla -->
-          </div> <!-- cierra tabla wrap -->
+              <!-- Fila de encabezado de la tabla. (S4) -->
+              <tr mat-header-row *matHeaderRowDef="columnas"></tr> <!-- fila encabezado (S4) -->
+              <!-- Fila de datos de la tabla. (S4) -->
+              <tr mat-row *matRowDef="let row; columns: columnas;"></tr> <!-- fila datos (S4) -->
+            </table> <!-- cierra tabla (S4) -->
+          </div> <!-- cierra tabla wrap (S4) -->
         }
-      </mat-card-content> <!-- cierra contenido -->
-    </mat-card> <!-- cierra tarjeta usuarios -->
-  </div> <!-- cierra cuadrícula -->
-</section> <!-- cierra sección -->
+      </mat-card-content> <!-- cierra contenido (S4) -->
+    </mat-card> <!-- cierra tarjeta usuarios (S4) -->
+  </div> <!-- cierra cuadrícula (S4) -->
+</section> <!-- cierra sección (S4) -->

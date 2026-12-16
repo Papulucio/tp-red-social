@@ -1,6 +1,6 @@
 /**
  * Archivo: features/mi-perfil/perfil-form-dialog/perfil-form-dialog.component.ts
- * Propósito: diálogo para editar los datos del perfil y la imagen del usuario.
+ * Propósito: diálogo para editar los datos del perfil y la imagen del usuario. (S2)
  * Miembros y comunicación:
  *  - nombre
  *  - apellido
@@ -34,8 +34,8 @@ import { urlImagen } from '../../../core/utils/asset-url';
 import { extraerMensajeError } from '../../../core/utils/error-message';
 
 @Component({ // decorador de componente
-  selector: 'app-perfil-form-dialog', // selector app-perfil-form-dialog
-  imports: [ // imports
+  selector: 'app-perfil-form-dialog', // selector app-perfil-form-dialog (S2)
+  imports: [ // imports (S2)
     ReactiveFormsModule, // formularios reactivos
     MatDialogModule, // módulo de diálogo
     MatFormFieldModule, // módulo de campo de formulario
@@ -44,26 +44,26 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
     MatIconModule, // módulo de ícono
     MatProgressSpinnerModule, // módulo de spinner
   ], // cierra los imports
-  templateUrl: './perfil-form-dialog.component.html', // plantilla externa
-  styleUrl: './perfil-form-dialog.component.css', // estilos externos
+  templateUrl: './perfil-form-dialog.component.html', // plantilla externa (S2)
+  styleUrl: './perfil-form-dialog.component.css', // estilos externos (S2)
 }) // cierra el decorador
 // Clase del diálogo de edición de perfil; abierto desde perfil.component.ts:110 y mi-perfil.component.ts:111.
 export class PerfilFormDialogComponent { // clase del diálogo
   // Datos del usuario recibidos por el diálogo.
-  readonly data = inject<User>(MAT_DIALOG_DATA); // datos inyectados del diálogo
+  readonly data = inject<User>(MAT_DIALOG_DATA); // datos inyectados del diálogo (S2)
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
   // Referencia al diálogo inyectada.
   private readonly dialogRef = inject(MatDialogRef<PerfilFormDialogComponent>); // referencia del diálogo inyectada
   // Servicio de usuarios inyectado.
   private readonly userService = inject(UserService); // UserService inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. ((S2))
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(false); // señal de carga
+  readonly cargando = signal(false); // señal de carga (S2)
   // Vista previa de la imagen; usada en la plantilla.
-  readonly previsualizacion = signal<string | null>( // señal de vista previa
+  readonly previsualizacion = signal<string | null>( // señal de vista previa (S2)
     urlImagen(this.data.imagenPerfil) || null, // inicializa con la imagen actual
   ); // cierra la señal
 
@@ -71,7 +71,7 @@ export class PerfilFormDialogComponent { // clase del diálogo
   private archivo: File | null = null; // archivo seleccionado
 
   // Formulario de edición de perfil.
-  readonly form = this.fb.nonNullable.group({ // define el formulario
+  readonly form = this.fb.nonNullable.group({ // define el formulario (S2)
     nombre: [this.data.nombre, [Validators.required, Validators.maxLength(60)]], // nombre con valor actual
     apellido: [ // apellido
       this.data.apellido, // valor actual del apellido
@@ -84,14 +84,14 @@ export class PerfilFormDialogComponent { // clase del diálogo
     ], // cierra el campo
   }); // cierra el formulario
 
-  // Getters de los controles; usados en la plantilla.
+  // Getters de los controles; usados en la plantilla. ((S2))
   get nombre() { // getter nombre
     return this.form.controls.nombre; // devuelve el control
   } // cierra el getter
   get apellido() { // getter apellido
     return this.form.controls.apellido; // devuelve el control
   } // cierra el getter
-  get descripcion() { // getter descripcion
+  get descripcion() { // getter descripcion ((S2))
     return this.form.controls.descripcion; // devuelve el control
   } // cierra el getter
   get fechaNacimiento() { // getter fechaNacimiento
@@ -99,7 +99,7 @@ export class PerfilFormDialogComponent { // clase del diálogo
   } // cierra el getter
 
   // Procesa el archivo de imagen; se invoca desde la plantilla.
-  seleccionarArchivo(event: Event): void { // método para seleccionar archivo
+  seleccionarArchivo(event: Event): void { // método para seleccionar archivo (S2)
     const input = event.target as HTMLInputElement; // lee el input del evento
     const file = input.files?.[0] ?? null; // toma el primer archivo
 
@@ -123,12 +123,12 @@ export class PerfilFormDialogComponent { // clase del diálogo
   } // cierra el método
 
   // Cierra el diálogo; se invoca desde la plantilla.
-  cerrar(): void { // método para cerrar el diálogo
+  cerrar(): void { // método para cerrar el diálogo (S2)
     this.dialogRef.close(); // cierra sin resultado
   } // cierra el método
 
   // Guarda los cambios; se invoca desde el submit de la plantilla.
-  enviar(): void { // método para guardar cambios
+  enviar(): void { // método para guardar cambios (S2)
     if (this.form.invalid) { // si el formulario es inválido
       this.form.markAllAsTouched(); // marca los campos como tocados
       return; // sale del método

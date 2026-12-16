@@ -1,6 +1,6 @@
 /**
  * Archivo: app.module.ts
- * Propósito: módulo raíz que configura Mongo, archivos estáticos y une los módulos de usuarios, auth, publicaciones y estadísticas.
+ * Propósito: módulo raíz que configura Mongo, archivos estáticos y une los módulos de usuarios, auth, publicaciones y estadísticas. (S1)
  * Miembros y comunicación:
  *  - AppModule
  * Se comunica con: main.ts, que lo arranca; app.controller.ts y app.service.ts; y los módulos UsersModule, AuthModule, PostsModule y StatsModule.
@@ -19,7 +19,7 @@ import { UsersModule } from './users/users.module.js';
 
 // Módulo raíz; arrancado desde main.ts:14.
 @Module({ // @Module define el módulo raíz
-  imports: [ // declara los imports
+  imports: [ // declara los imports (S1)
     ConfigModule.forRoot({ isGlobal: true }), // carga variables de entorno de forma global
     MongooseModule.forRootAsync({ // conecta Mongoose de forma asíncrona
       inject: [ConfigService], // inyecta ConfigService
@@ -37,7 +37,7 @@ import { UsersModule } from './users/users.module.js';
     PostsModule, // importa PostsModule
     StatsModule, // importa StatsModule
   ], // cierra el array de imports
-  controllers: [AppController], // declara AppController
-  providers: [AppService], // declara AppService
+  controllers: [AppController], // declara AppController (S1)
+  providers: [AppService], // declara AppService (S1)
 }) // cierra el decorador Module
 export class AppModule {} // exporta la clase AppModule

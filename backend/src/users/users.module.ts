@@ -1,6 +1,6 @@
 /**
  * Archivo: users/users.module.ts
- * Propósito: módulo Nest que agrupa el controller y service de usuarios y registra los modelos User, Post y Visita.
+ * Propósito: módulo Nest que agrupa el controller y service de usuarios y registra los modelos User, Post y Visita. (S1)
  * Miembros y comunicación:
  *  - UsersModule
  * Se comunica con: users.controller.ts y users.service.ts, que declara; los schemas user.schema.ts, post.schema.ts y visita.schema.ts, que registra; y exports para que auth.module.ts use UsersService.
@@ -15,15 +15,15 @@ import { UsersService } from './users.service.js';
 
 // Módulo de usuarios; registrado en app.module.ts.
 @Module({ // @Module define el módulo Nest
-  imports: [ // declara los imports
+  imports: [ // declara los imports (S1)
     MongooseModule.forFeature([ // registra varios modelos en Mongoose
       { name: User.name, schema: UserSchema }, // modelo User
       { name: Post.name, schema: PostSchema }, // modelo Post para traer publicaciones del perfil
       { name: Visita.name, schema: VisitaSchema }, // modelo Visita
     ]), // cierra el forFeature
   ], // cierra el array de imports
-  controllers: [UsersController], // declara UsersController
-  providers: [UsersService], // declara UsersService
-  exports: [UsersService, MongooseModule], // exporta el service y Mongoose para otros módulos
+  controllers: [UsersController], // declara UsersController (S1)
+  providers: [UsersService], // declara UsersService (S1)
+  exports: [UsersService, MongooseModule], // exporta el service y Mongoose para otros módulos (S1)
 }) // cierra el decorador Module
 export class UsersModule {} // exporta la clase UsersModule

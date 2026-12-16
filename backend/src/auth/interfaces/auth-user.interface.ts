@@ -7,8 +7,8 @@
  */
 // Interfaz del usuario autenticado; usada en get-user.decorator.ts, jwt-auth.guard.ts, admin.guard.ts, users.controller.ts y posts.controller.ts.
 export interface AuthUser { // declara la interfaz AuthUser
-  userId: string; // id del usuario
-  nombreUsuario: string; // nombre de usuario
-  correo: string; // correo electrónico
-  perfil: string; // perfil o rol del usuario
+  userId: string; // id del usuario (S1)
+  nombreUsuario: string; // nombre de usuario (S1)
+  correo: string; // correo electrónico (S1)
+  perfil: string; // perfil o rol del usuario (S1)
 } // cierra la interfaz

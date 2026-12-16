@@ -16,11 +16,11 @@ export type IngresoDocument = HydratedDocument<Ingreso>; // alias del documento 
 @Schema({ timestamps: true }) // define el schema con timestamps automáticos
 // Clase del schema; usada en auth.service.ts:39 y stats.service.ts:17.
 export class Ingreso { // clase que representa un ingreso
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // campo ObjectId que referencia al usuario
-  usuario: Types.ObjectId; // id del usuario que ingresó
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // campo ObjectId que referencia al usuario ((S5))
+  usuario: Types.ObjectId; // id del usuario que ingresó (S5)
 
-  createdAt?: Date; // fecha de creación automática
-  updatedAt?: Date; // fecha de actualización automática
+  createdAt?: Date; // fecha de creación automática (S5)
+  updatedAt?: Date; // fecha de actualización automática (S5)
 } // cierra la clase
 
 // Schema generado; registrado en auth.module.ts:22 y usado en stats.service.ts:19.

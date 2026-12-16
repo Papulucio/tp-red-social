@@ -1,6 +1,6 @@
 /**
  * Archivo: core/interceptors/auth.interceptor.ts
- * Propósito: agrega el token Bearer a cada petición y, ante un 401, cierra la sesión y vuelve al login.
+ * Propósito: agrega el token Bearer a cada petición y, ante un 401, cierra la sesión y vuelve al login. (S3)
  * Miembros y comunicación:
  *  - authInterceptor
  * Se comunica con: app.config.ts:25, que lo registra; AuthService (para token y logout); Router; y todos los servicios HTTP.
@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
-// Interceptor HTTP de autenticación; registrado en app.config.ts:25.
+// Interceptor HTTP de autenticación; registrado en app.config.ts:25. ((S3))
 export const authInterceptor: HttpInterceptorFn = (req, next) => { // interceptor funcional de autenticación
   const auth = inject(AuthService); // inyecta AuthService
   const router = inject(Router); // inyecta Router

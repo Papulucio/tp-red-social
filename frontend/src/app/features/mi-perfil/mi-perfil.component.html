@@ -4,123 +4,123 @@ Propósito: muestra el perfil propio con sus datos y sus últimas publicaciones.
 Vinculación TS: usa usuario(), cargando(), publicaciones(), urlImagen(); llama abrirEditar(), actualizar(), eliminar().
 Se comunica con: mi-perfil.component.ts y PublicacionCardComponent.
 -->
-<!-- Sección principal del perfil. -->
-<section class="app-container perfil"> <!-- contenedor del perfil -->
-  <!-- Si hay usuario, muestra el contenido. -->
+<!-- Sección principal del perfil. (S2) -->
+<section class="app-container perfil"> <!-- contenedor del perfil (S2) -->
+  <!-- Si hay usuario, muestra el contenido. (S2) -->
   @if (usuario(); as user) {
-    <!-- Tarjeta del perfil. -->
-    <mat-card class="perfil__card" appearance="outlined"> <!-- tarjeta del perfil -->
-      <!-- Portada decorativa. -->
-      <div class="perfil__portada"></div> <!-- portada -->
-      <!-- Cuerpo del perfil. -->
-      <div class="perfil__cuerpo"> <!-- abre el cuerpo -->
-        <!-- Avatar del usuario. -->
-        <div class="perfil__avatar"> <!-- avatar -->
-          <!-- Si tiene imagen de perfil, la muestra. -->
+    <!-- Tarjeta del perfil. (S2) -->
+    <mat-card class="perfil__card" appearance="outlined"> <!-- tarjeta del perfil (S2) -->
+      <!-- Portada decorativa. (S2) -->
+      <div class="perfil__portada"></div> <!-- portada (S2) -->
+      <!-- Cuerpo del perfil. (S2) -->
+      <div class="perfil__cuerpo"> <!-- abre el cuerpo (S2) -->
+        <!-- Avatar del usuario. (S2) -->
+        <div class="perfil__avatar"> <!-- avatar (S2) -->
+          <!-- Si tiene imagen de perfil, la muestra. (S2) -->
           @if (user.imagenPerfil) {
-            <!-- Imagen de perfil. -->
-            <img [src]="urlImagen(user.imagenPerfil)" [alt]="'Foto de perfil de ' + user.nombreUsuario" /> <!-- imagen de perfil -->
-          <!-- Si no tiene imagen, muestra iniciales. -->
+            <!-- Imagen de perfil. (S2) -->
+            <img [src]="urlImagen(user.imagenPerfil)" [alt]="'Foto de perfil de ' + user.nombreUsuario" /> <!-- imagen de perfil (S2) -->
+          <!-- Si no tiene imagen, muestra iniciales. (S2) -->
           } @else {
-            <span aria-hidden="true">{{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}</span> <!-- iniciales -->
+            <span aria-hidden="true">{{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}</span> <!-- iniciales (S2) -->
           }
-        </div> <!-- cierra avatar -->
+        </div> <!-- cierra avatar (S2) -->
 
-        <!-- Identidad del usuario. -->
-        <div class="perfil__identidad"> <!-- identidad -->
-          <!-- Nombre completo. -->
-          <h1 class="perfil__nombre">{{ user.nombre }} {{ user.apellido }}</h1> <!-- nombre completo -->
-          <!-- Alias con @. -->
-          <span class="perfil__usuario">&#64;{{ user.nombreUsuario }}</span> <!-- alias -->
-        </div> <!-- cierra identidad -->
+        <!-- Identidad del usuario. (S2) -->
+        <div class="perfil__identidad"> <!-- identidad (S2) -->
+          <!-- Nombre completo. (S2) -->
+          <h1 class="perfil__nombre">{{ user.nombre }} {{ user.apellido }}</h1> <!-- nombre completo (S2) -->
+          <!-- Alias con @. (S2) -->
+          <span class="perfil__usuario">&#64;{{ user.nombreUsuario }}</span> <!-- alias (S2) -->
+        </div> <!-- cierra identidad (S2) -->
 
-        <!-- Botón que abre el diálogo de edición. -->
-        <button mat-flat-button color="primary" type="button" (click)="abrirEditar()"> <!-- botón editar perfil -->
-          <mat-icon aria-hidden="true">edit</mat-icon> <!-- ícono editar -->
-          Editar perfil <!-- texto editar -->
-        </button> <!-- cierra botón -->
-      </div> <!-- cierra cuerpo -->
+        <!-- Botón que abre el diálogo de edición. (S2) -->
+        <button mat-flat-button color="primary" type="button" (click)="abrirEditar()"> <!-- botón editar perfil (S2) -->
+          <mat-icon aria-hidden="true">edit</mat-icon> <!-- ícono editar (S2) -->
+          Editar perfil <!-- texto editar (S2) -->
+        </button> <!-- cierra botón (S2) -->
+      </div> <!-- cierra cuerpo (S2) -->
 
-      <!-- Separador. -->
-      <mat-divider /> <!-- separador -->
+      <!-- Separador. (S2) -->
+      <mat-divider /> <!-- separador (S2) -->
 
-      <!-- Datos del usuario. -->
-      <div class="perfil__datos"> <!-- abre datos -->
-        <!-- Dato correo. -->
-        <div class="perfil__dato"> <!-- dato correo -->
-          <mat-icon aria-hidden="true">mail</mat-icon> <!-- ícono correo -->
+      <!-- Datos del usuario. (S2) -->
+      <div class="perfil__datos"> <!-- abre datos (S2) -->
+        <!-- Dato correo. (S2) -->
+        <div class="perfil__dato"> <!-- dato correo (S2) -->
+          <mat-icon aria-hidden="true">mail</mat-icon> <!-- ícono correo (S2) -->
           <div>
-            <span class="perfil__dato-label">Correo</span> <!-- etiqueta correo -->
-            <span class="perfil__dato-valor">{{ user.correo }}</span> <!-- valor correo -->
-          </div> <!-- cierra contenedor -->
-        </div> <!-- cierra dato correo -->
+            <span class="perfil__dato-label">Correo</span> <!-- etiqueta correo (S2) -->
+            <span class="perfil__dato-valor">{{ user.correo }}</span> <!-- valor correo (S2) -->
+          </div> <!-- cierra contenedor (S2) -->
+        </div> <!-- cierra dato correo (S2) -->
 
-        <!-- Dato fecha de nacimiento. -->
-        <div class="perfil__dato"> <!-- dato nacimiento -->
-          <mat-icon aria-hidden="true">cake</mat-icon> <!-- ícono fecha -->
+        <!-- Dato fecha de nacimiento. (S2) -->
+        <div class="perfil__dato"> <!-- dato nacimiento (S2) -->
+          <mat-icon aria-hidden="true">cake</mat-icon> <!-- ícono fecha (S2) -->
           <div>
-            <span class="perfil__dato-label">Fecha de nacimiento</span> <!-- etiqueta fecha -->
-            <span class="perfil__dato-valor">{{ user.fechaNacimiento | date: 'longDate' }}</span> <!-- valor fecha -->
-          </div> <!-- cierra contenedor -->
-        </div> <!-- cierra dato fecha -->
+            <span class="perfil__dato-label">Fecha de nacimiento</span> <!-- etiqueta fecha (S2) -->
+            <span class="perfil__dato-valor">{{ user.fechaNacimiento | date: 'longDate' }}</span> <!-- valor fecha (S2) -->
+          </div> <!-- cierra contenedor (S2) -->
+        </div> <!-- cierra dato fecha (S2) -->
 
-        <!-- Dato rol. -->
-        <div class="perfil__dato"> <!-- dato rol -->
-          <mat-icon aria-hidden="true">badge</mat-icon> <!-- ícono rol -->
+        <!-- Dato rol. (S2) -->
+        <div class="perfil__dato"> <!-- dato rol (S2) -->
+          <mat-icon aria-hidden="true">badge</mat-icon> <!-- ícono rol (S2) -->
           <div>
-            <span class="perfil__dato-label">Rol</span> <!-- etiqueta rol -->
-            <mat-chip-set> <!-- conjunto chips -->
-              <!-- Chip resaltado si es administrador. -->
+            <span class="perfil__dato-label">Rol</span> <!-- etiqueta rol (S2) -->
+            <mat-chip-set> <!-- conjunto chips (S2) -->
+              <!-- Chip resaltado si es administrador. (S2) -->
               <mat-chip [highlighted]="user.perfil === 'administrador'">
-                {{ user.perfil === 'administrador' ? 'Administrador' : 'Usuario' }} <!-- texto rol -->
-              </mat-chip> <!-- cierra chip -->
-            </mat-chip-set> <!-- cierra chips -->
-          </div> <!-- cierra contenedor -->
-        </div> <!-- cierra dato rol -->
-      </div> <!-- cierra datos -->
+                {{ user.perfil === 'administrador' ? 'Administrador' : 'Usuario' }} <!-- texto rol (S2) -->
+              </mat-chip> <!-- cierra chip (S2) -->
+            </mat-chip-set> <!-- cierra chips (S2) -->
+          </div> <!-- cierra contenedor (S2) -->
+        </div> <!-- cierra dato rol (S2) -->
+      </div> <!-- cierra datos (S2) -->
 
-      <!-- Descripción del usuario. -->
-      <div class="perfil__descripcion"> <!-- abre descripción -->
-        <span class="perfil__dato-label">Descripción</span> <!-- etiqueta descripción -->
-        <p>{{ user.descripcion || 'Sin descripción todavía.' }}</p> <!-- texto descripción -->
-      </div> <!-- cierra descripción -->
-    </mat-card> <!-- cierra tarjeta perfil -->
+      <!-- Descripción del usuario. (S2) -->
+      <div class="perfil__descripcion"> <!-- abre descripción (S2) -->
+        <span class="perfil__dato-label">Descripción</span> <!-- etiqueta descripción (S2) -->
+        <p>{{ user.descripcion || 'Sin descripción todavía.' }}</p> <!-- texto descripción (S2) -->
+      </div> <!-- cierra descripción (S2) -->
+    </mat-card> <!-- cierra tarjeta perfil (S2) -->
 
-    <!-- Sección de últimas publicaciones. -->
-    <section class="perfil__publicaciones"> <!-- abre sección publicaciones -->
-      <!-- Cabecera de publicaciones. -->
-      <header class="perfil__publicaciones-cabecera"> <!-- cabecera publicaciones -->
-        <mat-icon aria-hidden="true">collections_bookmark</mat-icon> <!-- ícono publicaciones -->
-        <h2>Mis últimas publicaciones</h2> <!-- título publicaciones -->
-      </header> <!-- cierra cabecera -->
+    <!-- Sección de últimas publicaciones. (S2) -->
+    <section class="perfil__publicaciones"> <!-- abre sección publicaciones (S2) -->
+      <!-- Cabecera de publicaciones. (S2) -->
+      <header class="perfil__publicaciones-cabecera"> <!-- cabecera publicaciones (S2) -->
+        <mat-icon aria-hidden="true">collections_bookmark</mat-icon> <!-- ícono publicaciones (S2) -->
+        <h2>Mis últimas publicaciones</h2> <!-- título publicaciones (S2) -->
+      </header> <!-- cierra cabecera (S2) -->
 
-      <!-- Mientras carga, muestra un spinner. -->
+      <!-- Mientras carga, muestra un spinner. (S2) -->
       @if (cargando()) {
-        <div class="perfil__estado"> <!-- abre estado carga -->
-          <mat-spinner diameter="40" aria-label="Cargando publicaciones" /> <!-- spinner -->
-        </div> <!-- cierra estado carga -->
-      <!-- Si no hay publicaciones, muestra el estado vacío. -->
+        <div class="perfil__estado"> <!-- abre estado carga (S2) -->
+          <mat-spinner diameter="40" aria-label="Cargando publicaciones" /> <!-- spinner (S2) -->
+        </div> <!-- cierra estado carga (S2) -->
+      <!-- Si no hay publicaciones, muestra el estado vacío. (S2) -->
       } @else if (publicaciones().length === 0) {
-        <!-- Tarjeta de estado vacío. -->
-        <mat-card class="perfil__vacio" appearance="outlined"> <!-- tarjeta vacía -->
-          <mat-icon aria-hidden="true">post_add</mat-icon> <!-- ícono vacío -->
-          <p>Todavía no publicaste nada. ¡Animate a compartir!</p> <!-- texto vacío -->
-        </mat-card> <!-- cierra tarjeta vacía -->
-      <!-- Lista de publicaciones. -->
+        <!-- Tarjeta de estado vacío. (S2) -->
+        <mat-card class="perfil__vacio" appearance="outlined"> <!-- tarjeta vacía (S2) -->
+          <mat-icon aria-hidden="true">post_add</mat-icon> <!-- ícono vacío (S2) -->
+          <p>Todavía no publicaste nada. ¡Animate a compartir!</p> <!-- texto vacío (S2) -->
+        </mat-card> <!-- cierra tarjeta vacía (S2) -->
+      <!-- Lista de publicaciones. (S2) -->
       } @else {
-        <div class="perfil__lista"> <!-- abre lista -->
-          <!-- Itera las publicaciones. -->
+        <div class="perfil__lista"> <!-- abre lista (S2) -->
+          <!-- Itera las publicaciones. (S2) -->
           @for (publicacion of publicaciones(); track publicacion._id) {
-            <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. -->
+            <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. (S2) -->
             <app-publicacion-card
               [post]="publicacion"
               [currentUser]="usuario()"
               (actualizado)="actualizar($event)"
               (eliminado)="eliminar($event)"
-            /> <!-- cierra tarjeta -->
+            /> <!-- cierra tarjeta (S2) -->
           }
-        </div> <!-- cierra lista -->
+        </div> <!-- cierra lista (S2) -->
       }
-    </section> <!-- cierra sección publicaciones -->
-  } <!-- cierra condicional de usuario -->
-</section> <!-- cierra sección perfil -->
+    </section> <!-- cierra sección publicaciones (S2) -->
+  } <!-- cierra condicional de usuario (S2) -->
+</section> <!-- cierra sección perfil (S2) -->

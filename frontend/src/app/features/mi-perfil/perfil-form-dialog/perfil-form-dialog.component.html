@@ -4,105 +4,105 @@ Propósito: diálogo para editar los datos del perfil y la foto.
 Vinculación TS: usa form, previsualizacion(), nombre, apellido, fechaNacimiento, descripcion, cargando(); llama enviar(), cerrar(), seleccionarArchivo().
 Se comunica con: perfil-form-dialog.component.ts y UserService.actualizar.
 -->
-<!-- Título del diálogo. -->
-<h2 mat-dialog-title>Editar perfil</h2> <!-- título -->
+<!-- Título del diálogo. (S2) -->
+<h2 mat-dialog-title>Editar perfil</h2> <!-- título (S2) -->
 
-<!-- Contenido del diálogo. -->
-<mat-dialog-content> <!-- abre el contenido -->
-  <!-- Formulario reactivo; envía con enviar(). -->
-  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-perfil" novalidate> <!-- formulario -->
-    <!-- Zona de foto de perfil. -->
-    <div class="foto-perfil"> <!-- zona foto -->
-      <!-- Previsualización de la foto. -->
-      <div class="foto-perfil__preview"> <!-- contenedor preview -->
-        <!-- Si hay previsualización, la muestra. -->
+<!-- Contenido del diálogo. (S2) -->
+<mat-dialog-content> <!-- abre el contenido (S2) -->
+  <!-- Formulario reactivo; envía con enviar(). (S2) -->
+  <form [formGroup]="form" (ngSubmit)="enviar()" class="form-perfil" novalidate> <!-- formulario (S2) -->
+    <!-- Zona de foto de perfil. (S2) -->
+    <div class="foto-perfil"> <!-- zona foto (S2) -->
+      <!-- Previsualización de la foto. (S2) -->
+      <div class="foto-perfil__preview"> <!-- contenedor preview (S2) -->
+        <!-- Si hay previsualización, la muestra. (S2) -->
         @if (previsualizacion()) {
-          <!-- Imagen de previsualización. -->
-          <img [src]="previsualizacion()!" alt="Previsualización de la foto de perfil" /> <!-- imagen preview -->
-        <!-- Si no hay previsualización, muestra ícono. -->
+          <!-- Imagen de previsualización. (S2) -->
+          <img [src]="previsualizacion()!" alt="Previsualización de la foto de perfil" /> <!-- imagen preview (S2) -->
+        <!-- Si no hay previsualización, muestra ícono. (S2) -->
         } @else {
-          <mat-icon aria-hidden="true">account_circle</mat-icon> <!-- ícono por defecto -->
+          <mat-icon aria-hidden="true">account_circle</mat-icon> <!-- ícono por defecto (S2) -->
         }
-      </div> <!-- cierra preview -->
-      <!-- Etiqueta que abre el selector de archivo. -->
-      <label class="foto-perfil__boton" for="editarImagenPerfil"> <!-- etiqueta cambiar imagen -->
-        <mat-icon aria-hidden="true">upload</mat-icon> <!-- ícono subir -->
-        Cambiar imagen <!-- texto cambiar imagen -->
-      </label> <!-- cierra etiqueta -->
-      <!-- Input de archivo que llama seleccionarArchivo(). -->
+      </div> <!-- cierra preview (S2) -->
+      <!-- Etiqueta que abre el selector de archivo. (S2) -->
+      <label class="foto-perfil__boton" for="editarImagenPerfil"> <!-- etiqueta cambiar imagen (S2) -->
+        <mat-icon aria-hidden="true">upload</mat-icon> <!-- ícono subir (S2) -->
+        Cambiar imagen <!-- texto cambiar imagen (S2) -->
+      </label> <!-- cierra etiqueta (S2) -->
+      <!-- Input de archivo que llama seleccionarArchivo(). (S2) -->
       <input
         id="editarImagenPerfil"
         type="file"
         accept="image/*"
         class="foto-perfil__input"
         (change)="seleccionarArchivo($event)"
-      /> <!-- cierra input archivo -->
-    </div> <!-- cierra zona foto -->
+      /> <!-- cierra input archivo (S2) -->
+    </div> <!-- cierra zona foto (S2) -->
 
-    <!-- Cuadrícula de nombre y apellido. -->
-    <div class="form-perfil__grid"> <!-- abre cuadrícula -->
-      <!-- Campo nombre. -->
-      <mat-form-field appearance="outline"> <!-- campo nombre -->
-        <mat-label>Nombre</mat-label> <!-- etiqueta -->
-        <!-- Entrada enlazada a nombre. -->
-        <input matInput formControlName="nombre" /> <!-- input nombre -->
-        <!-- Error si el nombre es obligatorio. -->
+    <!-- Cuadrícula de nombre y apellido. (S2) -->
+    <div class="form-perfil__grid"> <!-- abre cuadrícula (S2) -->
+      <!-- Campo nombre. (S2) -->
+      <mat-form-field appearance="outline"> <!-- campo nombre (S2) -->
+        <mat-label>Nombre</mat-label> <!-- etiqueta (S2) -->
+        <!-- Entrada enlazada a nombre. (S2) -->
+        <input matInput formControlName="nombre" /> <!-- input nombre (S2) -->
+        <!-- Error si el nombre es obligatorio. (S2) -->
         @if (nombre.touched && nombre.hasError('required')) {
-          <mat-error>El nombre es obligatorio</mat-error> <!-- error obligatorio -->
+          <mat-error>El nombre es obligatorio</mat-error> <!-- error obligatorio (S2) -->
         }
-      </mat-form-field> <!-- cierra campo nombre -->
+      </mat-form-field> <!-- cierra campo nombre (S2) -->
 
-      <!-- Campo apellido. -->
-      <mat-form-field appearance="outline"> <!-- campo apellido -->
-        <mat-label>Apellido</mat-label> <!-- etiqueta -->
-        <!-- Entrada enlazada a apellido. -->
-        <input matInput formControlName="apellido" /> <!-- input apellido -->
-        <!-- Error si el apellido es obligatorio. -->
+      <!-- Campo apellido. (S2) -->
+      <mat-form-field appearance="outline"> <!-- campo apellido (S2) -->
+        <mat-label>Apellido</mat-label> <!-- etiqueta (S2) -->
+        <!-- Entrada enlazada a apellido. (S2) -->
+        <input matInput formControlName="apellido" /> <!-- input apellido (S2) -->
+        <!-- Error si el apellido es obligatorio. (S2) -->
         @if (apellido.touched && apellido.hasError('required')) {
-          <mat-error>El apellido es obligatorio</mat-error> <!-- error obligatorio -->
+          <mat-error>El apellido es obligatorio</mat-error> <!-- error obligatorio (S2) -->
         }
-      </mat-form-field> <!-- cierra campo apellido -->
-    </div> <!-- cierra cuadrícula -->
+      </mat-form-field> <!-- cierra campo apellido (S2) -->
+    </div> <!-- cierra cuadrícula (S2) -->
 
-    <!-- Campo fecha de nacimiento. -->
-    <mat-form-field appearance="outline"> <!-- campo fecha -->
-      <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta -->
-      <!-- Entrada enlazada a fechaNacimiento. -->
-      <input matInput type="date" formControlName="fechaNacimiento" /> <!-- input fecha -->
-      <!-- Error si la fecha es obligatoria. -->
+    <!-- Campo fecha de nacimiento. (S2) -->
+    <mat-form-field appearance="outline"> <!-- campo fecha (S2) -->
+      <mat-label>Fecha de nacimiento</mat-label> <!-- etiqueta (S2) -->
+      <!-- Entrada enlazada a fechaNacimiento. (S2) -->
+      <input matInput type="date" formControlName="fechaNacimiento" /> <!-- input fecha (S2) -->
+      <!-- Error si la fecha es obligatoria. (S2) -->
       @if (fechaNacimiento.touched && fechaNacimiento.hasError('required')) {
-        <mat-error>La fecha de nacimiento es obligatoria</mat-error> <!-- error obligatorio -->
+        <mat-error>La fecha de nacimiento es obligatoria</mat-error> <!-- error obligatorio (S2) -->
       }
-    </mat-form-field> <!-- cierra campo fecha -->
+    </mat-form-field> <!-- cierra campo fecha (S2) -->
 
-    <!-- Campo descripción. -->
-    <mat-form-field appearance="outline"> <!-- campo descripción -->
-      <mat-label>Descripción</mat-label> <!-- etiqueta -->
-      <!-- Área de texto enlazada a descripcion. -->
-      <textarea matInput formControlName="descripcion" rows="3" maxlength="200"></textarea> <!-- textarea descripción -->
-      <!-- Contador de caracteres. -->
-      <mat-hint align="end">{{ descripcion.value?.length || 0 }}/200</mat-hint> <!-- contador -->
-    </mat-form-field> <!-- cierra campo descripción -->
-  </form> <!-- cierra formulario -->
-</mat-dialog-content> <!-- cierra contenido -->
+    <!-- Campo descripción. (S2) -->
+    <mat-form-field appearance="outline"> <!-- campo descripción (S2) -->
+      <mat-label>Descripción</mat-label> <!-- etiqueta (S2) -->
+      <!-- Área de texto enlazada a descripcion. (S2) -->
+      <textarea matInput formControlName="descripcion" rows="3" maxlength="200"></textarea> <!-- textarea descripción (S2) -->
+      <!-- Contador de caracteres. (S2) -->
+      <mat-hint align="end">{{ descripcion.value?.length || 0 }}/200</mat-hint> <!-- contador (S2) -->
+    </mat-form-field> <!-- cierra campo descripción (S2) -->
+  </form> <!-- cierra formulario (S2) -->
+</mat-dialog-content> <!-- cierra contenido (S2) -->
 
-<!-- Acciones del diálogo. -->
-<mat-dialog-actions align="end"> <!-- acciones -->
-  <!-- Botón cancelar que llama cerrar(). -->
-  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar -->
-  <!-- Botón guardar que llama enviar(). -->
+<!-- Acciones del diálogo. (S2) -->
+<mat-dialog-actions align="end"> <!-- acciones (S2) -->
+  <!-- Botón cancelar que llama cerrar(). (S2) -->
+  <button mat-button type="button" (click)="cerrar()">Cancelar</button> <!-- botón cancelar (S2) -->
+  <!-- Botón guardar que llama enviar(). (S2) -->
   <button
     mat-flat-button
     color="primary"
     type="button"
     [disabled]="cargando()"
     (click)="enviar()"
-  > <!-- cierra botón guardar -->
-    <!-- Spinner o texto según cargando(). -->
+  > <!-- cierra botón guardar (S2) -->
+    <!-- Spinner o texto según cargando(). (S2) -->
     @if (cargando()) {
-      <mat-spinner diameter="20" aria-label="Guardando cambios" /> <!-- spinner -->
+      <mat-spinner diameter="20" aria-label="Guardando cambios" /> <!-- spinner (S2) -->
     } @else {
-      Guardar cambios <!-- texto guardar -->
-    } <!-- cierra condicional -->
-  </button> <!-- cierra botón -->
-</mat-dialog-actions> <!-- cierra acciones -->
+      Guardar cambios <!-- texto guardar (S2) -->
+    } <!-- cierra condicional (S2) -->
+  </button> <!-- cierra botón (S2) -->
+</mat-dialog-actions> <!-- cierra acciones (S2) -->

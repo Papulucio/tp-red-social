@@ -16,17 +16,17 @@ export type VisitaDocument = HydratedDocument<Visita>; // alias del documento hi
 @Schema({ timestamps: true }) // schema con timestamps automáticos
 // Clase del schema Visita; usada en users.service.ts:23 y stats.service.ts:21.
 export class Visita { // clase que representa una visita a un perfil
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // campo ObjectId que referencia al visitante
-  visitorId: Types.ObjectId; // id del usuario que visita
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // campo ObjectId que referencia al visitante ((S5))
+  visitorId: Types.ObjectId; // id del usuario que visita (S5)
 
   @Prop({ type: Types.ObjectId, ref: 'User', required: true }) // campo ObjectId que referencia al visitado
-  visitedUserId: Types.ObjectId; // id del usuario visitado
+  visitedUserId: Types.ObjectId; // id del usuario visitado (S5)
 
   @Prop({ type: Date, default: () => new Date() }) // fecha por defecto ahora
-  timestamp: Date; // momento de la visita
+  timestamp: Date; // momento de la visita (S5)
 
-  createdAt?: Date; // fecha automática de creación
-  updatedAt?: Date; // fecha automática de actualización
+  createdAt?: Date; // fecha automática de creación (S5)
+  updatedAt?: Date; // fecha automática de actualización (S5)
 } // cierra la clase
 
 // Schema generado; registrado en users.module.ts:22 y usado en stats.service.ts:20.

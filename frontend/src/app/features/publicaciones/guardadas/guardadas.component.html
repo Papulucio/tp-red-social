@@ -4,59 +4,59 @@ Propósito: muestra las publicaciones guardadas por el usuario con scroll de pag
 Vinculación TS: usa cargando(), publicaciones(), hasMore(), cargandoMas(), auth.currentUser(); llama cargar(), actualizar(), eliminar().
 Se comunica con: guardadas.component.ts y con PublicacionCardComponent.
 -->
-<!-- Sección principal del listado de guardados. -->
-<section class="app-container feed"> <!-- contenedor del feed -->
-  <!-- Cabecera con título y enlace de volver. -->
-  <header class="feed__cabecera"> <!-- cabecera -->
-    <div> <!-- bloque de título -->
-      <!-- Título de la sección. -->
-      <h1 class="feed__titulo">Guardados</h1> <!-- título -->
-      <!-- Subtítulo descriptivo. -->
-      <p class="feed__subtitulo">Publicaciones que guardaste para ver más tarde</p> <!-- subtítulo -->
-    </div> <!-- cierra el bloque -->
-    <!-- Enlace para volver al feed. -->
-    <a mat-stroked-button routerLink="/publicaciones"> <!-- enlace volver -->
-      <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver -->
-      Volver al feed <!-- texto volver -->
-    </a> <!-- cierra el enlace -->
-  </header> <!-- cierra la cabecera -->
+<!-- Sección principal del listado de guardados. (S6) -->
+<section class="app-container feed"> <!-- contenedor del feed (S6) -->
+  <!-- Cabecera con título y enlace de volver. (S6) -->
+  <header class="feed__cabecera"> <!-- cabecera (S6) -->
+    <div> <!-- bloque de título (S6) -->
+      <!-- Título de la sección. (S6) -->
+      <h1 class="feed__titulo">Guardados</h1> <!-- título (S6) -->
+      <!-- Subtítulo descriptivo. (S6) -->
+      <p class="feed__subtitulo">Publicaciones que guardaste para ver más tarde</p> <!-- subtítulo (S6) -->
+    </div> <!-- cierra el bloque (S6) -->
+    <!-- Enlace para volver al feed. (S6) -->
+    <a mat-stroked-button routerLink="/publicaciones"> <!-- enlace volver (S6) -->
+      <mat-icon aria-hidden="true">arrow_back</mat-icon> <!-- ícono volver (S6) -->
+      Volver al feed <!-- texto volver (S6) -->
+    </a> <!-- cierra el enlace (S6) -->
+  </header> <!-- cierra la cabecera (S6) -->
 
-  <!-- Mientras carga, muestra un spinner. -->
+  <!-- Mientras carga, muestra un spinner. (S6) -->
   @if (cargando()) {
-    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando guardados" /></div> <!-- estado de carga -->
-  <!-- Si no hay guardadas, muestra el estado vacío. -->
+    <div class="feed__estado"><mat-spinner diameter="44" aria-label="Cargando guardados" /></div> <!-- estado de carga (S6) -->
+  <!-- Si no hay guardadas, muestra el estado vacío. (S6) -->
   } @else if (publicaciones().length === 0) {
-    <!-- Tarjeta de estado vacío. -->
-    <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía -->
-      <mat-icon aria-hidden="true">bookmark_border</mat-icon> <!-- ícono vacío -->
-      <h2>No tenés publicaciones guardadas</h2> <!-- título vacío -->
-      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p> <!-- texto vacío -->
-      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a> <!-- enlace a publicaciones -->
-    </mat-card> <!-- cierra la tarjeta vacía -->
-  <!-- Si hay publicaciones, muestra la lista. -->
+    <!-- Tarjeta de estado vacío. (S6) -->
+    <mat-card class="feed__vacio" appearance="outlined"> <!-- tarjeta vacía (S6) -->
+      <mat-icon aria-hidden="true">bookmark_border</mat-icon> <!-- ícono vacío (S6) -->
+      <h2>No tenés publicaciones guardadas</h2> <!-- título vacío (S6) -->
+      <p>Guardá publicaciones desde el feed para encontrarlas acá.</p> <!-- texto vacío (S6) -->
+      <a mat-flat-button color="primary" routerLink="/publicaciones">Ir a publicaciones</a> <!-- enlace a publicaciones (S6) -->
+    </mat-card> <!-- cierra la tarjeta vacía (S6) -->
+  <!-- Si hay publicaciones, muestra la lista. (S6) -->
   } @else {
-    <!-- Lista de tarjetas de publicaciones. -->
-    <div class="feed__lista"> <!-- abre la lista -->
-      <!-- Itera las publicaciones guardadas. -->
+    <!-- Lista de tarjetas de publicaciones. (S6) -->
+    <div class="feed__lista"> <!-- abre la lista (S6) -->
+      <!-- Itera las publicaciones guardadas. (S6) -->
       @for (publicacion of publicaciones(); track publicacion._id) {
-        <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. -->
+        <!-- Tarjeta de publicación; recibe post y currentUser y emite actualizado/eliminado. (S6) -->
         <app-publicacion-card
           [post]="publicacion"
           [currentUser]="auth.currentUser()"
           (actualizado)="actualizar($event)"
           (eliminado)="eliminar($event)"
-        /> <!-- cierra la tarjeta -->
+        /> <!-- cierra la tarjeta (S6) -->
       }
-    </div> <!-- cierra la lista -->
-    <!-- Si hay más páginas, muestra el botón de cargar más. -->
+    </div> <!-- cierra la lista (S6) -->
+    <!-- Si hay más páginas, muestra el botón de cargar más. (S6) -->
     @if (hasMore()) {
-      <div class="feed__mas"> <!-- contenedor cargar más -->
-        <!-- Botón que llama cargar(true). -->
-        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más -->
-          <!-- Spinner o texto según cargandoMas(). -->
-          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto -->
-        </button> <!-- cierra el botón -->
-      </div> <!-- cierra el contenedor -->
+      <div class="feed__mas"> <!-- contenedor cargar más (S6) -->
+        <!-- Botón que llama cargar(true). (S6) -->
+        <button mat-stroked-button type="button" (click)="cargar(true)" [disabled]="cargandoMas()"> <!-- botón cargar más (S6) -->
+          <!-- Spinner o texto según cargandoMas(). (S6) -->
+          @if (cargandoMas()) { <mat-spinner diameter="18" /> } @else { Cargar más } <!-- spinner o texto (S6) -->
+        </button> <!-- cierra el botón (S6) -->
+      </div> <!-- cierra el contenedor (S6) -->
     }
   }
-</section> <!-- cierra la sección -->
+</section> <!-- cierra la sección (S6) -->

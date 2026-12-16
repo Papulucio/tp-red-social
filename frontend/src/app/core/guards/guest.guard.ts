@@ -1,6 +1,6 @@
 /**
  * Archivo: core/guards/guest.guard.ts
- * Propósito: restringe el login y el registro a usuarios sin sesión, enviando a publicaciones a quienes ya la tienen.
+ * Propósito: restringe el login y el registro a usuarios sin sesión, enviando a publicaciones a quienes ya la tienen. (S1)
  * Miembros y comunicación:
  *  - guestGuard
  * Se comunica con: app.routes.ts:19 y :19 (login y registro) y con AuthService para conocer el estado de sesión.
@@ -11,7 +11,7 @@ import { map } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
 // Guard funcional de invitado; usado en app.routes.ts:19 y :19.
-export const guestGuard: CanActivateFn = () => { // guard que exige no tener sesión
+export const guestGuard: CanActivateFn = () => { // guard que exige no tener sesión (S1)
   const auth = inject(AuthService); // inyecta AuthService
   const router = inject(Router); // inyecta Router
 

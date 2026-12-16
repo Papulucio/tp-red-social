@@ -1,6 +1,6 @@
 /**
  * Archivo: app/app.ts
- * Propósito: componente raíz con la barra de navegación, arranque de sesión y cierre de sesión.
+ * Propósito: componente raíz con la barra de navegación, arranque de sesión y cierre de sesión. (S1)
  * Miembros y comunicación:
  *  - App
  *  - auth
@@ -30,8 +30,8 @@ import { SoloAdminDirective } from './shared/directives/solo-admin.directive';
 import { SplashComponent } from './shared/splash/splash.component';
 
 @Component({ // decorador de componente
-  selector: 'app-root', // selector de la app
-  imports: [ // importa componentes y módulos
+  selector: 'app-root', // selector de la app (S1)
+  imports: [ // importa componentes y módulos (S1)
     RouterOutlet, // salida del router
     RouterLink, // enlaces del router
     RouterLinkActive, // resalta el enlace activo
@@ -44,13 +44,13 @@ import { SplashComponent } from './shared/splash/splash.component';
     SplashComponent, // componente de splash
     SoloAdminDirective, // directiva de solo administrador
   ], // cierra el arreglo de imports
-  templateUrl: './app.html', // plantilla externa
-  styleUrl: './app.css', // estilos externos
+  templateUrl: './app.html', // plantilla externa (S1)
+  styleUrl: './app.css', // estilos externos (S1)
 }) // cierra el decorador
 // Clase raíz de la aplicación; arrancada en main.ts:13.
 export class App { // clase raíz
-  readonly auth = inject(AuthService); // servicio de autenticación expuesto a la plantilla
-  readonly urlImagen = urlImagen; // utilidad para construir urls de imagen
+  readonly auth = inject(AuthService); // servicio de autenticación expuesto a la plantilla (S1)
+  readonly urlImagen = urlImagen; // utilidad para construir urls de imagen (S1)
   private readonly router = inject(Router); // router inyectado
 
   // Constructor que activa la expiración de sesión e inicializa la autenticación.
@@ -60,7 +60,7 @@ export class App { // clase raíz
   } // cierra el constructor
 
   // Cierra la sesi?n; se invoca desde app.html:98.
-  cerrarSesion(): void { // método para cerrar sesión
+  cerrarSesion(): void { // método para cerrar sesión (S3)
     this.auth.logout(); // elimina la sesión
     void this.router.navigate(['/login']); // navega al login
   } // cierra el método

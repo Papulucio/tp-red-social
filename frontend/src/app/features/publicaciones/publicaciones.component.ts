@@ -1,5 +1,5 @@
 /**
- * Archivo: features/publicaciones/publicaciones.component.ts
+ * Archivo: features/publicaciones/publicaciones.component.ts (S2)
  * Propósito: muestra el feed de publicaciones con ordenamiento y carga infinita por scroll.
  * Miembros y comunicación:
  *  - ngOnInit
@@ -38,8 +38,8 @@ import { PublicacionCardComponent } from './publicacion-card/publicacion-card.co
 import { PublicacionFormDialogComponent } from './publicacion-form-dialog/publicacion-form-dialog.component';
 
 @Component({ // decorador de componente
-  selector: 'app-publicaciones', // selector app-publicaciones
-  imports: [ // imports
+  selector: 'app-publicaciones', // selector app-publicaciones (S2)
+  imports: [ // imports (S2)
     PublicacionCardComponent, // tarjeta de publicación
     MatCardModule, // módulo de tarjeta
     MatButtonModule, // módulo de botón
@@ -47,21 +47,21 @@ import { PublicacionFormDialogComponent } from './publicacion-form-dialog/public
     MatButtonToggleModule, // módulo de botón toggle
     MatProgressSpinnerModule, // módulo de spinner
   ], // cierra los imports
-  templateUrl: './publicaciones.component.html', // plantilla externa
-  styleUrl: './publicaciones.component.css', // estilos externos
+  templateUrl: './publicaciones.component.html', // plantilla externa (S2)
+  styleUrl: './publicaciones.component.css', // estilos externos (S2)
 }) // cierra el decorador
 // Clase del componente del feed; cargado por la ruta /publicaciones (app.routes.ts:33).
 export class PublicacionesComponent implements OnInit, AfterViewInit { // clase del componente
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
-  // Servicio de diálogos inyectado.
+  // Servicio de diálogos inyectado. ((S2))
   private readonly dialog = inject(MatDialog); // MatDialog inyectado
   // Servicio de notificaciones inyectado.
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
   // DestroyRef para limpiar el observer.
   private readonly destroyRef = inject(DestroyRef); // DestroyRef inyectado
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado
+  readonly auth = inject(AuthService); // AuthService inyectado (S2)
 
   // Elemento centinela para el scroll infinito; referenciado en la plantilla.
   @ViewChild('sentinela') private sentinela?: ElementRef<HTMLElement>; // referencia al centinela
@@ -70,24 +70,24 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   private observer?: IntersectionObserver; // observer del scroll
 
   // Lista de publicaciones; usada en la plantilla.
-  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones (S2)
   // Total de publicaciones; usado en la plantilla.
-  readonly total = signal(0); // señal con el total
+  readonly total = signal(0); // señal con el total (S2)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(false); // señal de carga
+  readonly cargando = signal(false); // señal de carga (S2)
   // Señal de carga de más; usada en la plantilla.
   readonly cargandoMas = signal(false); // señal de carga de más
   // Indica si hay más; usado en la plantilla.
   readonly hasMore = signal(false); // señal de hay más
   // Orden actual; usado en la plantilla.
-  readonly orden = signal<'fecha' | 'likes' | 'guardados' | 'compartidos'>('fecha'); // señal del orden
+  readonly orden = signal<'fecha' | 'likes' | 'guardados' | 'compartidos'>('fecha'); // señal del orden (S2)
   // Desplazamiento actual.
-  readonly offset = signal(0); // señal del offset
+  readonly offset = signal(0); // señal del offset (S2)
   // Límite por página.
-  readonly limite = signal(10); // señal del límite
+  readonly limite = signal(10); // señal del límite (S2)
 
   // Inicializa cargando el feed.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S2)
     this.cargar(); // carga el feed
   } // cierra el hook
 
@@ -111,7 +111,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   } // cierra el hook
 
   // Carga publicaciones; se invoca desde ngOnInit y la plantilla.
-  cargar(reiniciar = true): void { // método que carga publicaciones
+  cargar(reiniciar = true): void { // método que carga publicaciones (S2)
     if (this.cargando() || this.cargandoMas()) { // si ya está cargando
       return; // sale del método
     } // cierra el if
@@ -176,7 +176,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   } // cierra el método
 
   // Cambia el orden del feed; se invoca desde la plantilla.
-  cambiarOrden(orden: 'fecha' | 'likes' | 'guardados' | 'compartidos'): void { // cambia el orden
+  cambiarOrden(orden: 'fecha' | 'likes' | 'guardados' | 'compartidos'): void { // cambia el orden (S2)
     if (this.orden() === orden) { // si es el mismo orden
       return; // sale del método
     } // cierra el if
@@ -185,7 +185,7 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   } // cierra el método
 
   // Abre el diálogo de creación; se invoca desde la plantilla.
-  abrirCrear(): void { // abre el diálogo de creación
+  abrirCrear(): void { // abre el diálogo de creación (S2)
     this.dialog // abre el diálogo
       .open(PublicacionFormDialogComponent, { // usa el formulario de publicación
         width: '560px', // ancho del diálogo
@@ -202,14 +202,14 @@ export class PublicacionesComponent implements OnInit, AfterViewInit { // clase 
   } // cierra el método
 
   // Actualiza una publicación de la lista.
-  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada (S2)
     this.publicaciones.update((lista) => // actualiza la lista
       lista.map((p) => (p._id === publicacion._id ? publicacion : p)), // reemplaza por id
     ); // cierra el update
   } // cierra el método
 
   // Elimina una publicación de la lista.
-  eliminar(id: string): void { // quita una publicación eliminada
+  eliminar(id: string): void { // quita una publicación eliminada (S2)
     this.publicaciones.update((lista) => lista.filter((p) => p._id !== id)); // filtra por id
     this.total.update((total) => Math.max(0, total - 1)); // decrementa el total
     this.offset.update((valor) => Math.max(0, valor - 1)); // decrementa el offset

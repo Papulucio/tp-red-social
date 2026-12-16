@@ -8,9 +8,9 @@
  */
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
-// Valida la fortaleza de la contraseña; usado en login.component.ts:63, registro.component.ts:85 y usuarios.component.ts:106.
+// Valida la fortaleza de la contraseña; usado en login.component.ts:63, registro.component.ts:85 y usuarios.component.ts:106. ((S1))
 export function passwordValidator( // validador de contraseña
-  control: AbstractControl, // recibe el control del formulario
+  control: AbstractControl, // recibe el control del formulario (S1)
 ): ValidationErrors | null { // devuelve errores o null
   const valor = control.value as string; // lee el valor
   if (!valor) { // si está vacío
@@ -29,9 +29,9 @@ export function passwordValidator( // validador de contraseña
   return Object.keys(errores).length > 0 ? errores : null; // devuelve los errores o null
 } // cierra la función
 
-// Valida que las contraseñas coincidan; usado en registro.component.ts:90 y usuarios.component.ts:112.
+// Valida que las contraseñas coincidan; usado en registro.component.ts:90 y usuarios.component.ts:112. ((S1))
 export function passwordsCoinciden( // validador de coincidencia de contraseñas
-  control: AbstractControl, // recibe el grupo del formulario
+  control: AbstractControl, // recibe el grupo del formulario (S1)
 ): ValidationErrors | null { // devuelve errores o null
   const password = control.get('password')?.value; // lee la contraseña
   const repetir = control.get('repetirPassword')?.value; // lee la repetición

@@ -1,6 +1,6 @@
 /**
  * Archivo: auth/auth.service.ts
- * Propósito: lógica de autenticación: registro, login, autorización, refresco de token y firma de JWT.
+ * Propósito: lógica de autenticación: registro, login, autorización, refresco de token y firma de JWT. (S1)
  * Miembros y comunicación:
  *  - registro
  *  - login
@@ -41,7 +41,7 @@ export class AuthService { // clase con la lógica de autenticación
   ) {} // cierra el constructor
 
   // Método de registro; llamado desde auth.controller.ts:42.
-  async registro(dto: RegistroDto, file?: Express.Multer.File) { // recibe el DTO de registro y un archivo opcional
+  async registro(dto: RegistroDto, file?: Express.Multer.File) { // recibe el DTO de registro y un archivo opcional (S1)
     const correo = dto.correo.toLowerCase(); // normaliza el correo a minúsculas
 
     if (await this.usersService.findByCorreo(correo)) { // si ya existe un usuario con ese correo
@@ -72,7 +72,7 @@ export class AuthService { // clase con la lógica de autenticación
   } // cierra registro
 
   // Método de login; llamado desde auth.controller.ts:49.
-  async login(dto: LoginDto) { // recibe el DTO con identificador y contraseña
+  async login(dto: LoginDto) { // recibe el DTO con identificador y contraseña (S1)
     const user = await this.usersService.findByIdentifier(dto.identificador); // busca al usuario por correo o nombre de usuario
 
     if (!user) { // si no se encontró
@@ -103,7 +103,7 @@ export class AuthService { // clase con la lógica de autenticación
   } // cierra login
 
   // Método que valida un token y devuelve el usuario; llamado desde auth.controller.ts:56.
-  async autorizar(token: string) { // recibe el token y valida la sesión
+  async autorizar(token: string) { // recibe el token y valida la sesión (S3)
     const payload = this.verificar(token); // verifica y normaliza el token
 
     let usuario: UserDocument; // declara la variable usuario
@@ -129,12 +129,12 @@ export class AuthService { // clase con la lógica de autenticación
   } // cierra autorizar
 
   // Método que renueva el token; llamado desde auth.controller.ts:65.
-  refrescar(token: string) { // recibe un token válido
+  refrescar(token: string) { // recibe un token válido (S3)
     const payload = this.verificar(token); // lo verifica y normaliza
     return { token: this.jwtService.sign(payload) }; // firma un nuevo token con el mismo payload y lo devuelve
   } // cierra refrescar
 
-  // Método privado que firma un JWT; se usa en este archivo en auth.service.ts:70 y auth.service.ts:101.
+  // Método privado que firma un JWT; se usa en este archivo en auth.service.ts:70 y auth.service.ts:101. (S3)
   private signToken(user: UserDocument): string { // recibe el documento de usuario y devuelve el token
     return this.jwtService.sign({ // firma el payload con JwtService
       uuid: user._id.toString(), // uuid del usuario como string
@@ -144,7 +144,7 @@ export class AuthService { // clase con la lógica de autenticación
     }); // cierra el payload firmado
   } // cierra signToken
 
-  // Método privado que verifica un token; se usa en este archivo en auth.service.ts:107 y auth.service.ts:133.
+  // Método privado que verifica un token; se usa en este archivo en auth.service.ts:107 y auth.service.ts:133. (S3)
   private verificar(token: string): JwtPayload { // recibe el token y devuelve el payload normalizado
     try { // intenta verificar el token
       return normalizarPayload( // normaliza el payload verificado

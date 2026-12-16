@@ -4,117 +4,117 @@ Propósito: estructura raíz con barra de navegación, menú de usuario y router
 Vinculación TS: usa auth.inicializado(), auth.isLoggedIn(), auth.currentUser(), urlImagen(), cerrarSesion(); la directiva appSoloAdmin.
 Se comunica con: app.ts (App), rutas de app.routes.ts, SplashComponent (splash.component.ts) en app.html:119 y la directiva SoloAdminDirective.
 -->
-<!-- Solo muestra la barra si la sesión ya se inicializó. -->
+<!-- Solo muestra la barra si la sesión ya se inicializó. (S1) -->
 @if (auth.inicializado()) {
-<!-- Barra superior de la aplicación. -->
-<mat-toolbar class="app-toolbar"> <!-- barra superior -->
-  <!-- Marca de la app que enlaza al feed. -->
-  <a class="app-toolbar__brand" routerLink="/publicaciones" aria-label="Ir al inicio de Red Social"> <!-- marca de la app -->
-    <mat-icon aria-hidden="true">hub</mat-icon> <!-- ícono de la marca -->
-    <span>Red Social</span> <!-- nombre de la app -->
-    <!-- Muestra la etiqueta Admin si el perfil es administrador. -->
+<!-- Barra superior de la aplicación. (S1) -->
+<mat-toolbar class="app-toolbar"> <!-- barra superior (S1) -->
+  <!-- Marca de la app que enlaza al feed. (S1) -->
+  <a class="app-toolbar__brand" routerLink="/publicaciones" aria-label="Ir al inicio de Red Social"> <!-- marca de la app (S1) -->
+    <mat-icon aria-hidden="true">hub</mat-icon> <!-- ícono de la marca (S1) -->
+    <span>Red Social</span> <!-- nombre de la app (S1) -->
+    <!-- Muestra la etiqueta Admin si el perfil es administrador. (S1) -->
     @if (auth.currentUser()?.perfil === 'administrador') {
-      <span class="app-toolbar__rol" title="Sesión iniciada como administrador">Admin</span> <!-- etiqueta de rol admin -->
+      <span class="app-toolbar__rol" title="Sesión iniciada como administrador">Admin</span> <!-- etiqueta de rol admin (S1) -->
     }
-  </a> <!-- cierra la marca -->
+  </a> <!-- cierra la marca (S1) -->
 
-  <span class="app-toolbar__spacer"></span> <!-- espaciador -->
+  <span class="app-toolbar__spacer"></span> <!-- espaciador (S1) -->
 
-  <!-- Si hay sesión, muestra navegación y menú de usuario. -->
+  <!-- Si hay sesión, muestra navegación y menú de usuario. (S1) -->
   @if (auth.isLoggedIn()) {
-    <!-- Navegación principal. -->
-    <nav class="app-toolbar__nav" aria-label="Navegación principal"> <!-- navegación -->
-      <a mat-button routerLink="/publicaciones" routerLinkActive="activo"> <!-- enlace publicaciones -->
-        <mat-icon aria-hidden="true">dynamic_feed</mat-icon> <!-- ícono publicaciones -->
-        <span class="nav-label">Publicaciones</span> <!-- texto publicaciones -->
-      </a> <!-- cierra enlace -->
-      <a mat-button routerLink="/guardadas" routerLinkActive="activo"> <!-- enlace guardados -->
-        <mat-icon aria-hidden="true">bookmark</mat-icon> <!-- ícono guardados -->
-        <span class="nav-label">Guardados</span> <!-- texto guardados -->
-      </a> <!-- cierra enlace -->
-      <a mat-button routerLink="/compartidas" routerLinkActive="activo"> <!-- enlace compartidos -->
-        <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartidos -->
-        <span class="nav-label">Compartidos</span> <!-- texto compartidos -->
-      </a> <!-- cierra enlace -->
-      <a mat-button [routerLink]="['/perfil', auth.currentUser()!._id]" routerLinkActive="activo"> <!-- enlace mi perfil -->
-        <mat-icon aria-hidden="true">person</mat-icon> <!-- ícono mi perfil -->
-        <span class="nav-label">Mi perfil</span> <!-- texto mi perfil -->
-      </a> <!-- cierra enlace -->
-      <a mat-button routerLink="/dashboard/estadisticas" routerLinkActive="activo"> <!-- enlace estadísticas -->
-        <mat-icon aria-hidden="true">bar_chart</mat-icon> <!-- ícono estadísticas -->
-        <span class="nav-label">Estadísticas</span> <!-- texto estadísticas -->
-      </a> <!-- cierra enlace -->
-      <!-- Bloque visible solo para administradores (directiva appSoloAdmin). -->
+    <!-- Navegación principal. (S1) -->
+    <nav class="app-toolbar__nav" aria-label="Navegación principal"> <!-- navegación (S1) -->
+      <a mat-button routerLink="/publicaciones" routerLinkActive="activo"> <!-- enlace publicaciones (S1) -->
+        <mat-icon aria-hidden="true">dynamic_feed</mat-icon> <!-- ícono publicaciones (S1) -->
+        <span class="nav-label">Publicaciones</span> <!-- texto publicaciones (S1) -->
+      </a> <!-- cierra enlace (S1) -->
+      <a mat-button routerLink="/guardadas" routerLinkActive="activo"> <!-- enlace guardados (S1) -->
+        <mat-icon aria-hidden="true">bookmark</mat-icon> <!-- ícono guardados (S1) -->
+        <span class="nav-label">Guardados</span> <!-- texto guardados (S1) -->
+      </a> <!-- cierra enlace (S1) -->
+      <a mat-button routerLink="/compartidas" routerLinkActive="activo"> <!-- enlace compartidos (S1) -->
+        <mat-icon aria-hidden="true">share</mat-icon> <!-- ícono compartidos (S1) -->
+        <span class="nav-label">Compartidos</span> <!-- texto compartidos (S1) -->
+      </a> <!-- cierra enlace (S1) -->
+      <a mat-button [routerLink]="['/perfil', auth.currentUser()!._id]" routerLinkActive="activo"> <!-- enlace mi perfil (S1) -->
+        <mat-icon aria-hidden="true">person</mat-icon> <!-- ícono mi perfil (S1) -->
+        <span class="nav-label">Mi perfil</span> <!-- texto mi perfil (S1) -->
+      </a> <!-- cierra enlace (S1) -->
+      <a mat-button routerLink="/dashboard/estadisticas" routerLinkActive="activo"> <!-- enlace estadísticas (S1) -->
+        <mat-icon aria-hidden="true">bar_chart</mat-icon> <!-- ícono estadísticas (S1) -->
+        <span class="nav-label">Estadísticas</span> <!-- texto estadísticas (S1) -->
+      </a> <!-- cierra enlace (S1) -->
+      <!-- Bloque visible solo para administradores (directiva appSoloAdmin). (S1) -->
       <ng-container *appSoloAdmin>
-        <a mat-button routerLink="/dashboard/usuarios" routerLinkActive="activo"> <!-- enlace usuarios (solo admin) -->
-          <mat-icon aria-hidden="true">group</mat-icon> <!-- ícono usuarios -->
-          <span class="nav-label">Usuarios</span> <!-- texto usuarios -->
-        </a> <!-- cierra enlace -->
-      </ng-container> <!-- cierra bloque solo admin -->
-    </nav> <!-- cierra navegación -->
+        <a mat-button routerLink="/dashboard/usuarios" routerLinkActive="activo"> <!-- enlace usuarios (solo admin) (S1) -->
+          <mat-icon aria-hidden="true">group</mat-icon> <!-- ícono usuarios (S1) -->
+          <span class="nav-label">Usuarios</span> <!-- texto usuarios (S1) -->
+        </a> <!-- cierra enlace (S1) -->
+      </ng-container> <!-- cierra bloque solo admin (S1) -->
+    </nav> <!-- cierra navegación (S1) -->
 
-    <!-- Botón que abre el menú de usuario. -->
+    <!-- Botón que abre el menú de usuario. (S1) -->
     <button
       mat-icon-button
       [matMenuTriggerFor]="menuUsuario"
       aria-label="Abrir menú de usuario"
       class="app-toolbar__avatar-btn"
-    > <!-- cierra botón menú -->
-      <!-- Si el usuario tiene imagen de perfil, la muestra. -->
+    > <!-- cierra botón menú (S1) -->
+      <!-- Si el usuario tiene imagen de perfil, la muestra. (S1) -->
       @if (auth.currentUser()?.imagenPerfil) {
         <img
           class="app-toolbar__avatar"
           [src]="urlImagen(auth.currentUser()!.imagenPerfil)"
           [alt]="'Foto de perfil de ' + auth.currentUser()!.nombreUsuario"
-        /> <!-- cierra imagen -->
-      <!-- Si no tiene imagen, muestra un ícono por defecto. -->
+        /> <!-- cierra imagen (S1) -->
+      <!-- Si no tiene imagen, muestra un ícono por defecto. (S1) -->
       } @else {
-        <mat-icon aria-hidden="true">account_circle</mat-icon> <!-- ícono de usuario -->
+        <mat-icon aria-hidden="true">account_circle</mat-icon> <!-- ícono de usuario (S1) -->
       }
-    </button> <!-- cierra botón menú -->
+    </button> <!-- cierra botón menú (S1) -->
 
-    <!-- Menú desplegable del usuario. -->
-    <mat-menu #menuUsuario="matMenu"> <!-- abre menú usuario -->
-      <div class="menu-usuario__cabecera"> <!-- cabecera del menú -->
-        <strong>{{ auth.currentUser()?.nombre }} {{ auth.currentUser()?.apellido }}</strong> <!-- nombre completo -->
-        <span>&#64;{{ auth.currentUser()?.nombreUsuario }}</span> <!-- alias con @ -->
-        <!-- Chip de administrador si corresponde. -->
+    <!-- Menú desplegable del usuario. (S1) -->
+    <mat-menu #menuUsuario="matMenu"> <!-- abre menú usuario (S1) -->
+      <div class="menu-usuario__cabecera"> <!-- cabecera del menú (S1) -->
+        <strong>{{ auth.currentUser()?.nombre }} {{ auth.currentUser()?.apellido }}</strong> <!-- nombre completo (S1) -->
+        <span>&#64;{{ auth.currentUser()?.nombreUsuario }}</span> <!-- alias con @ (S1) -->
+        <!-- Chip de administrador si corresponde. (S1) -->
         @if (auth.currentUser()?.perfil === 'administrador') {
-          <mat-chip-set class="menu-usuario__rol"> <!-- conjunto de chips -->
-            <mat-chip highlighted> <!-- chip administrador -->
-              <mat-icon matChipAvatar aria-hidden="true">verified_user</mat-icon> <!-- ícono verificado -->
-              Administrador <!-- texto administrador -->
-            </mat-chip> <!-- cierra chip -->
-          </mat-chip-set> <!-- cierra chips -->
+          <mat-chip-set class="menu-usuario__rol"> <!-- conjunto de chips (S1) -->
+            <mat-chip highlighted> <!-- chip administrador (S1) -->
+              <mat-icon matChipAvatar aria-hidden="true">verified_user</mat-icon> <!-- ícono verificado (S1) -->
+              Administrador <!-- texto administrador (S1) -->
+            </mat-chip> <!-- cierra chip (S1) -->
+          </mat-chip-set> <!-- cierra chips (S1) -->
         }
-      </div> <!-- cierra cabecera menú -->
-      <mat-divider></mat-divider> <!-- separador -->
-      <!-- Opción Mi perfil. -->
-      <button mat-menu-item [routerLink]="['/perfil', auth.currentUser()!._id]"> <!-- opción mi perfil -->
-        <mat-icon aria-hidden="true">person</mat-icon> <!-- ícono mi perfil -->
-        <span>Mi perfil</span> <!-- texto mi perfil -->
-      </button> <!-- cierra opción -->
-      <!-- Opción cerrar sesión. -->
-      <button mat-menu-item (click)="cerrarSesion()"> <!-- opción cerrar sesión -->
-        <mat-icon aria-hidden="true">logout</mat-icon> <!-- ícono salir -->
-        <span>Cerrar sesión</span> <!-- texto cerrar sesión -->
-      </button> <!-- cierra opción -->
-    </mat-menu> <!-- cierra menú -->
-  <!-- Si no hay sesión, muestra ingresar y crear cuenta. -->
+      </div> <!-- cierra cabecera menú (S1) -->
+      <mat-divider></mat-divider> <!-- separador (S1) -->
+      <!-- Opción Mi perfil. (S1) -->
+      <button mat-menu-item [routerLink]="['/perfil', auth.currentUser()!._id]"> <!-- opción mi perfil (S1) -->
+        <mat-icon aria-hidden="true">person</mat-icon> <!-- ícono mi perfil (S1) -->
+        <span>Mi perfil</span> <!-- texto mi perfil (S1) -->
+      </button> <!-- cierra opción (S1) -->
+      <!-- Opción cerrar sesión. (S1) -->
+      <button mat-menu-item (click)="cerrarSesion()"> <!-- opción cerrar sesión (S1) -->
+        <mat-icon aria-hidden="true">logout</mat-icon> <!-- ícono salir (S1) -->
+        <span>Cerrar sesión</span> <!-- texto cerrar sesión (S1) -->
+      </button> <!-- cierra opción (S1) -->
+    </mat-menu> <!-- cierra menú (S1) -->
+  <!-- Si no hay sesión, muestra ingresar y crear cuenta. (S1) -->
   } @else {
-    <!-- Enlace a iniciar sesión. -->
-    <a mat-button routerLink="/login">Ingresar</a> <!-- enlace ingresar -->
-    <!-- Enlace a crear cuenta. -->
-    <a mat-flat-button color="primary" routerLink="/registro">Crear cuenta</a> <!-- enlace crear cuenta -->
+    <!-- Enlace a iniciar sesión. (S1) -->
+    <a mat-button routerLink="/login">Ingresar</a> <!-- enlace ingresar (S1) -->
+    <!-- Enlace a crear cuenta. (S1) -->
+    <a mat-flat-button color="primary" routerLink="/registro">Crear cuenta</a> <!-- enlace crear cuenta (S1) -->
   }
-</mat-toolbar> <!-- cierra barra superior -->
+</mat-toolbar> <!-- cierra barra superior (S1) -->
 
-<!-- Contenedor principal de las vistas. -->
-<main class="app-main"> <!-- contenedor principal -->
-  <router-outlet /> <!-- salida de rutas -->
-</main> <!-- cierra contenedor -->
-<!-- Mientras verifica la sesión, muestra el splash. -->
+<!-- Contenedor principal de las vistas. (S1) -->
+<main class="app-main"> <!-- contenedor principal (S1) -->
+  <router-outlet /> <!-- salida de rutas (S1) -->
+</main> <!-- cierra contenedor (S1) -->
+<!-- Mientras verifica la sesión, muestra el splash. (S1) -->
 } @else {
-  <!-- Pantalla de carga. -->
-  <app-splash /> <!-- splash de sesión -->
-} <!-- cierra condicional de sesión -->
+  <!-- Pantalla de carga. (S1) -->
+  <app-splash /> <!-- splash de sesión (S1) -->
+} <!-- cierra condicional de sesión (S1) -->

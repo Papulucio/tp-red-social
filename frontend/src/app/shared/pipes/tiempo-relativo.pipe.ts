@@ -1,6 +1,6 @@
 /**
  * Archivo: shared/pipes/tiempo-relativo.pipe.ts
- * Propósito: convierte una fecha en un texto relativo como 'hace 5 min'.
+ * Propósito: convierte una fecha en un texto relativo como 'hace 5 min'. (S4)
  * Miembros y comunicación:
  *  - transform
  * Se comunica con: publicacion-card.component.html:42, que usa el pipe tiempoRelativo.
@@ -8,13 +8,13 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({ // decorador de pipe
-  name: 'tiempoRelativo', // nombre del pipe
-  standalone: true, // pipe standalone
+  name: 'tiempoRelativo', // nombre del pipe (S4)
+  standalone: true, // pipe standalone (S4)
 }) // cierra el decorador
 // Clase del pipe de tiempo relativo.
 export class TiempoRelativoPipe implements PipeTransform { // clase del pipe
   // Convierte una fecha en texto relativo; usado en publicacion-card.component.html:42.
-  transform(valor: string | Date | null | undefined): string { // transforma la fecha
+  transform(valor: string | Date | null | undefined): string { // transforma la fecha (S4)
     if (!valor) return ''; // sin valor devuelve vacío
     const fecha = valor instanceof Date ? valor : new Date(valor); // normaliza a Date
     if (Number.isNaN(fecha.getTime())) return ''; // si la fecha es inválida devuelve vacío

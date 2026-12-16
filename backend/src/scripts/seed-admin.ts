@@ -1,6 +1,6 @@
 /**
  * Archivo: scripts/seed-admin.ts
- * Propósito: script de consola que crea un administrador o promueve a uno existente usando variables de entorno.
+ * Propósito: script de consola que crea un administrador o promueve a uno existente usando variables de entorno. (S4)
  * Miembros y comunicación:
  *  - seedAdmin
  * Se comunica con: app.module.ts para levantar el contexto, y con user.schema.ts para obtener el modelo User.
@@ -13,7 +13,7 @@ import { AppModule } from '../app.module.js';
 import { Perfil, User, UserDocument } from '../users/schemas/user.schema.js';
 
 // Función que crea o promueve al administrador; se ejecuta al correr el script.
-async function seedAdmin(): Promise<void> { // define la función de seed
+async function seedAdmin(): Promise<void> { // define la función de seed (S4)
   const app = await NestFactory.createApplicationContext(AppModule, { // crea un contexto de aplicación Nest
     logger: false, // desactiva los logs de Nest
   }); // cierra las opciones del contexto

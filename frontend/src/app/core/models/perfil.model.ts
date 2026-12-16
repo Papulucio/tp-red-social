@@ -10,6 +10,6 @@ import { User } from './user.model';
 
 // Respuesta del perfil público; usada en user.service.ts:43.
 export interface PerfilPublicoResponse { // perfil público con usuario y publicaciones
-  usuario: User; // usuario del perfil
-  publicaciones: Post[]; // publicaciones del usuario
+  usuario: User; // usuario del perfil (S5)
+  publicaciones: Post[]; // publicaciones del usuario (S5)
 } // cierra la interfaz

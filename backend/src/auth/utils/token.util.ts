@@ -13,20 +13,20 @@ import type { Perfil } from '../../users/schemas/user.schema.js';
 
 // Tipo del payload JWT normalizado; usado en auth.service.ts:148.
 export interface JwtPayload { // interfaz del payload ya normalizado
-  uuid: string; // id del usuario
-  correo: string; // correo
-  nombreUsuario: string; // nombre de usuario
-  rol: Perfil; // rol o perfil
+  uuid: string; // id del usuario (S3)
+  correo: string; // correo (S3)
+  nombreUsuario: string; // nombre de usuario (S3)
+  rol: Perfil; // rol o perfil (S3)
 } // cierra la interfaz
 
 // Tipo del payload JWT sin normalizar; usado en jwt-auth.guard.ts:19 y auth.service.ts:151.
 export interface PayloadSinNormalizar { // interfaz del payload tal como viene del token
-  uuid?: string; // posible uuid
-  sub?: string; // posible campo sub estándar de JWT
-  correo?: string; // posible correo
-  nombreUsuario?: string; // posible nombre de usuario
-  rol?: string | Perfil; // posible rol
-  perfil?: string | Perfil; // posible perfil alternativo
+  uuid?: string; // posible uuid (S3)
+  sub?: string; // posible campo sub estándar de JWT (S3)
+  correo?: string; // posible correo (S3)
+  nombreUsuario?: string; // posible nombre de usuario (S3)
+  rol?: string | Perfil; // posible rol (S3)
+  perfil?: string | Perfil; // posible perfil alternativo (S3)
 } // cierra la interfaz
 
 // Función que extrae el token del header; usada en jwt-auth.guard.ts:32 y auth.controller.ts:57 y :51.
@@ -43,7 +43,7 @@ export function extraerBearer(header?: string): string { // función que recibe 
   return token; // devuelve el token limpio
 } // cierra la función
 
-// Función que normaliza el payload; usada en jwt-auth.guard.ts:35 y auth.service.ts:150.
+// Función que normaliza el payload; usada en jwt-auth.guard.ts:35 y auth.service.ts:150. ((S3))
 export function normalizarPayload(payload: PayloadSinNormalizar): JwtPayload { // función que convierte el payload crudo en JwtPayload
   const uuid = payload.uuid ?? payload.sub; // toma uuid o su alternativa sub
   const rol = payload.rol ?? payload.perfil; // toma rol o su alternativa perfil

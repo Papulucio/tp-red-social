@@ -1,6 +1,6 @@
 /**
  * Archivo: features/publicaciones/guardadas/guardadas.component.ts
- * Propósito: lista las publicaciones que el usuario guardó, con paginación incremental.
+ * Propósito: lista las publicaciones que el usuario guardó, con paginación incremental. (S6)
  * Miembros y comunicación:
  *  - ngOnInit
  *  - cargar
@@ -22,40 +22,40 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.component';
 
 @Component({ // decorador de componente
-  selector: 'app-guardadas', // selector app-guardadas
-  imports: [PublicacionCardComponent, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink], // imports de la plantilla
-  templateUrl: './guardadas.component.html', // plantilla externa
-  styleUrl: './guardadas.component.css', // estilos externos
+  selector: 'app-guardadas', // selector app-guardadas (S6)
+  imports: [PublicacionCardComponent, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink], // imports de la plantilla (S6)
+  templateUrl: './guardadas.component.html', // plantilla externa (S6)
+  styleUrl: './guardadas.component.css', // estilos externos (S6)
 }) // cierra el decorador
 // Clase del componente de guardadas; cargado por la ruta /guardadas (app.routes.ts:41).
 export class GuardadasComponent implements OnInit { // clase del componente
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. ((S6))
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado
+  readonly auth = inject(AuthService); // AuthService inyectado (S6)
 
   // Lista de publicaciones; usada en la plantilla.
-  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones (S6)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S6)
   // Señal de carga de más; usada en la plantilla.
-  readonly cargandoMas = signal(false); // señal de carga de más
+  readonly cargandoMas = signal(false); // señal de carga de más (S6)
   // Indica si hay más; usado en la plantilla.
-  readonly hasMore = signal(false); // señal de hay más
+  readonly hasMore = signal(false); // señal de hay más (S6)
   // Desplazamiento actual.
-  readonly offset = signal(0); // señal del offset
+  readonly offset = signal(0); // señal del offset (S6)
   // Límite por página.
-  readonly limite = 10; // límite fijo
+  readonly limite = 10; // límite fijo (S6)
 
   // Inicializa cargando las guardadas.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S6)
     this.cargar(); // carga las guardadas
   } // cierra el hook
 
   // Carga guardadas; se invoca desde ngOnInit y la plantilla.
-  cargar(mas = false): void { // método que carga guardadas
+  cargar(mas = false): void { // método que carga guardadas (S6)
     if (mas) { // si carga más
       if (this.cargandoMas() || !this.hasMore()) return; // si ya carga o no hay más, sale
       this.cargandoMas.set(true); // activa la carga de más
@@ -80,7 +80,7 @@ export class GuardadasComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Actualiza una publicación de la lista.
-  actualizar(post: Post): void { // actualiza una publicación
+  actualizar(post: Post): void { // actualiza una publicación (S6)
     if (post.guardadoPorUsuarioActual === false) { // si dejó de estar guardada
       this.publicaciones.update((lista) => lista.filter((p) => p._id !== post._id)); // la quita de la lista
       return; // sale del método
@@ -89,7 +89,7 @@ export class GuardadasComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Elimina una publicación de la lista.
-  eliminar(id: string): void { // quita una publicación eliminada
+  eliminar(id: string): void { // quita una publicación eliminada (S6)
     this.publicaciones.update((lista) => lista.filter((p) => p._id !== id)); // filtra por id
   } // cierra el método
 } // cierra la clase

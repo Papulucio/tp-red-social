@@ -1,6 +1,6 @@
 /**
  * Archivo: core/guards/mi-perfil-redirect.guard.ts
- * Propósito: redirige /mi-perfil a la ruta /perfil con el id del usuario actual.
+ * Propósito: redirige /mi-perfil a la ruta /perfil con el id del usuario actual. (S5)
  * Miembros y comunicación:
  *  - redirectMiPerfilGuard
  * Se comunica con: app.routes.ts:75 (ruta mi-perfil) y con AuthService para obtener el id del usuario.
@@ -10,7 +10,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 // Guard que redirige a /perfil/:id; usado en app.routes.ts:75.
-export const redirectMiPerfilGuard: CanActivateFn = () => { // guard de redirección a mi perfil
+export const redirectMiPerfilGuard: CanActivateFn = () => { // guard de redirección a mi perfil (S5)
   const auth = inject(AuthService); // inyecta AuthService
   const router = inject(Router); // inyecta Router
   const id = auth.currentUser()?._id; // obtiene el id del usuario actual

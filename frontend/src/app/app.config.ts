@@ -14,9 +14,9 @@ import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 
-// Configuración global de la aplicación; usada en main.ts:9.
+// Configuración global de la aplicación; usada en main.ts:9. ((S1))
 export const appConfig: ApplicationConfig = { // objeto de configuración de Angular
-  providers: [ // declara los providers
+  providers: [ // declara los providers (S1)
     provideBrowserGlobalErrorListeners(), // captura errores globales del navegador
     provideRouter( // configura el router
       routes, // pasa las rutas de app.routes.ts

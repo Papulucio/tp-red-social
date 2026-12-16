@@ -1,6 +1,6 @@
 /**
  * Archivo: main.ts
- * Propósito: punto de entrada que arranca la aplicación Angular con su configuración.
+ * Propósito: punto de entrada que arranca la aplicación Angular con su configuración. (S1)
  * Miembros y comunicación:
  *  - bootstrapApplication
  * Se comunica con: app/app.ts (componente raíz) y app/app.config.ts (providers).

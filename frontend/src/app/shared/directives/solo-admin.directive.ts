@@ -1,6 +1,6 @@
 /**
  * Archivo: shared/directives/solo-admin.directive.ts
- * Propósito: muestra un bloque de la plantilla solo si el usuario es administrador.
+ * Propósito: muestra un bloque de la plantilla solo si el usuario es administrador. (S4)
  * Miembros y comunicación:
  *  - SoloAdminDirective
  * Se comunica con: app.html:48 (barra de navegaci?n) y AuthService, del que lee isAdmin.
@@ -15,14 +15,14 @@ import {
 import { AuthService } from '../../core/services/auth.service';
 
 @Directive({ // decorador de directiva
-  selector: '[appSoloAdmin]', // selector con appSoloAdmin
-  standalone: true, // directiva standalone
+  selector: '[appSoloAdmin]', // selector con appSoloAdmin (S4)
+  standalone: true, // directiva standalone (S4)
 }) // cierra el decorador
 // Clase de la directiva; usada en app.html:48.
 export class SoloAdminDirective { // clase de la directiva
   // Servicio de autenticación inyectado.
   private readonly auth = inject(AuthService); // AuthService inyectado
-  // Plantilla a renderizar condicionalmente.
+  // Plantilla a renderizar condicionalmente. ((S4))
   private readonly templateRef = inject(TemplateRef<unknown>); // referencia a la plantilla
   // Contenedor donde se inserta o quita la plantilla.
   private readonly viewContainer = inject(ViewContainerRef); // contenedor de vistas

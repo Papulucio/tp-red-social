@@ -1,6 +1,6 @@
 /**
  * Archivo: posts/posts.controller.ts
- * Propósito: expone por HTTP las publicaciones: crear, listar, ver detalle, eliminar, like, guardado, compartir y comentarios.
+ * Propósito: expone por HTTP las publicaciones: crear, listar, ver detalle, eliminar, like, guardado, compartir y comentarios. (S2)
  * Miembros y comunicación:
  *  - create
  *  - findAll
@@ -54,10 +54,10 @@ import { PostsService } from './posts.service.js';
 export class PostsController { // clase controlador de publicaciones
   constructor(private readonly postsService: PostsService) {} // inyecta PostsService
 
-  @Post() // define la ruta POST /publicaciones
+  @Post() // define la ruta POST /publicaciones ((S2))
   @HttpCode(HttpStatus.CREATED) // responde 201
   @UseInterceptors(FileInterceptor('imagen', multerOptions)) // interceptor para subir la imagen
-  // Endpoint POST /publicaciones; lo llama el frontend en post.service.ts:119.
+  // Endpoint POST /publicaciones; lo llama el frontend en post.service.ts:119. (S2)
   create( // manejador de creación
     @Body() dto: CreatePostDto, // recibe el DTO validado
     @GetUser() user: AuthUser, // usuario autenticado
@@ -66,20 +66,20 @@ export class PostsController { // clase controlador de publicaciones
     return this.postsService.create(dto, user.userId, file); // delega en PostsService.create
   } // cierra el método
 
-  @Get() // define la ruta GET /publicaciones
+  @Get() // define la ruta GET /publicaciones ((S2))
   // Endpoint GET /publicaciones; lo llama el frontend en post.service.ts:60.
-  findAll(@Query() query: QueryPostsDto, @GetUser() user: AuthUser) { // manejador del listado con filtros y paginación
+  findAll(@Query() query: QueryPostsDto, @GetUser() user: AuthUser) { // manejador del listado con filtros y paginación (S2)
     return this.postsService.findAll(query, user.userId); // delega en PostsService.findAll
   } // cierra el método
 
   @Get('guardadas') // define la ruta GET /publicaciones/guardadas
   // Endpoint GET /publicaciones/guardadas; lo llama el frontend en post.service.ts:81.
-  listarGuardadas(@Query() query: QueryPostsDto, @GetUser() user: AuthUser) { // manejador de publicaciones guardadas
+  listarGuardadas(@Query() query: QueryPostsDto, @GetUser() user: AuthUser) { // manejador de publicaciones guardadas (S6)
     return this.postsService.listarGuardadas(query, user); // delega en PostsService.listarGuardadas
   } // cierra el método
 
   @Get('compartidas-conmigo') // define la ruta GET /publicaciones/compartidas-conmigo
-  // Endpoint GET /publicaciones/compartidas-conmigo; lo llama el frontend en post.service.ts:90.
+  // Endpoint GET /publicaciones/compartidas-conmigo; lo llama el frontend en post.service.ts:90. (S6)
   listarCompartidasConmigo( // manejador de compartidas conmigo
     @Query() query: QueryPostsDto, // recibe filtros y paginación
     @GetUser() user: AuthUser, // usuario autenticado
@@ -87,8 +87,8 @@ export class PostsController { // clase controlador de publicaciones
     return this.postsService.listarCompartidosConmigo(query, user); // delega en listarCompartidosConmigo
   } // cierra el método
 
-  @Get(':id/comentarios') // define la ruta GET /publicaciones/:id/comentarios
-  // Endpoint GET /publicaciones/:id/comentarios; lo llama el frontend en post.service.ts:156.
+  @Get(':id/comentarios') // define la ruta GET /publicaciones/:id/comentarios ((S2))
+  // Endpoint GET /publicaciones/:id/comentarios; lo llama el frontend en post.service.ts:156. (S3)
   listComments( // manejador del listado de comentarios
     @Param('id') id: string, // id de la publicación
     @Query() query: QueryCommentsDto, // paginación de comentarios
@@ -96,14 +96,14 @@ export class PostsController { // clase controlador de publicaciones
     return this.postsService.listComments(id, query); // delega en listComments
   } // cierra el método
 
-  @Get(':id') // define la ruta GET /publicaciones/:id
+  @Get(':id') // define la ruta GET /publicaciones/:id ((S2))
   // Endpoint GET /publicaciones/:id; lo llama el frontend en post.service.ts:99.
-  findOne(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador del detalle
+  findOne(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador del detalle (S3)
     return this.postsService.findOne(id, user.userId); // delega en findOne
   } // cierra el método
 
   @Put(':pubId/comentarios/:commentId') // define la ruta PUT de comentario
-  // Endpoint PUT /publicaciones/:pubId/comentarios/:commentId; lo llama el frontend en post.service.ts:196.
+  // Endpoint PUT /publicaciones/:pubId/comentarios/:commentId; lo llama el frontend en post.service.ts:196. (S3)
   editComment( // manejador de edición de comentario
     @Param('pubId') pubId: string, // id de la publicación
     @Param('commentId') commentId: string, // id del comentario
@@ -113,51 +113,51 @@ export class PostsController { // clase controlador de publicaciones
     return this.postsService.editComment(pubId, commentId, dto, user); // delega en editComment
   } // cierra el método
 
-  @Delete(':id') // define la ruta DELETE /publicaciones/:id
+  @Delete(':id') // define la ruta DELETE /publicaciones/:id ((S2))
   @HttpCode(HttpStatus.OK) // responde 200
   // Endpoint DELETE /publicaciones/:id; lo llama el frontend en post.service.ts:124.
-  remove(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de eliminación lógica
+  remove(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de eliminación lógica (S2)
     return this.postsService.remove(id, user); // delega en remove
   } // cierra el método
 
   @Post(':id/like') // define la ruta POST /publicaciones/:id/like
   @HttpCode(HttpStatus.CREATED) // responde 201
   // Endpoint POST /publicaciones/:id/like; lo llama el frontend en post.service.ts:129.
-  like(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de dar like
+  like(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de dar like (S2)
     return this.postsService.like(id, user); // delega en like
   } // cierra el método
 
   @Delete(':id/like') // define la ruta DELETE /publicaciones/:id/like
   @HttpCode(HttpStatus.OK) // responde 200
   // Endpoint DELETE /publicaciones/:id/like; lo llama el frontend en post.service.ts:134.
-  unlike(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de quitar like
+  unlike(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de quitar like (S2)
     return this.postsService.unlike(id, user); // delega en unlike
   } // cierra el método
 
   @Post(':id/guardar') // define la ruta POST /publicaciones/:id/guardar
   @HttpCode(HttpStatus.CREATED) // responde 201
   // Endpoint POST /publicaciones/:id/guardar; lo llama el frontend en post.service.ts:139.
-  guardar(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de guardar
+  guardar(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de guardar (S6)
     return this.postsService.guardar(id, user); // delega en guardar
   } // cierra el método
 
   @Delete(':id/guardar') // define la ruta DELETE /publicaciones/:id/guardar
   @HttpCode(HttpStatus.OK) // responde 200
   // Endpoint DELETE /publicaciones/:id/guardar; lo llama el frontend en post.service.ts:144.
-  quitarGuardado(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de quitar guardado
+  quitarGuardado(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador de quitar guardado (S6)
     return this.postsService.quitarGuardado(id, user); // delega en quitarGuardado
   } // cierra el método
 
   @Post(':id/quitar-guardado') // define la ruta POST /publicaciones/:id/quitar-guardado
   @HttpCode(HttpStatus.OK) // responde 200
   // Endpoint POST /publicaciones/:id/quitar-guardado; alternativa usada para quitar guardado.
-  quitarGuardadoPost(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador alternativo para quitar guardado
+  quitarGuardadoPost(@Param('id') id: string, @GetUser() user: AuthUser) { // manejador alternativo para quitar guardado (S6)
     return this.postsService.quitarGuardado(id, user); // delega en quitarGuardado
   } // cierra el método
 
   @Post(':id/compartir') // define la ruta POST /publicaciones/:id/compartir
   @HttpCode(HttpStatus.CREATED) // responde 201
-  // Endpoint POST /publicaciones/:id/compartir; lo llama el frontend en post.service.ts:149.
+  // Endpoint POST /publicaciones/:id/compartir; lo llama el frontend en post.service.ts:149. (S6)
   compartir( // manejador de compartir
     @Param('id') id: string, // id de la publicación
     @GetUser() user: AuthUser, // usuario autenticado
@@ -166,9 +166,9 @@ export class PostsController { // clase controlador de publicaciones
     return this.postsService.compartir(id, user, dto); // delega en compartir
   } // cierra el método
 
-  @Post(':id/comentarios') // define la ruta POST /publicaciones/:id/comentarios
+  @Post(':id/comentarios') // define la ruta POST /publicaciones/:id/comentarios ((S2))
   @HttpCode(HttpStatus.CREATED) // responde 201
-  // Endpoint POST /publicaciones/:id/comentarios; lo llama el frontend en post.service.ts:183.
+  // Endpoint POST /publicaciones/:id/comentarios; lo llama el frontend en post.service.ts:183. (S3)
   addComment( // manejador de agregar comentario
     @Param('id') id: string, // id de la publicación
     @GetUser() user: AuthUser, // usuario autenticado

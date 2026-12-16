@@ -1,6 +1,6 @@
 /**
  * Archivo: features/publicaciones/publicacion-detalle/publicacion-detalle.component.ts
- * Propósito: muestra una publicación y sus comentarios con paginación y edición de comentarios.
+ * Propósito: muestra una publicación y sus comentarios con paginación y edición de comentarios. (S3)
  * Miembros y comunicación:
  *  - nombreAutor
  *  - idComentarista
@@ -37,8 +37,8 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.component';
 
 @Component({ // decorador de componente
-  selector: 'app-publicacion-detalle', // selector app-publicacion-detalle
-  imports: [ // imports
+  selector: 'app-publicacion-detalle', // selector app-publicacion-detalle (S3)
+  imports: [ // imports (S3)
     DatePipe, // pipe de fecha
     FormsModule, // módulo de formularios
     MatButtonModule, // módulo de botón
@@ -52,21 +52,21 @@ import { PublicacionCardComponent } from '../publicacion-card/publicacion-card.c
     RouterLink, // enlace de router
     PublicacionCardComponent, // tarjeta de publicación
   ], // cierra los imports
-  templateUrl: './publicacion-detalle.component.html', // plantilla externa
-  styleUrl: './publicacion-detalle.component.css', // estilos externos
+  templateUrl: './publicacion-detalle.component.html', // plantilla externa (S3)
+  styleUrl: './publicacion-detalle.component.css', // estilos externos (S3)
 }) // cierra el decorador
 // Clase del componente de detalle; cargado por la ruta /publicacion/:id (app.routes.ts:57).
 export class PublicacionDetalleComponent { // clase del componente
   // Ruta activa inyectada.
   private readonly route = inject(ActivatedRoute); // ActivatedRoute inyectado
-  // Router inyectado.
+  // Router inyectado. ((S3))
   private readonly router = inject(Router); // Router inyectado
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
   // Servicio de notificaciones inyectado.
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
   // Servicio de autenticación expuesto a la plantilla.
-  readonly auth = inject(AuthService); // AuthService inyectado
+  readonly auth = inject(AuthService); // AuthService inyectado (S3)
 
   // Límite de comentarios por página.
   private readonly limite = 5; // límite de comentarios
@@ -74,29 +74,29 @@ export class PublicacionDetalleComponent { // clase del componente
   private publicacionId = ''; // id de la publicación
 
   // Publicación cargada; usada en la plantilla.
-  readonly post = signal<Post | null>(null); // señal de la publicación
+  readonly post = signal<Post | null>(null); // señal de la publicación (S3)
   // Comentarios cargados; usados en la plantilla.
-  readonly comentarios = signal<Comentario[]>([]); // señal de comentarios
+  readonly comentarios = signal<Comentario[]>([]); // señal de comentarios (S3)
   // Total de comentarios; usado en la plantilla.
-  readonly total = signal(0); // señal del total
+  readonly total = signal(0); // señal del total (S3)
   // Desplazamiento actual.
-  readonly offset = signal(0); // señal del offset
+  readonly offset = signal(0); // señal del offset (S3)
   // Indica si hay más comentarios.
-  readonly hasMore = signal(false); // señal de hay más
+  readonly hasMore = signal(false); // señal de hay más (S3)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S3)
   // Señal de carga de más; usada en la plantilla.
-  readonly cargandoMas = signal(false); // señal de carga de más
+  readonly cargandoMas = signal(false); // señal de carga de más (S3)
   // Señal de envío de comentario; usada en la plantilla.
-  readonly enviando = signal(false); // señal de envío
+  readonly enviando = signal(false); // señal de envío (S3)
   // Texto del nuevo comentario; usado en la plantilla.
-  readonly nuevoComentario = signal(''); // señal del nuevo comentario
+  readonly nuevoComentario = signal(''); // señal del nuevo comentario (S3)
   // Id del comentario en edición; usado en la plantilla.
-  readonly editandoId = signal<string | null>(null); // señal del comentario en edición
+  readonly editandoId = signal<string | null>(null); // señal del comentario en edición (S3)
   // Texto en edición; usado en la plantilla.
-  readonly textoEdicion = signal(''); // señal del texto en edición
+  readonly textoEdicion = signal(''); // señal del texto en edición (S3)
   // Señal de guardado de edición; usada en la plantilla.
-  readonly guardandoEdicion = signal(false); // señal de guardado de edición
+  readonly guardandoEdicion = signal(false); // señal de guardado de edición (S3)
 
   // Constructor que carga publicación y comentarios según la ruta.
   constructor() { // constructor
@@ -132,7 +132,7 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el constructor
 
   // Devuelve el nombre del autor de un comentario; usado en la plantilla.
-  nombreAutor(comentario: Comentario): string { // nombre del autor de un comentario
+  nombreAutor(comentario: Comentario): string { // nombre del autor de un comentario (S3)
     if (typeof comentario.autor === 'string') { // si es solo id
       return 'Usuario'; // devuelve genérico
     } // cierra el if
@@ -143,14 +143,14 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Devuelve el id del comentarista; usado en la plantilla.
-  idComentarista(comentario: Comentario): string { // id del comentarista
+  idComentarista(comentario: Comentario): string { // id del comentarista (S3)
     return typeof comentario.autor === 'string' // si el autor es un id
       ? comentario.autor // lo devuelve
       : comentario.autor._id; // si no, toma su _id
   } // cierra el método
 
   // Devuelve el usuario del comentarista; usado en la plantilla.
-  usuarioAutor(comentario: Comentario): string { // usuario del comentarista
+  usuarioAutor(comentario: Comentario): string { // usuario del comentarista (S3)
     if (typeof comentario.autor === 'string') { // si es solo id
       return ''; // devuelve vacío
     } // cierra el if
@@ -158,7 +158,7 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Indica si puede editar el comentario; usado en la plantilla.
-  puedeEditar(comentario: Comentario): boolean { // indica si puede editar
+  puedeEditar(comentario: Comentario): boolean { // indica si puede editar (S3)
     const usuario = this.auth.currentUser(); // lee el usuario actual
     if (!usuario) { // si no hay usuario
       return false; // no puede editar
@@ -171,7 +171,7 @@ export class PublicacionDetalleComponent { // clase del componente
   }
 
   // Carga más comentarios; se invoca desde la plantilla.
-  cargarMas(): void { // carga más comentarios
+  cargarMas(): void { // carga más comentarios (S3)
     if (!this.hasMore() || this.cargandoMas() || !this.publicacionId) { // si no hay más o ya carga o falta id
       return; // sale del método
     } // cierra el if
@@ -201,7 +201,7 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Envía un comentario; se invoca desde la plantilla.
-  enviarComentario(): void { // envía un comentario
+  enviarComentario(): void { // envía un comentario (S3)
     const texto = this.nuevoComentario().trim(); // toma el texto sin espacios
     if (!texto || this.enviando() || !this.publicacionId) { // si falta texto, envía o id
       return; // sale del método
@@ -226,19 +226,19 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra el método
 
   // Inicia la edición de un comentario; se invoca desde la plantilla.
-  empezarEdicion(comentario: Comentario): void { // inicia la edición
+  empezarEdicion(comentario: Comentario): void { // inicia la edición (S3)
     this.editandoId.set(comentario._id); // guarda el id en edición
     this.textoEdicion.set(comentario.texto); // copia el texto actual
   } // cierra el método
 
   // Cancela la edición; se invoca desde la plantilla.
-  cancelarEdicion(): void { // cancela la edición
+  cancelarEdicion(): void { // cancela la edición (S3)
     this.editandoId.set(null); // limpia el id en edición
     this.textoEdicion.set(''); // limpia el texto
   } // cierra el método
 
   // Guarda la edición de un comentario; se invoca desde la plantilla.
-  guardarEdicion(comentario: Comentario): void { // guarda la edición
+  guardarEdicion(comentario: Comentario): void { // guarda la edición (S3)
     const texto = this.textoEdicion().trim(); // toma el texto sin espacios
     const publicacion = this.post(); // lee la publicación
     if ( // si falta algo
@@ -273,12 +273,12 @@ export class PublicacionDetalleComponent { // clase del componente
   } // cierra la suscripción
  // cierra el método
   // Actualiza la publicación desde la tarjeta.
-  actualizarPost(post: Post): void { // actualiza la publicación
+  actualizarPost(post: Post): void { // actualiza la publicación (S3)
     this.post.set(post); // setea la publicación
   } // cierra el método
 
   // Vuelve a publicaciones; se invoca desde la plantilla.
-  volver(): void { // vuelve al feed
+  volver(): void { // vuelve al feed (S3)
     void this.router.navigate(['/publicaciones']); // navega a publicaciones
   } // cierra el método
 } // cierra la clase

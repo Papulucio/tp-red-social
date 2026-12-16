@@ -1,6 +1,6 @@
 /**
  * Archivo: features/auth/login/login.component.ts
- * Propósito: pantalla de inicio de sesión con formulario reactivo que autentica contra el backend.
+ * Propósito: pantalla de inicio de sesión con formulario reactivo que autentica contra el backend. (S1)
  * Miembros y comunicación:
  *  - form
  *  - identificador
@@ -27,8 +27,8 @@ import { extraerMensajeError } from '../../../core/utils/error-message';
 import { passwordValidator } from '../../../core/validators/password.validator';
 
 @Component({ // decorador de componente
-  selector: 'app-login', // selector app-login
-  imports: [ // imports de la plantilla
+  selector: 'app-login', // selector app-login (S1)
+  imports: [ // imports de la plantilla (S1)
     ReactiveFormsModule, // formularios reactivos
     MatCardModule, // módulo de tarjeta
     MatFormFieldModule, // módulo de campo de formulario
@@ -38,14 +38,14 @@ import { passwordValidator } from '../../../core/validators/password.validator';
     MatProgressSpinnerModule, // módulo de spinner
     RouterLink, // enlace de router
   ], // cierra los imports
-  templateUrl: './login.component.html', // plantilla externa
-  styleUrl: './login.component.css', // estilos externos
+  templateUrl: './login.component.html', // plantilla externa (S1)
+  styleUrl: './login.component.css', // estilos externos (S1)
 }) // cierra el decorador
 // Clase del componente de login; cargado por la ruta /login (app.routes.ts:18).
 export class LoginComponent { // clase del componente
   // FormBuilder inyectado.
   private readonly fb = inject(FormBuilder); // FormBuilder inyectado
-  // Servicio de autenticación inyectado.
+  // Servicio de autenticación inyectado. ((S1))
   private readonly auth = inject(AuthService); // AuthService inyectado
   // Router inyectado.
   private readonly router = inject(Router); // Router inyectado
@@ -53,12 +53,12 @@ export class LoginComponent { // clase del componente
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Indica si el envío está en curso; se usa en login.component.html:87,90.
-  readonly cargando = signal(false); // señal de carga
+  readonly cargando = signal(false); // señal de carga (S1)
   // Controla si la contraseña se oculta; se usa en login.component.html:48,60,64.
-  readonly ocultarPassword = signal(true); // señal para ocultar la contraseña
+  readonly ocultarPassword = signal(true); // señal para ocultar la contraseña (S1)
 
   // Formulario reactivo de login.
-  readonly form = this.fb.nonNullable.group({ // define el formulario
+  readonly form = this.fb.nonNullable.group({ // define el formulario (S1)
     identificador: ['', [Validators.required]], // campo identificador requerido
     password: ['', [Validators.required, passwordValidator]], // campo password requerido y validado
   }); // cierra el formulario
@@ -68,13 +68,13 @@ export class LoginComponent { // clase del componente
     return this.form.controls.identificador; // devuelve el control
   } // cierra el getter
 
-  // Acceso al control password; usado en login.component.html:51,67,70,73,76.
+  // Acceso al control password; usado en login.component.html:51,67,70,73,76. ((S1))
   get password() { // getter del control
     return this.form.controls.password; // devuelve el control
   } // cierra el getter
 
   // Envía el formulario; se invoca desde el submit de login.component.html:26.
-  enviar(): void { // método para enviar el formulario
+  enviar(): void { // método para enviar el formulario (S1)
     if (this.form.invalid) { // si el formulario es inválido
       this.form.markAllAsTouched(); // marca todos los campos como tocados
       return; // sale del método

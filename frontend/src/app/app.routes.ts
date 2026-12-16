@@ -1,6 +1,6 @@
 /**
  * Archivo: app/app.routes.ts
- * Propósito: define el mapa de rutas de la SPA con carga diferida y guards de autenticación y administración.
+ * Propósito: define el mapa de rutas de la SPA con carga diferida y guards de autenticación y administración. (S1)
  * Miembros y comunicación:
  *  - routes
  * Se comunica con: app.config.ts:22, que registra las rutas; los guards admin.guard, auth.guard, guest.guard y mi-perfil-redirect.guard; y los componentes de features.
@@ -11,7 +11,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { redirectMiPerfilGuard } from './core/guards/mi-perfil-redirect.guard';
 
-// Arreglo de rutas de la aplicación; registrado en app.config.ts:22.
+// Arreglo de rutas de la aplicación; registrado en app.config.ts:22. ((S1))
 export const routes: Routes = [ // rutas de la SPA
   { path: '', pathMatch: 'full', redirectTo: 'publicaciones' }, // la raíz redirige a publicaciones
   { // ruta de login

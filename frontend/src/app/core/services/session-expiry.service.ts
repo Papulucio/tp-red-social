@@ -1,6 +1,6 @@
 /**
  * Archivo: core/services/session-expiry.service.ts
- * Propósito: al recibir la advertencia de sesión, pregunta si extenderla y actúa en consecuencia.
+ * Propósito: al recibir la advertencia de sesión, pregunta si extenderla y actúa en consecuencia. (S3)
  * Miembros y comunicación:
  *  - SessionExpiryService
  *  - abrir
@@ -15,7 +15,7 @@ import { ConfirmService } from '../../shared/confirm-dialog/confirm.service';
 @Injectable({ providedIn: 'root' }) // @Injectable del servicio como singleton
 // Clase del servicio de expiración de sesión; instanciado en app.ts:58.
 export class SessionExpiryService { // clase del servicio de expiración
-  private readonly session = inject(SessionService); // servicio de sesión inyectado
+  private readonly session = inject(SessionService); // servicio de sesión inyectado ((S3))
   private readonly confirm = inject(ConfirmService); // servicio de confirmación inyectado
   private readonly auth = inject(AuthService); // servicio de autenticación inyectado
   private readonly notificacion = inject(NotificationService); // servicio de notificaciones inyectado
@@ -25,7 +25,7 @@ export class SessionExpiryService { // clase del servicio de expiración
     this.session.advertencia$.subscribe(() => this.abrir()); // al recibir la advertencia abre el diálogo
   } // cierra el constructor
 
-  // Muestra el diálogo para extender la sesión.
+  // Muestra el diálogo para extender la sesión. ((S3))
   private abrir(): void { // abre el diálogo de extensión
     this.confirm // usa el servicio de confirmación
       .abrir({ // configura el diálogo

@@ -1,6 +1,6 @@
 /**
  * Archivo: features/mi-perfil/mi-perfil.component.ts
- * Propósito: muestra el perfil del usuario autenticado con sus últimas publicaciones y edición.
+ * Propósito: muestra el perfil del usuario autenticado con sus últimas publicaciones y edición. (S2)
  * Miembros y comunicación:
  *  - ngOnInit
  *  - cargarPublicaciones
@@ -30,8 +30,8 @@ import { PublicacionCardComponent } from '../publicaciones/publicacion-card/publ
 import { PerfilFormDialogComponent } from './perfil-form-dialog/perfil-form-dialog.component';
 
 @Component({ // decorador de componente
-  selector: 'app-mi-perfil', // selector app-mi-perfil
-  imports: [ // imports
+  selector: 'app-mi-perfil', // selector app-mi-perfil (S2)
+  imports: [ // imports (S2)
     DatePipe, // pipe de fecha
     PublicacionCardComponent, // tarjeta de publicación
     MatCardModule, // módulo de tarjeta
@@ -41,33 +41,33 @@ import { PerfilFormDialogComponent } from './perfil-form-dialog/perfil-form-dial
     MatDividerModule, // módulo de separador
     MatProgressSpinnerModule, // módulo de spinner
   ], // cierra los imports
-  templateUrl: './mi-perfil.component.html', // plantilla externa
-  styleUrl: './mi-perfil.component.css', // estilos externos
+  templateUrl: './mi-perfil.component.html', // plantilla externa (S2)
+  styleUrl: './mi-perfil.component.css', // estilos externos (S2)
 }) // cierra el decorador
 // Clase del componente de mi perfil.
 export class MiPerfilComponent implements OnInit { // clase del componente
   // Servicio de autenticación inyectado.
   private readonly auth = inject(AuthService); // AuthService inyectado
-  // Servicio de usuarios inyectado.
+  // Servicio de usuarios inyectado. ((S2))
   private readonly userService = inject(UserService); // UserService inyectado
   // Servicio de publicaciones inyectado.
   private readonly postService = inject(PostService); // PostService inyectado
   // Servicio de diálogos inyectado.
   private readonly dialog = inject(MatDialog); // MatDialog inyectado
-  // Servicio de notificaciones inyectado.
+  // Servicio de notificaciones inyectado. ((S2))
   private readonly notificacion = inject(NotificationService); // NotificationService inyectado
 
   // Usuario actual; usado en la plantilla.
-  readonly usuario = this.auth.currentUser; // expone el usuario actual
+  readonly usuario = this.auth.currentUser; // expone el usuario actual (S2)
   // Utilidad de URLs de imagen; usada en la plantilla.
-  readonly urlImagen = urlImagen; // utilidad de URLs de imagen
+  readonly urlImagen = urlImagen; // utilidad de URLs de imagen (S2)
   // Publicaciones del usuario; usadas en la plantilla.
-  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones
+  readonly publicaciones = signal<Post[]>([]); // señal con las publicaciones (S2)
   // Señal de carga; usada en la plantilla.
-  readonly cargando = signal(true); // señal de carga
+  readonly cargando = signal(true); // señal de carga (S2)
 
   // Inicializa perfil y publicaciones al entrar.
-  ngOnInit(): void { // hook de inicialización
+  ngOnInit(): void { // hook de inicialización (S2)
     const usuario = this.usuario(); // lee el usuario actual
     if (!usuario) { // si no hay usuario
       return; // sale del método
@@ -82,7 +82,7 @@ export class MiPerfilComponent implements OnInit { // clase del componente
   } // cierra el hook
 
   // Carga las últimas publicaciones del usuario.
-  cargarPublicaciones(): void { // método que carga publicaciones
+  cargarPublicaciones(): void { // método que carga publicaciones (S2)
     const usuario = this.usuario(); // lee el usuario actual
     if (!usuario) { // si no hay usuario
       return; // sale del método
@@ -103,7 +103,7 @@ export class MiPerfilComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Abre el diálogo de edición de perfil; se invoca desde la plantilla.
-  abrirEditar(): void { // método para editar el perfil
+  abrirEditar(): void { // método para editar el perfil (S2)
     const usuario = this.usuario(); // lee el usuario actual
     if (!usuario) { // si no hay usuario
       return; // sale del método
@@ -125,14 +125,14 @@ export class MiPerfilComponent implements OnInit { // clase del componente
   } // cierra el método
 
   // Actualiza una publicación de la lista; usado por los eventos de PublicacionCardComponent.
-  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada
+  actualizar(publicacion: Post): void { // reemplaza una publicación actualizada (S2)
     this.publicaciones.update((lista) => // actualiza la lista
       lista.map((p) => (p._id === publicacion._id ? publicacion : p)), // reemplaza el elemento por id
     ); // cierra el update
   } // cierra el método
 
   // Elimina una publicación de la lista; usado por los eventos de PublicacionCardComponent.
-  eliminar(id: string): void { // quita una publicación eliminada
+  eliminar(id: string): void { // quita una publicación eliminada (S2)
     this.publicaciones.update((lista) => lista.filter((p) => p._id !== id)); // filtra por id
   } // cierra el método
 } // cierra la clase
